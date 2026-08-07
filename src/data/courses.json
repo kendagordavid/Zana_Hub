@@ -1,0 +1,153 @@
+[
+  {
+    "slug": "introduction-to-gate-automation",
+    "title": "Introduction to Gate Automation",
+    "instructor": "Eng. James Mwangi",
+    "category": "Automation",
+    "level": "Beginner",
+    "duration": "6 weeks",
+    "price": 12500,
+    "rating": 4.8,
+    "reviewCount": 124,
+    "modules": 6,
+    "lessons": 24,
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    "description": "Learn the fundamentals of automated gate systems including motor types, safety devices, and basic wiring principles. Perfect for beginners entering the automation field.",
+    "requirements": [
+      "Basic understanding of electrical concepts",
+      "Access to a computer with internet",
+      "No prior gate automation experience required"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Gate System Overview",
+        "lessons": [
+          "Types of automated gates",
+          "System components explained",
+          "Safety standards overview"
+        ]
+      },
+      {
+        "title": "Module 2: Motors & Drive Systems",
+        "lessons": [
+          "Sliding vs swing gate motors",
+          "Motor sizing basics",
+          "Gearbox and rack systems"
+        ]
+      },
+      {
+        "title": "Module 3: Control & Wiring",
+        "lessons": [
+          "Control board fundamentals",
+          "Limit switches and photocells",
+          "Basic wiring diagrams"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "plc-basics-access-control",
+    "title": "PLC Basics for Access Control",
+    "instructor": "Eng. Sarah Okello",
+    "category": "Automation",
+    "level": "Intermediate",
+    "duration": "8 weeks",
+    "price": 18500,
+    "rating": 4.9,
+    "reviewCount": 89,
+    "modules": 8,
+    "lessons": 32,
+    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
+    "description": "Master programmable logic controllers for access control systems. Learn ladder logic, I/O configuration, and integration with card readers and intercoms.",
+    "requirements": [
+      "Completion of Introduction to Gate Automation or equivalent",
+      "Basic electrical knowledge",
+      "Laptop for simulation software"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: PLC Fundamentals",
+        "lessons": [
+          "What is a PLC?",
+          "Input and output modules",
+          "Programming environment setup"
+        ]
+      },
+      {
+        "title": "Module 2: Ladder Logic Programming",
+        "lessons": [
+          "Contacts and coils",
+          "Timers and counters",
+          "Access control logic patterns"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "electrical-safety-installers",
+    "title": "Electrical Safety for Installers",
+    "instructor": "Eng. Peter Kamau",
+    "category": "Electrical",
+    "level": "Beginner",
+    "duration": "4 weeks",
+    "price": 8500,
+    "rating": 4.7,
+    "reviewCount": 156,
+    "modules": 4,
+    "lessons": 16,
+    "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80",
+    "description": "Essential electrical safety practices for field installers working on gates, doors, and automation systems. Covers lockout/tagout, PPE, and hazard identification.",
+    "requirements": [
+      "No prerequisites",
+      "Recommended for all field technicians"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Safety Fundamentals",
+        "lessons": [
+          "Electrical hazards on site",
+          "PPE requirements",
+          "Risk assessment basics"
+        ]
+      },
+      {
+        "title": "Module 2: Safe Work Practices",
+        "lessons": [
+          "Lockout/tagout procedures",
+          "Testing and commissioning safety",
+          "Emergency response"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "iot-smart-access-systems",
+    "title": "IoT Smart Access Systems",
+    "instructor": "Eng. Sarah Okello",
+    "category": "IoT",
+    "level": "Advanced",
+    "duration": "10 weeks",
+    "price": 24000,
+    "rating": 4.6,
+    "reviewCount": 67,
+    "modules": 10,
+    "lessons": 40,
+    "image": "https://images.unsplash.com/photo-1518432031356-d6fc5c10da5a?w=800&q=80",
+    "description": "Design and deploy IoT-enabled access systems with mobile app integration, cloud monitoring, and remote diagnostics for modern smart buildings.",
+    "requirements": [
+      "PLC Basics for Access Control or equivalent",
+      "Networking fundamentals",
+      "Programming experience helpful"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: IoT Architecture",
+        "lessons": [
+          "Smart access ecosystem",
+          "Cloud platforms overview",
+          "Device connectivity options"
+        ]
+      }
+    ]
+  }
+]

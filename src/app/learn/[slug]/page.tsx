@@ -1,0 +1,242 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  BookOpen,
+  Clock,
+  Star,
+  Users,
+} from "lucide-react";
+import { CourseCard } from "@/components/learn/course-card";
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+import { courses, getCourse } from "@/lib/data";
+import { formatPrice } from "@/lib/format";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return courses.map((course) => ({ slug: course.slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const course = getCourse(slug);
+  return { title: course?.title ?? "Course" };
+}
+
+export default async function CourseDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const course = getCourse(slug);
+  if (!course) notFound();
+
+  const related = courses.filter((c) => c.slug !== slug).slice(0, 3);
+
+  return (
+    <div>
+      <div className="bg-brand-navy text-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Learn", href: "/learn" },
+              { label: course.title },
+            ]}
+            className="text-slate-400 [&_a:hover]:text-white [&_span]:text-white"
+          />
+          <div className="grid gap-8 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <div className="flex flex-wrap gap-2">
+                <Badge className="bg-brand-cyan/20 text-brand-cyan">
+                  {course.category}
+                </Badge>
+                <Badge className="bg-brand-amber/20 text-brand-amber">
+                  {course.level}
+                </Badge>
+              </div>
+              <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
+                {course.title}
+              </h1>
+              <p className="mt-2 text-slate-400">By {course.instructor}</p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-300">
+                <span className="flex items-center gap-1.5">
+                  <Star className="size-4 fill-brand-amber text-brand-amber" />
+                  {course.rating} ({course.reviewCount} reviews)
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="size-4" />
+                  {course.duration}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <BookOpen className="size-4" />
+                  {course.modules} modules · {course.lessons} lessons
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Users className="size-4" />
+                  500+ enrolled
+                </span>
+              </div>
+            </div>
+            <div className="relative aspect-video overflow-hidden rounded-lg lg:aspect-auto lg:h-48">
+              <Image
+                src={course.image}
+                alt={course.title}
+                fill
+                className="object-cover"
+                priority
+                sizes="400px"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <Tabs defaultValue="overview">
+              <TabsList>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
+                <TabsTrigger value="requirements">Requirements</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews</TabsTrigger>
+              </TabsList>
+              <TabsContent value="overview" className="mt-6">
+                <p className="leading-relaxed text-muted-foreground">
+                  {course.description}
+                </p>
+              </TabsContent>
+              <TabsContent value="curriculum" className="mt-6">
+                <Accordion>
+                  {course.curriculum.map((module, index) => (
+                    <AccordionItem key={module.title} value={`module-${index}`}>
+                      <AccordionTrigger>{module.title}</AccordionTrigger>
+                      <AccordionContent>
+                        <ul className="space-y-2">
+                          {module.lessons.map((lesson) => (
+                            <li
+                              key={lesson}
+                              className="flex items-center gap-2 text-sm text-muted-foreground"
+                            >
+                              <BookOpen className="size-3.5 shrink-0" />
+                              {lesson}
+                            </li>
+                          ))}
+                        </ul>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </TabsContent>
+              <TabsContent value="requirements" className="mt-6">
+                <ul className="space-y-2">
+                  {course.requirements.map((req) => (
+                    <li
+                      key={req}
+                      className="flex items-start gap-2 text-muted-foreground"
+                    >
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-amber" />
+                      {req}
+                    </li>
+                  ))}
+                </ul>
+              </TabsContent>
+              <TabsContent value="reviews" className="mt-6">
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4">
+                      <p className="text-4xl font-bold">{course.rating}</p>
+                      <div>
+                        <div className="flex gap-0.5">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`size-4 ${i < Math.floor(course.rating) ? "fill-brand-amber text-brand-amber" : "text-muted"}`}
+                            />
+                          ))}
+                        </div>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          Based on {course.reviewCount} reviews
+                        </p>
+                      </div>
+                    </div>
+                    <Separator className="my-4" />
+                    <p className="text-sm text-muted-foreground">
+                      &ldquo;Excellent course with practical examples. Highly
+                      recommended for anyone entering gate automation.&rdquo;
+                    </p>
+                    <p className="mt-2 text-sm font-medium">— Verified student</p>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          <div>
+            <Card className="sticky top-24 corner-brackets">
+              <CardContent className="p-6">
+                <p className="text-3xl font-bold text-brand-navy">
+                  {formatPrice(course.price)}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  One-time payment · Lifetime access
+                </p>
+                <Button
+                  className="mt-4 w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                  size="lg"
+                  render={
+                    <Link
+                      href={`/learn/register?course=${course.slug}`}
+                    />
+                  }
+                >
+                  Register & Pay
+                </Button>
+                <Button
+                  variant="outline"
+                  className="mt-2 w-full"
+                  render={<Link href="/learn/dashboard" />}
+                >
+                  Preview dashboard
+                </Button>
+                <Separator className="my-4" />
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>✓ Certificate on completion</li>
+                  <li>✓ {course.lessons} video lessons</li>
+                  <li>✓ Downloadable resources</li>
+                  <li>✓ Instructor support</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <section className="mt-16">
+            <h2 className="text-xl font-bold">Related courses</h2>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((c) => (
+                <CourseCard key={c.slug} course={c} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}

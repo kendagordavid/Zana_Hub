@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "residential-sliding-gate",
+    "title": "Residential Sliding Gate System",
+    "tag": "Residential",
+    "location": "Karen, Nairobi",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    "description": "Complete automated sliding gate installation with intercom integration and mobile app control for a private residence."
+  },
+  {
+    "slug": "warehouse-access-system",
+    "title": "Warehouse Access Control System",
+    "tag": "Industrial",
+    "location": "Industrial Area, Nairobi",
+    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
+    "description": "Multi-point access control with RFID readers, automated roller shutters, and centralized monitoring for a logistics warehouse."
+  },
+  {
+    "slug": "hotel-revolving-door",
+    "title": "Hotel Revolving Door Automation",
+    "tag": "Commercial",
+    "location": "Mombasa",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+    "description": "Automated revolving door installation with speed control, safety sensors, and integration with hotel access management."
+  },
+  {
+    "slug": "office-building-entrance",
+    "title": "Office Building Entrance System",
+    "tag": "Commercial",
+    "location": "Westlands, Nairobi",
+    "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+    "description": "Automated sliding doors with biometric access, visitor management integration, and 24/7 maintenance contract."
+  },
+  {
+    "slug": "estate-community-gates",
+    "title": "Gated Community Entry System",
+    "tag": "Residential",
+    "location": "Kiambu",
+    "image": "https://images.unsplash.com/photo-1600047509800-ba965f0a9450?w=800&q=80",
+    "description": "Dual-lane entry system with boom barriers, ANPR cameras, and guard house intercom for a 200-home estate."
+  },
+  {
+    "slug": "factory-security-gates",
+    "title": "Factory Security Gate Installation",
+    "tag": "Industrial",
+    "location": "Athi River",
+    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80",
+    "description": "Heavy-duty industrial gate automation with anti-crush safety, shift-based access schedules, and emergency override."
+  }
+]

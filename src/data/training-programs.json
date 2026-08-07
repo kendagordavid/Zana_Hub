@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "gate-installation-workshop",
+    "title": "5-Day Automated Gate Installation Workshop",
+    "skillArea": "Gate Automation",
+    "location": "Nairobi Training Centre",
+    "nextIntake": "2026-09-15",
+    "durationDays": 5,
+    "seatsLeft": 8,
+    "totalSeats": 20,
+    "price": 45000,
+    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80",
+    "description": "Intensive hands-on workshop covering complete automated gate installation from site survey to commissioning. Work on real equipment in our fully equipped training bay.",
+    "outcomes": [
+      "Perform site surveys and motor sizing",
+      "Install sliding and swing gate systems",
+      "Wire control boards and safety devices",
+      "Commission and troubleshoot installations",
+      "Prepare client handover documentation"
+    ],
+    "schedule": [
+      {
+        "day": "Day 1",
+        "topics": ["Site survey fundamentals", "Tools and equipment", "Safety briefing", "Motor types lab"]
+      },
+      {
+        "day": "Day 2",
+        "topics": ["Foundation and mounting", "Rack and pinion installation", "Practical: sliding gate setup"]
+      },
+      {
+        "day": "Day 3",
+        "topics": ["Control board wiring", "Photocells and loops", "Practical: full wiring exercise"]
+      },
+      {
+        "day": "Day 4",
+        "topics": ["Commissioning procedures", "Fault finding", "Practical: troubleshoot scenarios"]
+      },
+      {
+        "day": "Day 5",
+        "topics": ["Client handover", "Maintenance contracts", "Final assessment", "Certification"]
+      }
+    ],
+    "prerequisites": [
+      "Basic electrical knowledge",
+      "Introduction to Gate Automation (online) recommended"
+    ],
+    "toolsProvided": [
+      "Full toolkit for duration of course",
+      "PPE (helmet, gloves, safety boots)",
+      "Training manual and wiring guides"
+    ],
+    "certification": "Zana Hub Certified Gate Installer",
+    "instructor": {
+      "name": "Eng. James Mwangi",
+      "title": "Senior Automation Engineer",
+      "bio": "15+ years installing automated gates across East Africa. Lead trainer at Zana Hub with 500+ technicians certified."
+    }
+  },
+  {
+    "slug": "door-automation-certification",
+    "title": "Door Automation Field Certification",
+    "skillArea": "Door Automation",
+    "location": "Mombasa Workshop",
+    "nextIntake": "2026-10-01",
+    "durationDays": 7,
+    "seatsLeft": 5,
+    "totalSeats": 15,
+    "price": 62000,
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    "description": "Advanced certification program for automated door systems including sliding doors, revolving doors, and access-controlled entrances for commercial buildings.",
+    "outcomes": [
+      "Install and configure automatic sliding doors",
+      "Integrate access control with door operators",
+      "Service and maintain commercial door systems",
+      "Read and interpret technical drawings"
+    ],
+    "schedule": [
+      {
+        "day": "Day 1-2",
+        "topics": ["Door operator types", "Safety standards", "Mounting and alignment"]
+      },
+      {
+        "day": "Day 3-4",
+        "topics": ["Sensor configuration", "Access integration", "Hands-on installation"]
+      },
+      {
+        "day": "Day 5-7",
+        "topics": ["Commercial site simulation", "Maintenance procedures", "Final certification exam"]
+      }
+    ],
+    "prerequisites": [
+      "Gate Installation Workshop or 2+ years field experience",
+      "Electrical Safety for Installers completed"
+    ],
+    "toolsProvided": [
+      "Specialized door installation tools",
+      "Diagnostic equipment",
+      "Certification study materials"
+    ],
+    "certification": "Zana Hub Door Automation Specialist",
+    "instructor": {
+      "name": "Eng. Peter Kamau",
+      "title": "Door Systems Specialist",
+      "bio": "Certified by major door OEMs. Installed systems for hotels, hospitals, and airports across the region."
+    }
+  },
+  {
+    "slug": "access-control-bootcamp",
+    "title": "Access Control Systems Bootcamp",
+    "skillArea": "Access Control",
+    "location": "Nairobi Training Centre",
+    "nextIntake": "2026-08-20",
+    "durationDays": 3,
+    "seatsLeft": 12,
+    "totalSeats": 25,
+    "price": 28000,
+    "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80",
+    "description": "Fast-track bootcamp on card readers, biometric systems, and centralized access management for residential and commercial projects.",
+    "outcomes": [
+      "Configure card and biometric readers",
+      "Set up access control software",
+      "Integrate with gate and door systems"
+    ],
+    "schedule": [
+      {
+        "day": "Day 1",
+        "topics": ["Access control architecture", "Reader types", "Cabling standards"]
+      },
+      {
+        "day": "Day 2",
+        "topics": ["Software configuration", "User management", "Integration lab"]
+      },
+      {
+        "day": "Day 3",
+        "topics": ["Troubleshooting", "Site project", "Assessment"]
+      }
+    ],
+    "prerequisites": ["Basic networking knowledge"],
+    "toolsProvided": ["Demo access control kit", "Software licenses for training"],
+    "certification": "Zana Hub Access Control Technician",
+    "instructor": {
+      "name": "Eng. Sarah Okello",
+      "title": "Access Systems Engineer",
+      "bio": "Specializes in enterprise access control deployments for corporate and industrial clients."
+    }
+  }
+]

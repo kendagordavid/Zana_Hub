@@ -1,0 +1,123 @@
+[
+  {
+    "slug": "sliding-gate-motor-600kg",
+    "name": "Sliding Gate Motor 600kg",
+    "sku": "ZH-GM-600",
+    "category": "Gate motors",
+    "price": 38500,
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80"
+    ],
+    "description": "Heavy-duty sliding gate motor rated for gates up to 600kg. Includes control board, 2 remotes, and rack mounting hardware.",
+    "specs": {
+      "Max gate weight": "600 kg",
+      "Voltage": "220-240V AC",
+      "Opening speed": "12 m/min",
+      "Duty cycle": "Continuous",
+      "IP rating": "IP44",
+      "Warranty": "2 years"
+    }
+  },
+  {
+    "slug": "photocell-safety-beam",
+    "name": "Photocell Safety Beam Pair",
+    "sku": "ZH-PC-100",
+    "category": "Sensors",
+    "price": 4500,
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80"
+    ],
+    "description": "Infrared photocell pair for gate and door safety. Adjustable range up to 20 meters with weatherproof housing.",
+    "specs": {
+      "Range": "Up to 20 m",
+      "Voltage": "12-24V DC",
+      "IP rating": "IP65",
+      "Response time": "< 50 ms",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "slug": "4-channel-remote",
+    "name": "4-Channel Remote Control",
+    "sku": "ZH-RC-004",
+    "category": "Access control",
+    "price": 2800,
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1587825140708-dfaf7ae4cb09?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1587825140708-dfaf7ae4cb09?w=800&q=80"
+    ],
+    "description": "Rolling code 4-channel remote compatible with Zana Hub gate and door receivers. Long-range up to 50m.",
+    "specs": {
+      "Channels": "4",
+      "Frequency": "433.92 MHz",
+      "Range": "Up to 50 m",
+      "Battery": "CR2032 (included)",
+      "Coding": "Rolling code"
+    }
+  },
+  {
+    "slug": "control-board-universal",
+    "name": "Universal Gate Control Board",
+    "sku": "ZH-CB-200",
+    "category": "Spare parts",
+    "price": 8900,
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80"
+    ],
+    "description": "Replacement control board for sliding and swing gate motors. Supports photocells, loops, and keypad inputs.",
+    "specs": {
+      "Inputs": "Photocell, loop, keypad, remote",
+      "Outputs": "Motor, lamp, lock",
+      "Voltage": "220-240V AC",
+      "Soft start/stop": "Yes",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "slug": "installer-toolkit-pro",
+    "name": "Installer Toolkit Pro",
+    "sku": "ZH-TK-PRO",
+    "category": "Tools",
+    "price": 15500,
+    "inStock": true,
+    "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80"
+    ],
+    "description": "Professional toolkit for gate and door installers. Includes crimpers, multimeter, cable tools, and carrying case.",
+    "specs": {
+      "Pieces": "32",
+      "Case": "Hard shell with foam",
+      "Multimeter": "Digital, auto-ranging",
+      "Weight": "4.2 kg"
+    }
+  },
+  {
+    "slug": "swing-gate-motor-pair",
+    "name": "Swing Gate Motor Pair (400kg)",
+    "sku": "ZH-SG-400",
+    "category": "Gate motors",
+    "price": 52000,
+    "inStock": false,
+    "image": "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800&q=80"
+    ],
+    "description": "Hydraulic swing gate operator pair for gates up to 400kg per leaf. Ideal for residential and light commercial use.",
+    "specs": {
+      "Max gate weight": "400 kg per leaf",
+      "Voltage": "220-240V AC",
+      "Opening angle": "Up to 110°",
+      "IP rating": "IP54",
+      "Warranty": "2 years"
+    }
+  }
+]
