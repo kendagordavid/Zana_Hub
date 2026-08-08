@@ -32,16 +32,22 @@ const testimonials = [
 export function FeaturedCourses() {
   const featured = courses.slice(0, 3);
   return (
-    <section className="py-16">
+    <section className="section-wash-cyan py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-brand-cyan">
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-cyan">
               Online learning
             </p>
-            <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Featured courses</h2>
+            <h2 className="mt-1 text-2xl font-bold text-brand-indigo sm:text-3xl">
+              Featured courses
+            </h2>
           </div>
-          <Button variant="outline" render={<Link href="/learn" />}>
+          <Button
+            variant="outline"
+            className="border-brand-cyan/30 hover:border-brand-cyan hover:bg-brand-cyan/5 hover:text-brand-cyan"
+            render={<Link href="/learn" />}
+          >
             View all
             <ArrowRight className="size-4" />
           </Button>
@@ -59,16 +65,22 @@ export function FeaturedCourses() {
 export function UpcomingTraining() {
   const upcoming = trainingPrograms.slice(0, 2);
   return (
-    <section className="border-y bg-secondary/50 py-16">
+    <section className="section-wash-amber border-y border-brand-gold/10 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-brand-amber">
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
               Hands-on training
             </p>
-            <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Upcoming programs</h2>
+            <h2 className="mt-1 text-2xl font-bold text-brand-indigo sm:text-3xl">
+              Upcoming programs
+            </h2>
           </div>
-          <Button variant="outline" render={<Link href="/training" />}>
+          <Button
+            variant="outline"
+            className="border-brand-gold/30 hover:border-brand-gold hover:bg-brand-gold/5 hover:text-brand-gold"
+            render={<Link href="/training" />}
+          >
             View all
             <ArrowRight className="size-4" />
           </Button>
@@ -86,16 +98,22 @@ export function UpcomingTraining() {
 export function PopularProducts() {
   const popular = products.slice(0, 4);
   return (
-    <section className="py-16">
+    <section className="section-wash-violet py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium uppercase tracking-wider text-emerald-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-emerald">
               Engineering shop
             </p>
-            <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Popular products</h2>
+            <h2 className="mt-1 text-2xl font-bold text-brand-indigo sm:text-3xl">
+              Popular products
+            </h2>
           </div>
-          <Button variant="outline" render={<Link href="/products" />}>
+          <Button
+            variant="outline"
+            className="border-brand-emerald/30 hover:border-brand-emerald hover:bg-brand-emerald/5 hover:text-brand-emerald"
+            render={<Link href="/products" />}
+          >
             Shop all
             <ArrowRight className="size-4" />
           </Button>

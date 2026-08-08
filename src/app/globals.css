@@ -11,8 +11,14 @@
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-indigo: var(--brand-indigo);
   --color-brand-amber: var(--brand-amber);
+  --color-brand-gold: var(--brand-gold);
   --color-brand-cyan: var(--brand-cyan);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-blue: var(--brand-blue);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,41 +58,47 @@
 }
 
 :root {
-  --brand-navy: #0f172a;
+  --brand-navy: #070b1a;
+  --brand-indigo: #1e1b4b;
   --brand-amber: #f59e0b;
-  --brand-cyan: #06b6d4;
-  --background: #f8fafc;
-  --foreground: #1e293b;
+  --brand-gold: #fbbf24;
+  --brand-cyan: #22d3ee;
+  --brand-teal: #2dd4bf;
+  --brand-violet: #a78bfa;
+  --brand-emerald: #34d399;
+  --brand-blue: #60a5fa;
+  --background: #f4f7ff;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #1e293b;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #1e293b;
-  --primary: #0f172a;
+  --popover-foreground: #0f172a;
+  --primary: #1e1b4b;
   --primary-foreground: #f8fafc;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary: #eef2ff;
+  --secondary-foreground: #1e1b4b;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #fef3c7;
-  --accent-foreground: #92400e;
+  --accent: #ecfeff;
+  --accent-foreground: #0e7490;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #f59e0b;
-  --chart-1: #f59e0b;
-  --chart-2: #06b6d4;
-  --chart-3: #0f172a;
-  --chart-4: #64748b;
-  --chart-5: #94a3b8;
-  --radius: 0.625rem;
-  --sidebar: #0f172a;
+  --border: #e0e7ff;
+  --input: #e0e7ff;
+  --ring: #22d3ee;
+  --chart-1: #fbbf24;
+  --chart-2: #22d3ee;
+  --chart-3: #a78bfa;
+  --chart-4: #34d399;
+  --chart-5: #60a5fa;
+  --radius: 0.75rem;
+  --sidebar: #070b1a;
   --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #f59e0b;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #1e293b;
+  --sidebar-primary: #fbbf24;
+  --sidebar-primary-foreground: #070b1a;
+  --sidebar-accent: #1e1b4b;
   --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #334155;
-  --sidebar-ring: #f59e0b;
+  --sidebar-border: #312e81;
+  --sidebar-ring: #22d3ee;
 }
 
 @layer base {
@@ -94,7 +106,15 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: linear-gradient(
+      165deg,
+      #f4f7ff 0%,
+      #faf5ff 35%,
+      #f0fdfa 70%,
+      #f4f7ff 100%
+    );
+    background-attachment: fixed;
   }
   html {
     @apply font-sans scroll-smooth;
@@ -112,9 +132,120 @@
 @layer utilities {
   .blueprint-grid {
     background-image:
-      linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
+      linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      #070b1a 0%,
+      #1e1b4b 40%,
+      #0c4a6e 75%,
+      #134e4a 100%
+    );
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 40%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-text-cyan {
+    background: linear-gradient(135deg, #22d3ee 0%, #2dd4bf 50%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-glow {
+    box-shadow:
+      0 0 20px rgba(251, 191, 36, 0.35),
+      0 4px 14px rgba(251, 191, 36, 0.2);
+  }
+
+  .btn-glow:hover {
+    box-shadow:
+      0 0 28px rgba(251, 191, 36, 0.5),
+      0 6px 20px rgba(251, 191, 36, 0.3);
+  }
+
+  .card-glow {
+    box-shadow:
+      0 1px 3px rgba(30, 27, 75, 0.06),
+      0 8px 24px rgba(30, 27, 75, 0.08);
+  }
+
+  .card-glow:hover {
+    box-shadow:
+      0 4px 12px rgba(34, 211, 238, 0.12),
+      0 16px 40px rgba(30, 27, 75, 0.12);
+  }
+
+  .section-wash-cyan {
+    background: linear-gradient(
+      180deg,
+      rgba(236, 254, 255, 0.6) 0%,
+      transparent 100%
+    );
+  }
+
+  .section-wash-amber {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 251, 235, 0.7) 0%,
+      rgba(238, 242, 255, 0.5) 100%
+    );
+  }
+
+  .section-wash-violet {
+    background: linear-gradient(
+      135deg,
+      rgba(245, 243, 255, 0.8) 0%,
+      rgba(236, 254, 255, 0.4) 100%
+    );
+  }
+
+  .footer-gradient {
+    background: linear-gradient(
+      180deg,
+      #070b1a 0%,
+      #1e1b4b 50%,
+      #0f172a 100%
+    );
+  }
+
+  .glow-orb-cyan {
+    background: radial-gradient(
+      circle,
+      rgba(34, 211, 238, 0.25) 0%,
+      transparent 70%
+    );
+  }
+
+  .glow-orb-amber {
+    background: radial-gradient(
+      circle,
+      rgba(251, 191, 36, 0.2) 0%,
+      transparent 70%
+    );
+  }
+
+  .glow-orb-violet {
+    background: radial-gradient(
+      circle,
+      rgba(167, 139, 250, 0.18) 0%,
+      transparent 70%
+    );
+  }
+
+  .glass-header {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(224, 231, 255, 0.8);
   }
 
   .corner-brackets {
@@ -125,10 +256,11 @@
   .corner-brackets::after {
     content: "";
     position: absolute;
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-color: var(--brand-cyan);
-    opacity: 0.4;
+    opacity: 0.55;
+    z-index: 1;
   }
 
   .corner-brackets::before {
@@ -143,5 +275,25 @@
     right: 8px;
     border-bottom: 2px solid;
     border-right: 2px solid;
+  }
+
+  .pillar-learn {
+    --pillar-color: #22d3ee;
+    --pillar-bg: rgba(34, 211, 238, 0.12);
+  }
+
+  .pillar-training {
+    --pillar-color: #fbbf24;
+    --pillar-bg: rgba(251, 191, 36, 0.12);
+  }
+
+  .pillar-products {
+    --pillar-color: #34d399;
+    --pillar-bg: rgba(52, 211, 153, 0.12);
+  }
+
+  .pillar-consultancy {
+    --pillar-color: #a78bfa;
+    --pillar-bg: rgba(167, 139, 250, 0.12);
   }
 }
