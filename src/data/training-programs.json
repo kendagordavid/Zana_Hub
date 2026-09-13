@@ -9,7 +9,7 @@
     "seatsLeft": 8,
     "totalSeats": 20,
     "price": 45000,
-    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80",
     "description": "Intensive hands-on workshop covering complete automated gate installation from site survey to commissioning. Work on real equipment in our fully equipped training bay.",
     "outcomes": [
       "Perform site surveys and motor sizing",
@@ -66,7 +66,7 @@
     "seatsLeft": 5,
     "totalSeats": 15,
     "price": 62000,
-    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1661780249818-89d56c3072b1?w=800&q=80",
     "description": "Advanced certification program for automated door systems including sliding doors, revolving doors, and access-controlled entrances for commercial buildings.",
     "outcomes": [
       "Install and configure automatic sliding doors",
@@ -114,7 +114,7 @@
     "seatsLeft": 12,
     "totalSeats": 25,
     "price": 28000,
-    "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80",
     "description": "Fast-track bootcamp on card readers, biometric systems, and centralized access management for residential and commercial projects.",
     "outcomes": [
       "Configure card and biometric readers",

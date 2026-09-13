@@ -6,12 +6,14 @@ import {
   UpcomingTraining,
 } from "@/components/home/sections";
 import { Hero } from "@/components/home/hero";
+import { HomeAnnouncements } from "@/components/home/home-announcements";
 import { CtaStrip } from "@/components/shared/cta-strip";
 import { TrustBar } from "@/components/shared/trust-bar";
 
 export default function HomePage() {
   return (
     <>
+      <HomeAnnouncements />
       <Hero />
       <TrustBar />
       <FeaturedCourses />

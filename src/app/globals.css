@@ -11,14 +11,22 @@
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-foreground: var(--brand-primary-foreground);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-warm: var(--brand-warm);
   --color-brand-indigo: var(--brand-indigo);
   --color-brand-amber: var(--brand-amber);
   --color-brand-gold: var(--brand-gold);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-teal: var(--brand-teal);
-  --color-brand-violet: var(--brand-violet);
   --color-brand-emerald: var(--brand-emerald);
-  --color-brand-blue: var(--brand-blue);
+  --color-brand-violet: var(--brand-violet);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -58,47 +66,71 @@
 }
 
 :root {
-  --brand-navy: #070b1a;
-  --brand-indigo: #1e1b4b;
-  --brand-amber: #f59e0b;
-  --brand-gold: #fbbf24;
-  --brand-cyan: #22d3ee;
-  --brand-teal: #2dd4bf;
-  --brand-violet: #a78bfa;
-  --brand-emerald: #34d399;
-  --brand-blue: #60a5fa;
-  --background: #f4f7ff;
-  --foreground: #0f172a;
+  /* Brand palette — earthy Kenyan-inspired, not purple-gradient template */
+  --brand-navy: #1a2e1f;
+  --brand-primary: #1b4332;
+  --brand-primary-foreground: #f8f6f1;
+  --brand-secondary: #c45c26;
+  --brand-accent: #2d6a4f;
+  --brand-warm: #d4a373;
+  --brand-indigo: #1b4332;
+  --brand-amber: #c45c26;
+  --brand-gold: #d4a373;
+  --brand-cyan: #40916c;
+  --brand-teal: #52b788;
+  --brand-emerald: #2d6a4f;
+  --brand-violet: #6b4c9a;
+
+  /* Semantic */
+  --success: #2d6a4f;
+  --success-foreground: #f0fdf4;
+  --warning: #b45309;
+  --warning-foreground: #fffbeb;
+
+  /* Neutrals */
+  --background: #faf8f4;
+  --foreground: #1a2e1f;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1a2e1f;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #1e1b4b;
-  --primary-foreground: #f8fafc;
-  --secondary: #eef2ff;
-  --secondary-foreground: #1e1b4b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #ecfeff;
-  --accent-foreground: #0e7490;
+  --popover-foreground: #1a2e1f;
+  --primary: #1b4332;
+  --primary-foreground: #f8f6f1;
+  --secondary: #ede8df;
+  --secondary-foreground: #1b4332;
+  --muted: #f0ebe3;
+  --muted-foreground: #5c6b5e;
+  --accent: #e8f0eb;
+  --accent-foreground: #1b4332;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e0e7ff;
-  --input: #e0e7ff;
-  --ring: #22d3ee;
-  --chart-1: #fbbf24;
-  --chart-2: #22d3ee;
-  --chart-3: #a78bfa;
-  --chart-4: #34d399;
-  --chart-5: #60a5fa;
-  --radius: 0.75rem;
-  --sidebar: #070b1a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #fbbf24;
-  --sidebar-primary-foreground: #070b1a;
-  --sidebar-accent: #1e1b4b;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #312e81;
-  --sidebar-ring: #22d3ee;
+  --border: #d9d2c5;
+  --input: #d9d2c5;
+  --ring: #40916c;
+  --chart-1: #d4a373;
+  --chart-2: #40916c;
+  --chart-3: #c45c26;
+  --chart-4: #2d6a4f;
+  --chart-5: #52b788;
+  --radius: 0.5rem;
+  --sidebar: #1a2e1f;
+  --sidebar-foreground: #f8f6f1;
+  --sidebar-primary: #d4a373;
+  --sidebar-primary-foreground: #1a2e1f;
+  --sidebar-accent: #1b4332;
+  --sidebar-accent-foreground: #f8f6f1;
+  --sidebar-border: #2d6a4f;
+  --sidebar-ring: #40916c;
+
+  /* Type scale */
+  --text-caption: 0.75rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-h6: 1rem;
+  --text-h5: 1.125rem;
+  --text-h4: 1.25rem;
+  --text-h3: 1.5rem;
+  --text-h2: 1.875rem;
+  --text-h1: 2.5rem;
 }
 
 @layer base {
@@ -106,194 +138,123 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply text-foreground;
-    background: linear-gradient(
-      165deg,
-      #f4f7ff 0%,
-      #faf5ff 35%,
-      #f0fdfa 70%,
-      #f4f7ff 100%
-    );
-    background-attachment: fixed;
+    @apply bg-background text-foreground;
   }
   html {
     @apply font-sans scroll-smooth;
   }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
+  h1 {
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h1);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+  }
+  h4 {
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h4);
+    line-height: 1.3;
+  }
+  h5 {
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h5);
+    line-height: 1.4;
+  }
   h6 {
-    font-family: var(--font-heading), var(--font-sans), sans-serif;
+    font-family: var(--font-heading), var(--font-sans), serif;
+    font-size: var(--text-h6);
+    line-height: 1.4;
   }
 }
 
 @layer utilities {
-  .blueprint-grid {
-    background-image:
-      linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
-    background-size: 28px 28px;
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: 1.5;
+  }
+  .text-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: 1.6;
   }
 
-  .hero-gradient {
-    background: linear-gradient(
-      135deg,
-      #070b1a 0%,
-      #1e1b4b 40%,
-      #0c4a6e 75%,
-      #134e4a 100%
-    );
+  .accent-rule {
+    width: 3rem;
+    height: 3px;
+    background: var(--brand-secondary);
   }
 
-  .gradient-text {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 40%, #22d3ee 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .surface-elevated {
+    background: var(--card);
+    border: 1px solid var(--border);
   }
 
-  .gradient-text-cyan {
-    background: linear-gradient(135deg, #22d3ee 0%, #2dd4bf 50%, #60a5fa 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .surface-inset {
+    background: var(--muted);
+    border: 1px solid var(--border);
   }
 
-  .btn-glow {
-    box-shadow:
-      0 0 20px rgba(251, 191, 36, 0.35),
-      0 4px 14px rgba(251, 191, 36, 0.2);
+  .btn-primary {
+    background: var(--brand-primary);
+    color: var(--brand-primary-foreground);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover {
+    background: var(--brand-accent);
   }
 
-  .btn-glow:hover {
-    box-shadow:
-      0 0 28px rgba(251, 191, 36, 0.5),
-      0 6px 20px rgba(251, 191, 36, 0.3);
+  .link-underline {
+    position: relative;
   }
-
-  .card-glow {
-    box-shadow:
-      0 1px 3px rgba(30, 27, 75, 0.06),
-      0 8px 24px rgba(30, 27, 75, 0.08);
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--brand-secondary);
+    transition: width 0.25s ease;
   }
-
-  .card-glow:hover {
-    box-shadow:
-      0 4px 12px rgba(34, 211, 238, 0.12),
-      0 16px 40px rgba(30, 27, 75, 0.12);
-  }
-
-  .section-wash-cyan {
-    background: linear-gradient(
-      180deg,
-      rgba(236, 254, 255, 0.6) 0%,
-      transparent 100%
-    );
-  }
-
-  .section-wash-amber {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 251, 235, 0.7) 0%,
-      rgba(238, 242, 255, 0.5) 100%
-    );
-  }
-
-  .section-wash-violet {
-    background: linear-gradient(
-      135deg,
-      rgba(245, 243, 255, 0.8) 0%,
-      rgba(236, 254, 255, 0.4) 100%
-    );
-  }
-
-  .footer-gradient {
-    background: linear-gradient(
-      180deg,
-      #070b1a 0%,
-      #1e1b4b 50%,
-      #0f172a 100%
-    );
-  }
-
-  .glow-orb-cyan {
-    background: radial-gradient(
-      circle,
-      rgba(34, 211, 238, 0.25) 0%,
-      transparent 70%
-    );
-  }
-
-  .glow-orb-amber {
-    background: radial-gradient(
-      circle,
-      rgba(251, 191, 36, 0.2) 0%,
-      transparent 70%
-    );
-  }
-
-  .glow-orb-violet {
-    background: radial-gradient(
-      circle,
-      rgba(167, 139, 250, 0.18) 0%,
-      transparent 70%
-    );
+  .link-underline:hover::after,
+  .link-underline[data-active="true"]::after {
+    width: 100%;
   }
 
   .glass-header {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(224, 231, 255, 0.8);
+    background: rgba(250, 248, 244, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-header[data-scrolled="true"] {
+    background: rgba(250, 248, 244, 0.96);
+    box-shadow: 0 1px 0 var(--border);
   }
 
-  .corner-brackets {
-    position: relative;
+  .footer-gradient {
+    background: var(--brand-navy);
   }
 
-  .corner-brackets::before,
-  .corner-brackets::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border-color: var(--brand-cyan);
-    opacity: 0.55;
-    z-index: 1;
+  .image-frame {
+    border: 1px solid var(--border);
+    box-shadow: 8px 8px 0 var(--brand-warm);
   }
 
-  .corner-brackets::before {
-    top: 8px;
-    left: 8px;
-    border-top: 2px solid;
-    border-left: 2px solid;
-  }
-
-  .corner-brackets::after {
-    bottom: 8px;
-    right: 8px;
-    border-bottom: 2px solid;
-    border-right: 2px solid;
-  }
-
-  .pillar-learn {
-    --pillar-color: #22d3ee;
-    --pillar-bg: rgba(34, 211, 238, 0.12);
-  }
-
-  .pillar-training {
-    --pillar-color: #fbbf24;
-    --pillar-bg: rgba(251, 191, 36, 0.12);
-  }
-
-  .pillar-products {
-    --pillar-color: #34d399;
-    --pillar-bg: rgba(52, 211, 153, 0.12);
-  }
-
-  .pillar-consultancy {
-    --pillar-color: #a78bfa;
-    --pillar-bg: rgba(167, 139, 250, 0.12);
+  .section-label {
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-secondary);
   }
 }

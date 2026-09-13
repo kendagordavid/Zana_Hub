@@ -14,25 +14,23 @@ import type { Course } from "@/types";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <Card className="card-glow corner-brackets group overflow-hidden border-brand-cyan/10 transition-all duration-300 hover:-translate-y-1 hover:border-brand-cyan/30">
+    <Card className="group overflow-hidden rounded-sm border-border transition-colors hover:border-brand-primary/30">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={course.image}
-          alt={course.title}
+          alt={`Course thumbnail: ${course.title}`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-brand-indigo/80 via-transparent to-transparent opacity-60" />
-        <Badge className="absolute top-3 left-3 border-0 bg-brand-cyan/90 text-brand-navy font-semibold shadow-lg">
+        <Badge className="absolute top-3 left-3 border-0 bg-brand-primary text-brand-primary-foreground font-semibold">
           {course.level}
         </Badge>
       </div>
       <CardHeader className="pb-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand-cyan">
-          {course.category}
-        </p>
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-brand-indigo group-hover:text-brand-cyan">
+        <p className="section-label">{course.category}</p>
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-brand-primary">
           {course.title}
         </h3>
         <p className="text-sm text-muted-foreground">{course.instructor}</p>
@@ -40,28 +38,28 @@ export function CourseCard({ course }: { course: Course }) {
       <CardContent className="pb-2">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="flex items-center gap-1">
-            <Clock className="size-3.5 text-brand-teal" />
+            <Clock className="size-3.5 text-brand-accent" />
             {course.duration}
           </span>
           <span className="flex items-center gap-1">
-            <BookOpen className="size-3.5 text-brand-teal" />
+            <BookOpen className="size-3.5 text-brand-accent" />
             {course.modules} modules
           </span>
           <span className="flex items-center gap-1">
-            <Star className="size-3.5 fill-brand-gold text-brand-gold" />
+            <Star className="size-3.5 fill-brand-warm text-brand-warm" />
             {course.rating}
           </span>
         </div>
-        <p className="mt-3 text-xl font-bold gradient-text-cyan">
+        <p className="mt-3 text-xl font-bold text-brand-secondary">
           {formatPrice(course.price)}
         </p>
       </CardContent>
       <CardFooter>
         <Button
-          className="w-full border-0 bg-linear-to-r from-brand-indigo to-brand-navy font-medium hover:from-brand-navy hover:to-brand-indigo"
+          className="w-full btn-primary font-medium"
           render={<Link href={`/learn/${course.slug}`} />}
         >
-          View course
+          View course details
         </Button>
       </CardFooter>
     </Card>

@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
+import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
+import { withAuth } from "@workos-inc/authkit-nextjs";
+import { AuthSetupNotice } from "@/components/auth/auth-setup-notice";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Toaster } from "@/components/ui/sonner";
+import { isAuthConfigured } from "@/lib/auth-config";
+import {
+  getDashboardPathForRole,
+  getUserRole,
+} from "@/lib/user-role";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const sourceSans = Source_Sans_3({
   variable: "--font-sans",
+  subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-heading",
   subsets: ["latin"],
 });
 
@@ -23,16 +37,39 @@ export const metadata: Metadata = {
     "Engineering knowledge, skills, products, and services — in one hub. Online courses, hands-on training, automation products, and technical consultancy.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  let initialAuth: React.ComponentProps<typeof AuthKitProvider>["initialAuth"] =
+    { user: null };
+  let dashboardPath: string | undefined;
+
+  if (isAuthConfigured()) {
+    try {
+      const auth = await withAuth();
+      const { accessToken, ...rest } = auth;
+      void accessToken;
+      initialAuth = rest;
+      if (auth.user) {
+        const role = await getUserRole(auth.user);
+        dashboardPath = getDashboardPathForRole(role);
+      }
+    } catch {
+      // Proxy/middleware may be unavailable during misconfiguration.
+    }
+  }
+
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AuthKitProvider initialAuth={initialAuth}>
+          <AuthSetupNotice />
+          <Header dashboardPath={dashboardPath} />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <Toaster position="top-center" richColors closeButton />
+        </AuthKitProvider>
       </body>
     </html>
   );

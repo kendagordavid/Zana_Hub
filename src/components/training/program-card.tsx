@@ -20,35 +20,35 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
   });
 
   return (
-    <Card className="card-glow corner-brackets group overflow-hidden border-brand-gold/10 transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/30">
+    <Card className="group overflow-hidden rounded-sm border-border transition-colors hover:border-brand-secondary/40">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={program.image}
-          alt={program.title}
+          alt={`Training program: ${program.title}`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-          sizes="(max-width: 768px) 100vw, 33vw"
+          loading="lazy"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-brand-indigo/70 via-transparent to-transparent opacity-60" />
-        <Badge className="absolute top-3 left-3 border-0 bg-linear-to-r from-brand-gold to-brand-amber font-semibold text-brand-navy shadow-lg">
+        <Badge className="absolute top-3 left-3 border-0 bg-brand-secondary font-semibold text-white">
           {program.skillArea}
         </Badge>
       </div>
       <CardHeader className="pb-2">
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-brand-indigo group-hover:text-brand-gold">
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-brand-primary">
           {program.title}
         </h3>
         <div className="flex flex-col gap-1.5 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <Calendar className="size-3.5 shrink-0 text-brand-gold" />
+            <Calendar className="size-3.5 shrink-0 text-brand-secondary" />
             Next intake: {intakeDate}
           </span>
           <span className="flex items-center gap-1.5">
-            <MapPin className="size-3.5 shrink-0 text-brand-violet" />
+            <MapPin className="size-3.5 shrink-0 text-brand-accent" />
             {program.location}
           </span>
           <span className="flex items-center gap-1.5">
-            <Users className="size-3.5 shrink-0 text-brand-teal" />
+            <Users className="size-3.5 shrink-0 text-brand-accent" />
             {program.seatsLeft} seats left of {program.totalSeats}
           </span>
         </div>
@@ -57,23 +57,23 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
         <p className="text-sm text-muted-foreground">
           {program.durationDays}-day hands-on program
         </p>
-        <p className="mt-2 text-xl font-bold gradient-text">
+        <p className="mt-2 text-xl font-bold text-brand-secondary">
           {formatPrice(program.price)}
         </p>
       </CardContent>
       <CardFooter className="gap-2">
         <Button
           variant="outline"
-          className="flex-1 border-brand-indigo/20 hover:border-brand-indigo hover:bg-brand-indigo/5"
+          className="flex-1 border-brand-primary/20 hover:border-brand-primary hover:bg-accent"
           render={<Link href={`/training/${program.slug}`} />}
         >
-          Details
+          Program details
         </Button>
         <Button
-          className="btn-glow flex-1 border-0 bg-linear-to-r from-brand-gold to-brand-amber font-semibold text-brand-navy"
+          className="flex-1 btn-primary font-semibold"
           render={<Link href={`/training/${program.slug}/enroll`} />}
         >
-          Enroll
+          Reserve a seat
         </Button>
       </CardFooter>
     </Card>

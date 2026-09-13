@@ -24,35 +24,49 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="footer-gradient relative overflow-hidden text-slate-300">
-      <div className="blueprint-grid absolute inset-0 opacity-30" />
-      <div className="glow-orb-cyan pointer-events-none absolute -top-24 right-0 size-64 rounded-full blur-3xl opacity-50" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="footer-gradient text-brand-primary-foreground/80">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-brand-gold to-brand-amber text-brand-navy shadow-[0_4px_14px_rgba(251,191,36,0.3)]">
+              <div className="flex size-9 items-center justify-center rounded-sm bg-brand-warm text-brand-navy">
                 <Zap className="size-5" />
               </div>
-              <span className="text-lg font-bold text-white">Zana Hub</span>
+              <span className="font-heading text-lg font-bold text-brand-primary-foreground">
+                Zana Hub
+              </span>
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Engineering solutions for learning, skills, and automation.
+            <p className="mt-3 text-sm leading-relaxed text-brand-primary-foreground/65">
+              Engineering knowledge, skills, products, and services for Kenyan
+              installers and businesses.
             </p>
+            <div className="mt-4 space-y-2 text-sm">
+              <p className="flex items-center gap-2">
+                <MapPin className="size-4 shrink-0 text-brand-warm" />
+                Nairobi, Kenya
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="size-4 shrink-0 text-brand-warm" />
+                +254 700 000 000
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="size-4 shrink-0 text-brand-warm" />
+                hello@zanahub.co.ke
+              </p>
+            </div>
           </div>
 
-          {Object.entries(footerLinks).map(([key, links]) => (
-            <div key={key}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-cyan capitalize">
-                {key === "shop" ? "Products" : key}
+          {Object.entries(footerLinks).map(([section, links]) => (
+            <div key={section}>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-warm">
+                {section}
               </h3>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-3 space-y-2">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 transition-colors hover:text-brand-gold"
+                      className="text-sm transition-colors hover:text-brand-primary-foreground"
                     >
                       {link.label}
                     </Link>
@@ -63,24 +77,8 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-4 text-sm text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <Phone className="size-3.5 text-brand-teal" />
-              +254 700 123 456
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Mail className="size-3.5 text-brand-teal" />
-              info@zanahub.co.ke
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="size-3.5 text-brand-teal" />
-              Nairobi, Kenya
-            </span>
-          </div>
-          <p className="text-sm text-slate-500">
-            &copy; {new Date().getFullYear()} Zana Hub. All rights reserved.
-          </p>
+        <div className="mt-10 border-t border-brand-primary-foreground/15 pt-6 text-center text-sm text-brand-primary-foreground/50">
+          © {new Date().getFullYear()} Zana Hub. All rights reserved.
         </div>
       </div>
     </footer>

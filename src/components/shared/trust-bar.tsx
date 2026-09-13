@@ -1,53 +1,39 @@
 import { Award, Briefcase, Users } from "lucide-react";
 
 const stats = [
-  {
-    icon: Briefcase,
-    value: "12+",
-    label: "Years in service",
-    color: "text-brand-gold",
-    bg: "bg-brand-gold/15",
-    glow: "shadow-[0_0_20px_rgba(251,191,36,0.2)]",
-  },
-  {
-    icon: Users,
-    value: "2,500+",
-    label: "Students trained",
-    color: "text-brand-cyan",
-    bg: "bg-brand-cyan/15",
-    glow: "shadow-[0_0_20px_rgba(34,211,238,0.2)]",
-  },
-  {
-    icon: Award,
-    value: "800+",
-    label: "Projects completed",
-    color: "text-brand-emerald",
-    bg: "bg-brand-emerald/15",
-    glow: "shadow-[0_0_20px_rgba(52,211,153,0.2)]",
-  },
+  { icon: Briefcase, value: "12+", label: "Years in service" },
+  { icon: Users, value: "2,500+", label: "Students trained" },
+  { icon: Award, value: "800+", label: "Projects completed" },
 ];
 
 export function TrustBar() {
   return (
-    <section className="relative overflow-hidden border-y border-brand-indigo/20 bg-linear-to-r from-brand-navy via-brand-indigo to-brand-navy py-10 text-white">
-      <div className="blueprint-grid absolute inset-0 opacity-40" />
-      <div className="relative mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-transform hover:-translate-y-0.5"
-          >
-            <div
-              className={`flex size-13 shrink-0 items-center justify-center rounded-xl ${stat.bg} ${stat.color} ${stat.glow}`}
-            >
-              <stat.icon className="size-6" />
+    <section
+      aria-label="Platform statistics"
+      className="border-b border-border bg-brand-primary py-6 text-brand-primary-foreground"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p className="max-w-xs text-sm leading-relaxed text-brand-primary-foreground/80">
+          Trusted by installers, estate managers, and training partners across
+          East Africa since 2012.
+        </p>
+        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-3">
+              <stat.icon
+                className="size-4 shrink-0 text-brand-warm"
+                aria-hidden
+              />
+              <div>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="text-xl font-bold tabular-nums">{stat.value}</dd>
+                <dd className="text-caption text-brand-primary-foreground/70">
+                  {stat.label}
+                </dd>
+              </div>
             </div>
-            <div>
-              <p className="text-2xl font-bold gradient-text">{stat.value}</p>
-              <p className="text-sm text-slate-400">{stat.label}</p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
     </section>
   );
