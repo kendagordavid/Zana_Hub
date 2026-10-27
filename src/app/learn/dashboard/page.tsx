@@ -11,8 +11,15 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import {
+  Achievements,
+  ActivityWeek,
+  CourseProgress,
+  LearnerStats,
+} from "@/components/learn/learner-stats";
+import { requireRole } from "@/lib/auth-guards";
 import { courses } from "@/lib/data";
+import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Student Dashboard" };
@@ -25,8 +32,15 @@ const sidebarLinks = [
 ];
 
 const enrolledCourse = courses[0];
+const enrolledLessons = enrolledCourse
+  ? getPublishedLmsLessonsForCourse(enrolledCourse.slug)
+  : [];
+const nextLesson = enrolledLessons[0];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const { user } = await requireRole("student");
+  const displayName = user.firstName ?? user.email?.split("@")[0] ?? "Student";
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs
@@ -40,12 +54,12 @@ export default function DashboardPage() {
       <div className="flex items-center gap-2">
         <LayoutDashboard className="size-6 text-brand-cyan" />
         <h1 className="text-3xl font-bold">Student dashboard</h1>
-        <Badge variant="outline" className="ml-2">
-          Mock preview
+        <Badge variant="outline" className="ml-2 border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan">
+          Student
         </Badge>
       </div>
       <p className="mt-2 text-muted-foreground">
-        Track your enrolled courses, progress, and certificates.
+        Welcome back, {displayName}. Track your enrolled courses, progress, and certificates.
       </p>
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row">
@@ -70,6 +84,8 @@ export default function DashboardPage() {
         </aside>
 
         <div className="flex-1 space-y-6">
+          <LearnerStats />
+
           {enrolledCourse && (
             <Card className="corner-brackets overflow-hidden">
               <div className="grid lg:grid-cols-3">
@@ -81,21 +97,28 @@ export default function DashboardPage() {
                   <p className="text-sm text-muted-foreground">
                     {enrolledCourse.instructor} · {enrolledCourse.duration}
                   </p>
-                  <div className="mt-4">
-                    <div className="flex justify-between text-sm">
-                      <span>Overall progress</span>
-                      <span className="font-semibold">62%</span>
-                    </div>
-                    <Progress value={62} className="mt-2 h-2" />
-                  </div>
+                  <CourseProgress
+                    lessonIds={enrolledLessons.map((lesson) => lesson.id)}
+                  />
                 </CardHeader>
                 <CardContent className="flex flex-col justify-center border-t lg:border-t-0 lg:border-l">
                   <p className="text-sm font-medium">Next lesson</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Module 3: Control board wiring basics
+                    {nextLesson?.moduleTitle
+                      ? `${nextLesson.moduleTitle}: ${nextLesson.title}`
+                      : "Control board wiring basics"}
                   </p>
                   <Button
-                    className="mt-4 bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                    className="mt-4 btn-primary"
+                    render={
+                      <Link
+                        href={
+                          nextLesson
+                            ? `/learn/${enrolledCourse.slug}/lesson/${nextLesson.id}`
+                            : `/learn/${enrolledCourse.slug}`
+                        }
+                      />
+                    }
                   >
                     <Play className="size-4" />
                     Continue learning
@@ -105,28 +128,19 @@ export default function DashboardPage() {
             </Card>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">Modules completed</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold">
-                  4 <span className="text-lg font-normal text-muted-foreground">/ 6</span>
+          <Card>
+            <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-semibold">This week</p>
+                <p className="text-sm text-muted-foreground">
+                  Days you completed a lesson or knowledge check
                 </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">Lessons watched</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold">
-                  15 <span className="text-lg font-normal text-muted-foreground">/ 24</span>
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+              <ActivityWeek />
+            </CardContent>
+          </Card>
+
+          <Achievements />
 
           <Card className="corner-brackets">
             <CardHeader>

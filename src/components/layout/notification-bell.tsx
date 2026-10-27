@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Bell, BookOpen, Calendar, Info, Megaphone } from "lucide-react";
+import { Bell, BookOpen, Calendar, Info, Megaphone, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +18,7 @@ const typeIcons: Record<NotificationType, typeof Bell> = {
   training: Calendar,
   deadline: Megaphone,
   system: Info,
+  ecosystem: Sparkles,
 };
 
 function formatRelativeTime(iso: string) {
@@ -79,7 +80,7 @@ export function NotificationBell() {
         >
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <p className="text-sm font-semibold text-brand-primary">
-                Updates
+                Ecosystem updates
               </p>
               {unreadCount > 0 && (
                 <button

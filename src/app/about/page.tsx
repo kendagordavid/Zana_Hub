@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Award, Target, Users, Zap } from "lucide-react";
+import { siteImages } from "@/lib/media-paths";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CtaStrip } from "@/components/shared/cta-strip";
 import { TrustBar } from "@/components/shared/trust-bar";
@@ -44,15 +46,27 @@ export default function AboutPage() {
           items={[{ label: "Home", href: "/" }, { label: "About" }]}
         />
 
-        <div className="max-w-3xl">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div className="max-w-3xl">
           <h1 className="text-3xl font-bold sm:text-4xl">About Zana Hub</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Zana Hub is an engineering-oriented platform combining online
             learning, hands-on training, professional equipment, and technical
-            consultancy services. We specialize in gate automation, door systems,
+            technical services. We specialize in gate automation, door systems,
             and access control — serving students, installers, and businesses
             across Kenya and East Africa.
           </p>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-sm border">
+            <Image
+              src={siteImages.aboutTeam}
+              alt="Trainers and learners working together at computers in a classroom"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              priority
+            />
+          </div>
         </div>
 
         <section className="mt-16">
@@ -60,7 +74,7 @@ export default function AboutPage() {
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             To democratize engineering knowledge and deliver world-class
             automation solutions — empowering the next generation of technicians
-            while providing reliable products and services to homes and
+            while providing reliable products and technical services to homes and
             businesses.
           </p>
         </section>

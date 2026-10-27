@@ -6,10 +6,10 @@
     "category": "Gate motors",
     "price": 38500,
     "inStock": true,
-    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    "image": "https://i.pinimg.com/736x/b3/d3/43/b3d3431a1ba360fa7cce7400ebb0648b.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80"
+      "https://i.pinimg.com/736x/b3/d3/43/b3d3431a1ba360fa7cce7400ebb0648b.jpg",
+      "https://i.pinimg.com/736x/08/c6/c5/08c6c573488080b8d68fe3801598c4c4.jpg"
     ],
     "description": "Heavy-duty sliding gate motor rated for gates up to 600kg. Includes control board, 2 remotes, and rack mounting hardware.",
     "specs": {
@@ -28,9 +28,9 @@
     "category": "Sensors",
     "price": 4500,
     "inStock": true,
-    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/SICK_WL12G-3B2531_Photoelectric_reflex_switch_angled1.png/1280px-SICK_WL12G-3B2531_Photoelectric_reflex_switch_angled1.png",
     "images": [
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/SICK_WL12G-3B2531_Photoelectric_reflex_switch_angled1.png/1280px-SICK_WL12G-3B2531_Photoelectric_reflex_switch_angled1.png"
     ],
     "description": "Infrared photocell pair for gate and door safety. Adjustable range up to 20 meters with weatherproof housing.",
     "specs": {
@@ -48,9 +48,9 @@
     "category": "Access control",
     "price": 2800,
     "inStock": true,
-    "image": "https://images.unsplash.com/photo-1587825140708-dfaf7ae4cb09?w=800&q=80",
+    "image": "https://i.pinimg.com/736x/fd/bd/75/fdbd75fb4dbdf2187e19665d973d62ef.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1587825140708-dfaf7ae4cb09?w=800&q=80"
+      "https://i.pinimg.com/736x/fd/bd/75/fdbd75fb4dbdf2187e19665d973d62ef.jpg"
     ],
     "description": "Rolling code 4-channel remote compatible with Zana Hub gate and door receivers. Long-range up to 50m.",
     "specs": {
@@ -68,9 +68,9 @@
     "category": "Spare parts",
     "price": 8900,
     "inStock": true,
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Printed_Circuit_Board_9990.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80"
+      "https://upload.wikimedia.org/wikipedia/commons/c/cc/Printed_Circuit_Board_9990.jpg"
     ],
     "description": "Replacement control board for sliding and swing gate motors. Supports photocells, loops, and keypad inputs.",
     "specs": {
@@ -88,9 +88,9 @@
     "category": "Tools",
     "price": 15500,
     "inStock": true,
-    "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Digital_Multimeter.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80"
+      "https://upload.wikimedia.org/wikipedia/commons/9/9a/Digital_Multimeter.jpg"
     ],
     "description": "Professional toolkit for gate and door installers. Includes crimpers, multimeter, cable tools, and carrying case.",
     "specs": {
@@ -107,9 +107,10 @@
     "category": "Gate motors",
     "price": 52000,
     "inStock": false,
-    "image": "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800&q=80",
+    "image": "https://i.pinimg.com/736x/c0/1d/fa/c01dfa99a518db6e63dd36a4262c2f17.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800&q=80"
+      "https://i.pinimg.com/736x/c0/1d/fa/c01dfa99a518db6e63dd36a4262c2f17.jpg",
+      "https://i.pinimg.com/736x/86/4d/3d/864d3d74f85c5086da83846da57e030a.jpg"
     ],
     "description": "Hydraulic swing gate operator pair for gates up to 400kg per leaf. Ideal for residential and light commercial use.",
     "specs": {

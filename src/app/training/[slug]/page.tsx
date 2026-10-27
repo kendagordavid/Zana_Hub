@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { TrainingResources } from "@/components/tutor/training-resources";
 import { getTrainingProgram, trainingPrograms } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 
@@ -163,6 +164,8 @@ export default async function TrainingDetailPage({ params }: Props) {
                 </CardContent>
               </Card>
             </section>
+
+            <TrainingResources programSlug={program.slug} />
 
             <section>
               <h2 className="text-xl font-bold">Instructor</h2>

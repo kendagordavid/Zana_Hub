@@ -4,7 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
-import { LayoutDashboard, Menu, Search, ShoppingCart, Zap } from "lucide-react";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  Menu,
+  Search,
+  ShoppingCart,
+  Zap,
+} from "lucide-react";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { motion, AnimatePresence } from "framer-motion";
 import { signOutAction } from "@/app/auth/actions";
@@ -54,8 +61,15 @@ const trainingLinks = [
 
 const topLinks = [
   { href: "/products", label: "Products" },
-  { href: "/consultancy", label: "Consultancy" },
+  { href: "/consultancy", label: "Technical services" },
 ];
+
+const triggerClassName = cn(
+  "group inline-flex h-9 items-center justify-center gap-1 rounded-sm px-3 py-2 text-sm font-medium transition-colors",
+  "text-muted-foreground hover:bg-accent hover:text-brand-primary",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30",
+  "data-[state=open]:bg-accent data-[state=open]:text-brand-primary",
+);
 
 function NavLink({
   href,
@@ -67,24 +81,26 @@ function NavLink({
   isActive: boolean;
 }) {
   return (
-    <NavigationMenu.Link asChild active={isActive}>
-      <Link
-        href={href}
-        data-active={isActive}
-        className={cn(
-          "link-underline relative px-3 py-2 text-sm font-medium transition-colors",
-          isActive
-            ? "text-brand-primary"
-            : "text-muted-foreground hover:text-brand-primary",
-        )}
-      >
-        {label}
-      </Link>
-    </NavigationMenu.Link>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link asChild active={isActive}>
+        <Link
+          href={href}
+          data-active={isActive}
+          className={cn(
+            "link-underline inline-flex h-9 items-center rounded-sm px-3 py-2 text-sm font-medium transition-colors",
+            isActive
+              ? "text-brand-primary"
+              : "text-muted-foreground hover:bg-accent hover:text-brand-primary",
+          )}
+        >
+          {label}
+        </Link>
+      </NavigationMenu.Link>
+    </NavigationMenu.Item>
   );
 }
 
-function MegaPanel({
+function DropdownPanel({
   title,
   links,
 }: {
@@ -92,31 +108,29 @@ function MegaPanel({
   links: { href: string; label: string; description: string }[];
 }) {
   return (
-    <NavigationMenu.Content className="absolute top-full left-0 w-auto animate-in fade-in-0 zoom-in-95">
-      <div className="mt-2 w-[320px] rounded-md border border-border bg-popover p-2 shadow-lg">
-        <p className="px-3 py-2 text-caption font-semibold text-brand-secondary">
-          {title}
-        </p>
-        <ul className="grid gap-0.5">
-          {links.map((link) => (
-            <li key={link.href}>
-              <NavigationMenu.Link asChild>
-                <Link
-                  href={link.href}
-                  className="block rounded-sm px-3 py-2.5 transition-colors hover:bg-accent focus:bg-accent focus:outline-none"
-                >
-                  <span className="block text-sm font-medium text-brand-primary">
-                    {link.label}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {link.description}
-                  </span>
-                </Link>
-              </NavigationMenu.Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <NavigationMenu.Content className="w-[320px] p-2">
+      <p className="px-3 py-2 text-caption font-semibold text-brand-secondary">
+        {title}
+      </p>
+      <ul className="grid gap-0.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            <NavigationMenu.Link asChild>
+              <Link
+                href={link.href}
+                className="block rounded-sm px-3 py-2.5 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30"
+              >
+                <span className="block text-sm font-medium text-brand-primary">
+                  {link.label}
+                </span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">
+                  {link.description}
+                </span>
+              </Link>
+            </NavigationMenu.Link>
+          </li>
+        ))}
+      </ul>
     </NavigationMenu.Content>
   );
 }
@@ -196,6 +210,10 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const isLearnActive =
     pathname === "/learn" || pathname.startsWith("/learn/");
   const isTrainingActive =
@@ -221,61 +239,71 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
           </div>
         </Link>
 
-        <NavigationMenu.Root className="relative hidden md:flex md:flex-1 md:justify-center">
-          <NavigationMenu.List className="flex items-center gap-1">
-            <NavigationMenu.Item>
-              <NavLink href="/" label="Home" isActive={pathname === "/"} />
-            </NavigationMenu.Item>
+        <NavigationMenu.Root
+          delayDuration={80}
+          skipDelayDuration={400}
+          className="relative z-[60] hidden max-w-max flex-1 justify-center md:flex"
+        >
+          <NavigationMenu.List className="flex list-none items-center justify-center gap-1">
+            <NavLink href="/" label="Home" isActive={pathname === "/"} />
 
-            <NavigationMenu.Item className="relative">
+            <NavigationMenu.Item value="learn">
               <NavigationMenu.Trigger
                 className={cn(
-                  "link-underline flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors data-[state=open]:text-brand-primary",
-                  isLearnActive
-                    ? "text-brand-primary"
-                    : "text-muted-foreground hover:text-brand-primary",
+                  triggerClassName,
+                  isLearnActive && "text-brand-primary",
                 )}
               >
                 Learn
-                <span className="text-[10px] opacity-60" aria-hidden>
-                  ▾
-                </span>
+                <ChevronDown
+                  className="size-3.5 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                  aria-hidden
+                />
               </NavigationMenu.Trigger>
-              <MegaPanel title="Online courses" links={learnLinks} />
+              <DropdownPanel title="Online courses" links={learnLinks} />
             </NavigationMenu.Item>
 
-            <NavigationMenu.Item className="relative">
+            <NavigationMenu.Item value="training">
               <NavigationMenu.Trigger
                 className={cn(
-                  "link-underline flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors data-[state=open]:text-brand-primary",
-                  isTrainingActive
-                    ? "text-brand-primary"
-                    : "text-muted-foreground hover:text-brand-primary",
+                  triggerClassName,
+                  isTrainingActive && "text-brand-primary",
                 )}
               >
                 Training
-                <span className="text-[10px] opacity-60" aria-hidden>
-                  ▾
-                </span>
+                <ChevronDown
+                  className="size-3.5 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                  aria-hidden
+                />
               </NavigationMenu.Trigger>
-              <MegaPanel title="Hands-on programs" links={trainingLinks} />
+              <DropdownPanel title="Hands-on programs" links={trainingLinks} />
             </NavigationMenu.Item>
 
             {topLinks.map((link) => {
               const isActive =
                 pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
-                <NavigationMenu.Item key={link.href}>
-                  <NavLink
-                    href={link.href}
-                    label={link.label}
-                    isActive={isActive}
-                  />
-                </NavigationMenu.Item>
+                <NavLink
+                  key={link.href}
+                  href={link.href}
+                  label={link.label}
+                  isActive={isActive}
+                />
               );
             })}
           </NavigationMenu.List>
-          <NavigationMenu.Viewport className="absolute top-full left-1/2 -translate-x-1/2" />
+
+          <div className="absolute top-full left-1/2 flex w-full -translate-x-1/2 justify-center perspective-[2000px]">
+            <NavigationMenu.Viewport
+              className={cn(
+                "relative mt-2 origin-top overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
+                "h-[var(--radix-navigation-menu-viewport-height)] w-full transition-[width,height] duration-200 ease-out",
+                "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+                "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+                "md:w-[var(--radix-navigation-menu-viewport-width)]",
+              )}
+            />
+          </div>
         </NavigationMenu.Root>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -312,7 +340,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
                 </Button>
               }
             />
-            <SheetContent side="right" className="w-80">
+            <SheetContent side="right" className="w-80 overflow-y-auto">
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
@@ -350,35 +378,63 @@ function MobileSection({
   dashboardPath?: string;
   onNavigate: () => void;
 }) {
-  const allLinks = [
-    { href: "/", label: "Home" },
-    ...learnLinks.map((l) => ({ href: l.href, label: l.label })),
-    ...trainingLinks.map((l) => ({ href: l.href, label: l.label })),
-    ...topLinks,
-  ];
+  const linkClass = (href: string) =>
+    cn(
+      "block rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
+      pathname === href ||
+        (href !== "/" && pathname.startsWith(href))
+        ? "bg-accent text-brand-primary"
+        : "text-muted-foreground hover:bg-secondary",
+    );
 
   return (
     <>
-      {allLinks.map((link) => {
-        const isActive =
-          pathname === link.href ||
-          (link.href !== "/" && pathname.startsWith(link.href));
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            onClick={onNavigate}
-            className={cn(
-              "rounded-sm px-3 py-2.5 text-sm font-medium transition-colors",
-              isActive
-                ? "bg-accent text-brand-primary"
-                : "text-muted-foreground hover:bg-secondary",
-            )}
-          >
-            {link.label}
-          </Link>
-        );
-      })}
+      <Link href="/" onClick={onNavigate} className={linkClass("/")}>
+        Home
+      </Link>
+
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+        Learn
+      </p>
+      {learnLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={onNavigate}
+          className={linkClass(link.href)}
+        >
+          {link.label}
+        </Link>
+      ))}
+
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+        Training
+      </p>
+      {trainingLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={onNavigate}
+          className={linkClass(link.href)}
+        >
+          {link.label}
+        </Link>
+      ))}
+
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+        More
+      </p>
+      {topLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={onNavigate}
+          className={linkClass(link.href)}
+        >
+          {link.label}
+        </Link>
+      ))}
+
       <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
         <AuthButtons
           className="flex-col [&_button]:w-full"

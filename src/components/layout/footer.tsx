@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, Zap } from "lucide-react";
 
+const footerSectionTitles: Record<string, string> = {
+  learn: "Learn",
+  training: "Training",
+  shop: "Shop",
+  technicalServices: "Technical services",
+};
+
 const footerLinks = {
   learn: [
     { href: "/learn", label: "All Courses" },
@@ -15,8 +22,8 @@ const footerLinks = {
     { href: "/products", label: "All Products" },
     { href: "/products/cart", label: "Cart" },
   ],
-  services: [
-    { href: "/consultancy", label: "Our Services" },
+  technicalServices: [
+    { href: "/consultancy", label: "Technical services" },
     { href: "/consultancy/quote", label: "Request Quote" },
     { href: "/consultancy/projects", label: "Project Gallery" },
   ],
@@ -37,8 +44,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-brand-primary-foreground/65">
-              Engineering knowledge, skills, products, and services for Kenyan
-              installers and businesses.
+              Engineering knowledge, skills, products, and technical services
+              for Kenyan installers and businesses.
             </p>
             <div className="mt-4 space-y-2 text-sm">
               <p className="flex items-center gap-2">
@@ -59,7 +66,7 @@ export function Footer() {
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-warm">
-                {section}
+                {footerSectionTitles[section] ?? section}
               </h3>
               <ul className="mt-3 space-y-2">
                 {links.map((link) => (

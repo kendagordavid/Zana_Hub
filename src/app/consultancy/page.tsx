@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { projects } from "@/lib/data";
+import { siteImages } from "@/lib/media-paths";
 
 export const metadata = { title: "Consultancy — Technical Services" };
 
@@ -61,32 +62,44 @@ export default function ConsultancyPage() {
     <>
       <section className="bg-brand-navy text-white">
         <div className="blueprint-grid relative">
-          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[{ label: "Home", href: "/" }, { label: "Consultancy" }]}
-              className="text-slate-400 [&_span]:text-white"
-            />
-            <h1 className="mt-4 max-w-2xl text-3xl font-bold sm:text-4xl">
-              Technical installation and automation services
-            </h1>
-            <p className="mt-4 max-w-xl text-slate-400">
-              Expert engineering team for electric gates, automated doors, access
-              control, and ongoing maintenance across Kenya.
-            </p>
-            <Button
-              className="mt-6 bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
-              render={<Link href="/consultancy/quote" />}
-            >
-              Request a quote
-              <ArrowRight className="size-4" />
-            </Button>
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div>
+              <Breadcrumbs
+                items={[{ label: "Home", href: "/" }, { label: "Technical services" }]}
+                className="text-slate-400 [&_span]:text-white"
+              />
+              <h1 className="mt-4 max-w-2xl text-3xl font-bold sm:text-4xl">
+                Technical installation and automation
+              </h1>
+              <p className="mt-4 max-w-xl text-slate-400">
+                Expert engineering team for electric gates, automated doors, access
+                control, and ongoing maintenance across Kenya.
+              </p>
+              <Button
+                className="mt-6 bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                render={<Link href="/consultancy/quote" />}
+              >
+                Request a quote
+                <ArrowRight className="size-4" />
+              </Button>
+            </div>
+            <div className="relative aspect-video overflow-hidden rounded-lg border border-white/10 lg:aspect-[4/3]">
+              <Image
+                src={siteImages.consultancyHero}
+                alt="Sliding gate motor mounted on a concrete pad beside a mesh security gate"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 480px"
+                priority
+              />
+            </div>
           </div>
         </div>
       </section>
 
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold">Our services</h2>
+          <h2 className="text-2xl font-bold">Our technical services</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <Card key={service.title} className="corner-brackets">

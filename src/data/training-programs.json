@@ -9,7 +9,7 @@
     "seatsLeft": 8,
     "totalSeats": 20,
     "price": 45000,
-    "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80",
+    "image": "https://i.pinimg.com/736x/14/75/ab/1475ab9942474894d2bccac5c5f3c567.jpg",
     "description": "Intensive hands-on workshop covering complete automated gate installation from site survey to commissioning. Work on real equipment in our fully equipped training bay.",
     "outcomes": [
       "Perform site surveys and motor sizing",
@@ -21,23 +21,45 @@
     "schedule": [
       {
         "day": "Day 1",
-        "topics": ["Site survey fundamentals", "Tools and equipment", "Safety briefing", "Motor types lab"]
+        "topics": [
+          "Site survey fundamentals",
+          "Tools and equipment",
+          "Safety briefing",
+          "Motor types lab"
+        ]
       },
       {
         "day": "Day 2",
-        "topics": ["Foundation and mounting", "Rack and pinion installation", "Practical: sliding gate setup"]
+        "topics": [
+          "Foundation and mounting",
+          "Rack and pinion installation",
+          "Practical: sliding gate setup"
+        ]
       },
       {
         "day": "Day 3",
-        "topics": ["Control board wiring", "Photocells and loops", "Practical: full wiring exercise"]
+        "topics": [
+          "Control board wiring",
+          "Photocells and loops",
+          "Practical: full wiring exercise"
+        ]
       },
       {
         "day": "Day 4",
-        "topics": ["Commissioning procedures", "Fault finding", "Practical: troubleshoot scenarios"]
+        "topics": [
+          "Commissioning procedures",
+          "Fault finding",
+          "Practical: troubleshoot scenarios"
+        ]
       },
       {
         "day": "Day 5",
-        "topics": ["Client handover", "Maintenance contracts", "Final assessment", "Certification"]
+        "topics": [
+          "Client handover",
+          "Maintenance contracts",
+          "Final assessment",
+          "Certification"
+        ]
       }
     ],
     "prerequisites": [
@@ -66,7 +88,7 @@
     "seatsLeft": 5,
     "totalSeats": 15,
     "price": 62000,
-    "image": "https://images.unsplash.com/photo-1661780249818-89d56c3072b1?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Front_Doors_of_the_WIPO_New_Building.jpg",
     "description": "Advanced certification program for automated door systems including sliding doors, revolving doors, and access-controlled entrances for commercial buildings.",
     "outcomes": [
       "Install and configure automatic sliding doors",
@@ -77,15 +99,27 @@
     "schedule": [
       {
         "day": "Day 1-2",
-        "topics": ["Door operator types", "Safety standards", "Mounting and alignment"]
+        "topics": [
+          "Door operator types",
+          "Safety standards",
+          "Mounting and alignment"
+        ]
       },
       {
         "day": "Day 3-4",
-        "topics": ["Sensor configuration", "Access integration", "Hands-on installation"]
+        "topics": [
+          "Sensor configuration",
+          "Access integration",
+          "Hands-on installation"
+        ]
       },
       {
         "day": "Day 5-7",
-        "topics": ["Commercial site simulation", "Maintenance procedures", "Final certification exam"]
+        "topics": [
+          "Commercial site simulation",
+          "Maintenance procedures",
+          "Final certification exam"
+        ]
       }
     ],
     "prerequisites": [
@@ -114,7 +148,7 @@
     "seatsLeft": 12,
     "totalSeats": 25,
     "price": 28000,
-    "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Physical_security_access_control_with_a_fingerprint_scanner.jpg",
     "description": "Fast-track bootcamp on card readers, biometric systems, and centralized access management for residential and commercial projects.",
     "outcomes": [
       "Configure card and biometric readers",
@@ -124,19 +158,36 @@
     "schedule": [
       {
         "day": "Day 1",
-        "topics": ["Access control architecture", "Reader types", "Cabling standards"]
+        "topics": [
+          "Access control architecture",
+          "Reader types",
+          "Cabling standards"
+        ]
       },
       {
         "day": "Day 2",
-        "topics": ["Software configuration", "User management", "Integration lab"]
+        "topics": [
+          "Software configuration",
+          "User management",
+          "Integration lab"
+        ]
       },
       {
         "day": "Day 3",
-        "topics": ["Troubleshooting", "Site project", "Assessment"]
+        "topics": [
+          "Troubleshooting",
+          "Site project",
+          "Assessment"
+        ]
       }
     ],
-    "prerequisites": ["Basic networking knowledge"],
-    "toolsProvided": ["Demo access control kit", "Software licenses for training"],
+    "prerequisites": [
+      "Basic networking knowledge"
+    ],
+    "toolsProvided": [
+      "Demo access control kit",
+      "Software licenses for training"
+    ],
     "certification": "Zana Hub Access Control Technician",
     "instructor": {
       "name": "Eng. Sarah Okello",

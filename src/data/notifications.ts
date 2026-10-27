@@ -1,4 +1,9 @@
-export type NotificationType = "course" | "training" | "system" | "deadline";
+export type NotificationType =
+  | "course"
+  | "training"
+  | "system"
+  | "deadline"
+  | "ecosystem";
 
 export interface AppNotification {
   id: string;
@@ -12,21 +17,31 @@ export interface AppNotification {
 
 export const notifications: AppNotification[] = [
   {
+    id: "notif-ecosystem-1",
+    type: "ecosystem",
+    title: "You're invited — Zana Hub ecosystem",
+    message:
+      "New September intake for gate automation training is live. Create a free account to join courses, workshops, and field projects with Kenyan installers.",
+    href: "/register",
+    createdAt: "2026-09-26T08:00:00Z",
+    read: false,
+  },
+  {
     id: "notif-1",
     type: "course",
-    title: "New course available",
+    title: "New course module",
     message:
-      "Advanced PLC Programming for Gate Systems is now open for enrollment.",
-    href: "/learn",
+      "Introduction to Gate Automation now includes a free preview lesson on limit switches and photocells.",
+    href: "/learn/introduction-to-gate-automation",
     createdAt: "2026-09-12T09:00:00Z",
     read: false,
   },
   {
     id: "notif-2",
     type: "deadline",
-    title: "Enrollment deadline",
+    title: "Workshop seats filling fast",
     message:
-      "Gate Automation Workshop (Nairobi) closes registration on 20 September.",
+      "5-Day Gate Installation Workshop (Nairobi) — only 8 seats left for the September cohort.",
     href: "/training/gate-installation-workshop",
     createdAt: "2026-09-11T14:30:00Z",
     read: false,
@@ -34,19 +49,20 @@ export const notifications: AppNotification[] = [
   {
     id: "notif-3",
     type: "training",
-    title: "Schedule update",
+    title: "Tutor portal preview",
     message:
-      "September intake for Electrical Safety Certification starts 28 September.",
-    href: "/training",
+      "Tutors can now upload lessons and training resources for admin review in the tutor workspace.",
+    href: "/tutor/dashboard",
     createdAt: "2026-09-10T08:15:00Z",
     read: true,
   },
   {
     id: "notif-4",
     type: "system",
-    title: "Platform maintenance",
+    title: "Technical services coverage",
     message:
-      "Brief downtime planned Sunday 2–4 AM EAT for certificate system upgrades.",
+      "We now serve Kiambu and Mombasa for gate surveys and commissioning — request a quote online.",
+    href: "/consultancy/quote",
     createdAt: "2026-09-09T16:00:00Z",
     read: true,
   },

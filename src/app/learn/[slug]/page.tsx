@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   BookOpen,
   Clock,
+  Play,
   Star,
   Users,
 } from "lucide-react";
@@ -27,6 +28,7 @@ import {
 } from "@/components/ui/tabs";
 import { courses, getCourse } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
+import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +48,8 @@ export default async function CourseDetailPage({ params }: Props) {
   if (!course) notFound();
 
   const related = courses.filter((c) => c.slug !== slug).slice(0, 3);
+  const publishedLessons = getPublishedLmsLessonsForCourse(slug);
+  const previewLesson = publishedLessons[0];
 
   return (
     <div>
@@ -121,27 +125,67 @@ export default async function CourseDetailPage({ params }: Props) {
                   {course.description}
                 </p>
               </TabsContent>
-              <TabsContent value="curriculum" className="mt-6">
-                <Accordion>
-                  {course.curriculum.map((module, index) => (
-                    <AccordionItem key={module.title} value={`module-${index}`}>
-                      <AccordionTrigger>{module.title}</AccordionTrigger>
-                      <AccordionContent>
-                        <ul className="space-y-2">
-                          {module.lessons.map((lesson) => (
-                            <li
-                              key={lesson}
-                              className="flex items-center gap-2 text-sm text-muted-foreground"
-                            >
-                              <BookOpen className="size-3.5 shrink-0" />
-                              {lesson}
-                            </li>
-                          ))}
-                        </ul>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
+              <TabsContent value="curriculum" className="mt-6 space-y-8">
+                {publishedLessons.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-secondary">
+                      Video lessons
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {publishedLessons.map((lesson) => (
+                        <li key={lesson.id}>
+                          <Link
+                            href={`/learn/${course.slug}/lesson/${lesson.id}`}
+                            className="flex items-center justify-between gap-3 rounded-sm border border-border px-4 py-3 transition-colors hover:bg-accent"
+                          >
+                            <span className="text-sm">
+                              <span className="font-medium text-brand-primary">
+                                {lesson.title}
+                              </span>
+                              {lesson.moduleTitle && (
+                                <span className="mt-0.5 block text-muted-foreground">
+                                  {lesson.moduleTitle}
+                                  {lesson.duration
+                                    ? ` · ${lesson.duration}`
+                                    : ""}
+                                </span>
+                              )}
+                            </span>
+                            <Play className="size-4 shrink-0 text-brand-secondary" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    Module outline
+                  </h3>
+                  <Accordion className="mt-3">
+                    {course.curriculum.map((module, index) => (
+                      <AccordionItem
+                        key={module.title}
+                        value={`module-${index}`}
+                      >
+                        <AccordionTrigger>{module.title}</AccordionTrigger>
+                        <AccordionContent>
+                          <ul className="space-y-2">
+                            {module.lessons.map((lesson) => (
+                              <li
+                                key={lesson}
+                                className="flex items-center gap-2 text-sm text-muted-foreground"
+                              >
+                                <BookOpen className="size-3.5 shrink-0" />
+                                {lesson}
+                              </li>
+                            ))}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
               </TabsContent>
               <TabsContent value="requirements" className="mt-6">
                 <ul className="space-y-2">
@@ -212,8 +256,21 @@ export default async function CourseDetailPage({ params }: Props) {
                   className="mt-2 w-full"
                   render={<Link href="/learn/dashboard" />}
                 >
-                  Preview dashboard
+                  Go to dashboard
                 </Button>
+                {previewLesson && (
+                  <Button
+                    variant="outline"
+                    className="mt-2 w-full"
+                    render={
+                      <Link
+                        href={`/learn/${course.slug}/lesson/${previewLesson.id}`}
+                      />
+                    }
+                  >
+                    Start preview lesson
+                  </Button>
+                )}
                 <Separator className="my-4" />
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li>✓ Certificate on completion</li>

@@ -11,7 +11,7 @@
     "reviewCount": 124,
     "modules": 6,
     "lessons": 24,
-    "image": "https://images.unsplash.com/photo-1666324190230-c21ccdb230b5?w=800&q=80",
+    "image": "https://i.pinimg.com/736x/b3/d3/43/b3d3431a1ba360fa7cce7400ebb0648b.jpg",
     "description": "Learn the fundamentals of automated gate systems including motor types, safety devices, and basic wiring principles. Perfect for beginners entering the automation field.",
     "requirements": [
       "Basic understanding of electrical concepts",
@@ -57,7 +57,7 @@
     "reviewCount": 89,
     "modules": 8,
     "lessons": 32,
-    "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Electrical-engineer-control-plc.jpg",
     "description": "Master programmable logic controllers for access control systems. Learn ladder logic, I/O configuration, and integration with card readers and intercoms.",
     "requirements": [
       "Completion of Introduction to Gate Automation or equivalent",
@@ -95,7 +95,7 @@
     "reviewCount": 156,
     "modules": 4,
     "lessons": 16,
-    "image": "https://images.unsplash.com/photo-1580894732444-8ec7567780a8?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80",
     "description": "Essential electrical safety practices for field installers working on gates, doors, and automation systems. Covers lockout/tagout, PPE, and hazard identification.",
     "requirements": [
       "No prerequisites",
@@ -132,7 +132,7 @@
     "reviewCount": 67,
     "modules": 10,
     "lessons": 40,
-    "image": "https://images.unsplash.com/photo-1571260899304-425eee4c76dc?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1558002038-1055907df827?w=1200&q=80",
     "description": "Design and deploy IoT-enabled access systems with mobile app integration, cloud monitoring, and remote diagnostics for modern smart buildings.",
     "requirements": [
       "PLC Basics for Access Control or equivalent",

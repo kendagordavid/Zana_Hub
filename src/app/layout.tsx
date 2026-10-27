@@ -4,6 +4,7 @@ import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { AuthSetupNotice } from "@/components/auth/auth-setup-notice";
 import { Footer } from "@/components/layout/footer";
+import { EcosystemBanner } from "@/components/layout/ecosystem-banner";
 import { Header } from "@/components/layout/header";
 import { Toaster } from "@/components/ui/sonner";
 import { isAuthConfigured } from "@/lib/auth-config";
@@ -30,11 +31,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Zana Hub | Engineering Learning, Products & Services",
+    default: "Zana Hub | Engineering Learning, Products & Technical Services",
     template: "%s | Zana Hub",
   },
   description:
-    "Engineering knowledge, skills, products, and services — in one hub. Online courses, hands-on training, automation products, and technical consultancy.",
+    "Engineering knowledge, skills, products, and technical services — in one hub. Online courses, hands-on training, automation products, and field installation.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <AuthKitProvider initialAuth={initialAuth}>
           <AuthSetupNotice />
           <Header dashboardPath={dashboardPath} />
+          <EcosystemBanner />
           <main className="flex-1">{children}</main>
           <Footer />
           <Toaster position="top-center" richColors closeButton />

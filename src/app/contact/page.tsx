@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+import { siteImages } from "@/lib/media-paths";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,7 +39,7 @@ export default function ContactPage() {
 
       <h1 className="text-3xl font-bold">Contact us</h1>
       <p className="mt-2 text-muted-foreground">
-        Get in touch for courses, training, products, or consultancy services.
+        Get in touch for courses, training, products, or technical services.
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
@@ -101,12 +103,14 @@ export default function ContactPage() {
             </CardContent>
           </Card>
 
-          <div className="flex aspect-video items-center justify-center rounded-lg border bg-muted blueprint-grid">
-            <div className="text-center text-muted-foreground">
-              <MapPin className="mx-auto size-8 opacity-40" />
-              <p className="mt-2 text-sm">Map placeholder</p>
-              <p className="text-xs">Nairobi, Kenya</p>
-            </div>
+          <div className="relative aspect-video overflow-hidden rounded-sm border">
+            <Image
+              src={siteImages.contactLocation}
+              alt="Nairobi city centre, with office blocks, traffic, and low industrial roofs"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
           </div>
         </div>
       </div>

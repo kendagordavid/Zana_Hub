@@ -1,9 +1,10 @@
 import { Award, Briefcase, Users } from "lucide-react";
+import { CountUp } from "@/components/shared/count-up";
 
 const stats = [
-  { icon: Briefcase, value: "12+", label: "Years in service" },
-  { icon: Users, value: "2,500+", label: "Students trained" },
-  { icon: Award, value: "800+", label: "Projects completed" },
+  { icon: Briefcase, value: 12, label: "Years in service" },
+  { icon: Users, value: 2500, label: "Students trained" },
+  { icon: Award, value: 800, label: "Projects completed" },
 ];
 
 export function TrustBar() {
@@ -26,7 +27,9 @@ export function TrustBar() {
               />
               <div>
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="text-xl font-bold tabular-nums">{stat.value}</dd>
+                <dd className="text-xl font-bold tabular-nums">
+                  <CountUp to={stat.value} suffix="+" />
+                </dd>
                 <dd className="text-caption text-brand-primary-foreground/70">
                   {stat.label}
                 </dd>
