@@ -14,7 +14,7 @@ import type { Product } from "@/types";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Card className="group overflow-hidden rounded-sm border-border transition-colors hover:border-brand-primary/30">
+    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-[var(--shadow-sm)] ring-border hover:ring-brand-primary/40">
       <div className="relative aspect-square overflow-hidden bg-muted">
         <Image
           src={product.image}
@@ -37,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
       </CardHeader>
       <CardContent className="pb-2">
-        <p className="text-xl font-bold text-brand-secondary">
+        <p className="font-heading text-xl font-extrabold text-brand-primary">
           {formatPrice(product.price)}
         </p>
       </CardContent>

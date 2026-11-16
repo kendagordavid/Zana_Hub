@@ -100,7 +100,7 @@ export function LessonPlayer({
   return (
     <div className="grid gap-8 lg:grid-cols-3">
       <div className="space-y-6 lg:col-span-2">
-        <div className="group relative aspect-video overflow-hidden rounded-lg bg-brand-navy shadow-[0_24px_60px_-24px_rgba(26,46,31,0.55)]">
+        <div className="group relative aspect-video overflow-hidden rounded-lg bg-brand-navy shadow-[0_24px_60px_-24px_rgb(var(--rgb-ink)/0.55)]">
           <div className="lesson-stage absolute inset-0" />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 text-xs text-white/70">
             <span className="rounded-full bg-white/10 px-2.5 py-1 backdrop-blur">
@@ -210,7 +210,7 @@ export function LessonPlayer({
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-warm"
+                className="neon-bar h-full rounded-full"
                 initial={false}
                 animate={{ width: `${(level.xpIntoLevel / level.xpForNextLevel) * 100}%` }}
                 transition={{ type: "spring", stiffness: 120, damping: 20 }}

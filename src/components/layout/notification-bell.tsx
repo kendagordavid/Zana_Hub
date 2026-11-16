@@ -86,7 +86,7 @@ export function NotificationBell() {
                 <button
                   type="button"
                   onClick={markAllRead}
-                  className="text-caption text-brand-secondary hover:underline"
+                  className="text-caption text-brand-primary hover:underline"
                 >
                   Mark all read
                 </button>
@@ -108,7 +108,7 @@ export function NotificationBell() {
                       )}
                     >
                       <Icon
-                        className="mt-0.5 size-4 shrink-0 text-brand-secondary"
+                        className="mt-0.5 size-4 shrink-0 text-brand-primary"
                         aria-hidden
                       />
                       <div className="min-w-0 flex-1">

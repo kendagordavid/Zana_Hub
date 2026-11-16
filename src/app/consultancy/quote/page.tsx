@@ -18,7 +18,6 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 const serviceTypes = [
-  "Electric gate installation",
   "Automated door system",
   "Access control system",
   "Maintenance contract",
@@ -34,7 +33,7 @@ export default function QuotePage() {
       <div className="mx-auto max-w-lg px-4 py-20">
         <Card className="corner-brackets">
           <CardContent className="p-8 text-center">
-            <CheckCircle2 className="mx-auto size-16 text-emerald-500" />
+            <CheckCircle2 className="mx-auto size-16 text-brand-neon-deep" />
             <h2 className="mt-4 text-2xl font-bold">Quote request received!</h2>
             <p className="mt-2 text-muted-foreground">
               Thank you for your inquiry. Our team will contact you within 1–2
@@ -96,7 +95,7 @@ export default function QuotePage() {
             <Label htmlFor="description">Project description</Label>
             <Textarea
               id="description"
-              placeholder="Describe what you need — gate type, dimensions, access requirements..."
+              placeholder="Describe what you need — door type, number of entry points, access requirements..."
               className="mt-1.5 min-h-28"
             />
           </div>

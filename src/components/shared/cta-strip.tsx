@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type CtaStripProps = {
@@ -10,6 +11,7 @@ type CtaStripProps = {
   secondaryHref?: string;
 };
 
+/** Closing call-to-action panel used at the bottom of most pages. */
 export function CtaStrip({
   title,
   description,
@@ -19,33 +21,31 @@ export function CtaStrip({
   secondaryHref,
 }: CtaStripProps) {
   return (
-    <section className="border-t border-border bg-brand-primary py-16 text-brand-primary-foreground lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <h2 className="font-bold text-brand-primary-foreground">{title}</h2>
-            <p className="mt-3 max-w-lg text-brand-primary-foreground/80">
-              {description}
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <Button
-              size="lg"
-              className="bg-brand-warm font-semibold text-brand-navy hover:bg-brand-warm/90"
-              render={<Link href={primaryHref} />}
-            >
-              {primaryLabel}
-            </Button>
-            {secondaryLabel && secondaryHref && (
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-brand-primary-foreground/30 bg-transparent text-brand-primary-foreground hover:bg-brand-primary-foreground/10"
-                render={<Link href={secondaryHref} />}
-              >
-                {secondaryLabel}
+    <section className="section-y">
+      <div className="container-page">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-brand-primary px-6 py-12 text-white shadow-[var(--shadow-lg)] sm:px-12 lg:py-16">
+          <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <h2 className="text-white">{title}</h2>
+              <p className="mt-4 max-w-xl text-body-lg text-white/75">{description}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button size="lg" className="btn-accent h-12 px-6" render={<Link href={primaryHref} />}>
+                {primaryLabel}
+                <ArrowRight className="size-4" />
               </Button>
-            )}
+              {secondaryLabel && secondaryHref && (
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 border-white/25 bg-transparent px-6 text-white hover:bg-white/10 hover:text-white"
+                  render={<Link href={secondaryHref} />}
+                >
+                  {secondaryLabel}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       </div>

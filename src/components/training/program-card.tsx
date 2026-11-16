@@ -20,7 +20,7 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
   });
 
   return (
-    <Card className="group overflow-hidden rounded-sm border-border transition-colors hover:border-brand-secondary/40">
+    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-[var(--shadow-sm)] ring-border hover:ring-brand-primary/40">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={program.image}
@@ -40,7 +40,7 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
         </h3>
         <div className="flex flex-col gap-1.5 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <Calendar className="size-3.5 shrink-0 text-brand-secondary" />
+            <Calendar className="size-3.5 shrink-0 text-brand-primary" />
             Next intake: {intakeDate}
           </span>
           <span className="flex items-center gap-1.5">
@@ -57,7 +57,7 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
         <p className="text-sm text-muted-foreground">
           {program.durationDays}-day hands-on program
         </p>
-        <p className="mt-2 text-xl font-bold text-brand-secondary">
+        <p className="mt-2 font-heading text-xl font-extrabold text-brand-primary">
           {formatPrice(program.price)}
         </p>
       </CardContent>

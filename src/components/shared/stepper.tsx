@@ -24,7 +24,7 @@ export function Stepper({
                 <div
                   className={cn(
                     "flex size-10 items-center justify-center rounded-full border-2 text-sm font-semibold transition-colors",
-                    isComplete && "border-brand-amber bg-brand-amber text-brand-navy",
+                    isComplete && "border-brand-neon bg-brand-neon text-brand-navy",
                     isCurrent && "border-brand-amber bg-brand-navy text-brand-amber",
                     !isComplete && !isCurrent && "border-border bg-muted text-muted-foreground",
                   )}
@@ -44,7 +44,7 @@ export function Stepper({
                 <div
                   className={cn(
                     "mx-2 h-0.5 flex-1",
-                    stepNumber < currentStep ? "bg-brand-amber" : "bg-border",
+                    stepNumber < currentStep ? "bg-brand-neon-deep" : "bg-border",
                   )}
                 />
               )}

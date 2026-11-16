@@ -74,7 +74,7 @@ export default async function SignInPage() {
             Tutor workspace preview{" "}
             <Link
               href="/tutor/dashboard"
-              className="font-medium text-brand-secondary hover:underline"
+              className="font-medium text-brand-primary hover:underline"
             >
               Open tutor portal
             </Link>

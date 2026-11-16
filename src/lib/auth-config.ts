@@ -20,6 +20,23 @@ export function getAuthConfigStatus(): AuthConfigStatus {
     };
   }
 
+  // Real WorkOS values have fixed prefixes; catch copied placeholders early
+  if (!clientId.startsWith("client_")) {
+    return {
+      configured: false,
+      message:
+        "WORKOS_CLIENT_ID looks wrong — it should start with client_. Copy it from WorkOS dashboard → API Keys, then restart the dev server.",
+    };
+  }
+
+  if (!/^sk_(test|live)_/.test(apiKey)) {
+    return {
+      configured: false,
+      message:
+        "WORKOS_API_KEY looks wrong — it should start with sk_test_ (staging) or sk_live_ (production). Copy it from WorkOS dashboard → API Keys, then restart the dev server.",
+    };
+  }
+
   if (cookiePassword.length < 32) {
     return {
       configured: false,

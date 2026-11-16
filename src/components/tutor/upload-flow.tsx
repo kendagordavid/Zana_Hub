@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { courses, trainingPrograms } from "@/lib/data";
+import { allCourses as courses, trainingPrograms } from "@/lib/data";
 import {
   canContinueDetails,
   formatFileSize,
@@ -122,7 +122,7 @@ export function TutorUploadFlow() {
     return (
       <Card className="card-glow max-w-xl">
         <CardContent className="space-y-4 p-8 text-center">
-          <CheckCircle2 className="mx-auto size-12 text-emerald-500" />
+          <CheckCircle2 className="mx-auto size-12 text-brand-neon-deep" />
           <h2 className="text-xl font-bold">Submitted for admin review</h2>
           <ContentStatusBadge status="in-review" className="mx-auto" />
           <p className="text-muted-foreground">{draft.title}</p>

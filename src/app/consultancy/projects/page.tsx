@@ -30,7 +30,7 @@ export default function ProjectsPage() {
 
       <h1 className="text-3xl font-bold">Project gallery</h1>
       <p className="mt-2 max-w-xl text-muted-foreground">
-        A selection of gate, door, and access control installations completed by
+        A selection of door and access control installations completed by
         our engineering team.
       </p>
 

@@ -3,22 +3,24 @@ import {
   Award,
   BookOpen,
   LayoutDashboard,
-  Play,
   Settings,
   TrendingUp,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Achievements,
   ActivityWeek,
-  CourseProgress,
   LearnerStats,
 } from "@/components/learn/learner-stats";
+import {
+  CertificateCard,
+  MyCourses,
+  type DashboardCourse,
+} from "@/components/learn/my-courses";
 import { requireRole } from "@/lib/auth-guards";
-import { courses } from "@/lib/data";
+import { allCourses } from "@/lib/data";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 import { cn } from "@/lib/utils";
 
@@ -31,11 +33,22 @@ const sidebarLinks = [
   { href: "/learn/dashboard", label: "Account", icon: Settings, active: false },
 ];
 
-const enrolledCourse = courses[0];
-const enrolledLessons = enrolledCourse
-  ? getPublishedLmsLessonsForCourse(enrolledCourse.slug)
-  : [];
-const nextLesson = enrolledLessons[0];
+/* Plain course data for the client list of registered courses */
+const dashboardCourses: DashboardCourse[] = allCourses.map((course) => {
+  const lessons = getPublishedLmsLessonsForCourse(course.slug);
+  const next = lessons[0];
+  return {
+    slug: course.slug,
+    title: course.title,
+    instructor: course.instructor,
+    duration: course.duration,
+    lessonIds: lessons.map((lesson) => lesson.id),
+    nextLessonHref: next ? `/learn/${course.slug}/lesson/${next.id}` : `/learn/${course.slug}`,
+    nextLessonLabel: next
+      ? `${next.moduleTitle ? `${next.moduleTitle}: ` : ""}${next.title}`
+      : course.curriculum[0]?.lessons[0] ?? "Course introduction",
+  };
+});
 
 export default async function DashboardPage() {
   const { user } = await requireRole("student");
@@ -86,47 +99,7 @@ export default async function DashboardPage() {
         <div className="flex-1 space-y-6">
           <LearnerStats />
 
-          {enrolledCourse && (
-            <Card className="corner-brackets overflow-hidden">
-              <div className="grid lg:grid-cols-3">
-                <CardHeader className="lg:col-span-2">
-                  <Badge className="mb-2 w-fit bg-brand-cyan/10 text-brand-cyan">
-                    In progress
-                  </Badge>
-                  <CardTitle>{enrolledCourse.title}</CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    {enrolledCourse.instructor} · {enrolledCourse.duration}
-                  </p>
-                  <CourseProgress
-                    lessonIds={enrolledLessons.map((lesson) => lesson.id)}
-                  />
-                </CardHeader>
-                <CardContent className="flex flex-col justify-center border-t lg:border-t-0 lg:border-l">
-                  <p className="text-sm font-medium">Next lesson</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {nextLesson?.moduleTitle
-                      ? `${nextLesson.moduleTitle}: ${nextLesson.title}`
-                      : "Control board wiring basics"}
-                  </p>
-                  <Button
-                    className="mt-4 btn-primary"
-                    render={
-                      <Link
-                        href={
-                          nextLesson
-                            ? `/learn/${enrolledCourse.slug}/lesson/${nextLesson.id}`
-                            : `/learn/${enrolledCourse.slug}`
-                        }
-                      />
-                    }
-                  >
-                    <Play className="size-4" />
-                    Continue learning
-                  </Button>
-                </CardContent>
-              </div>
-            </Card>
-          )}
+          <MyCourses courses={dashboardCourses} />
 
           <Card>
             <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -142,29 +115,7 @@ export default async function DashboardPage() {
 
           <Achievements />
 
-          <Card className="corner-brackets">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Award className="size-5 text-brand-amber" />
-                <CardTitle className="text-base">Certificate</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-medium">
-                    Introduction to Gate Automation
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    Complete all modules to unlock your certificate
-                  </p>
-                </div>
-                <Button variant="outline" disabled>
-                  Download certificate
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <CertificateCard />
         </div>
       </div>
     </div>

@@ -62,7 +62,7 @@ export function LearnerStats() {
                 cy="40"
                 r="34"
                 fill="none"
-                stroke="var(--brand-warm)"
+                stroke="var(--brand-neon)"
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -77,7 +77,7 @@ export function LearnerStats() {
             </span>
           </div>
           <div>
-            <p className="section-label text-brand-warm">Your rank</p>
+            <p className="section-label text-brand-neon">Your rank</p>
             <p className="font-heading text-xl font-bold">{level.title}</p>
             <p className="mt-1 font-mono text-xs text-white/60">
               {level.xpForNextLevel - level.xpIntoLevel} XP to level {level.level + 1}
@@ -120,7 +120,7 @@ function StatCard({
     <Card>
       <CardContent className="p-5">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Icon className={cn("size-4", accent ? "text-brand-secondary" : "text-brand-cyan")} />
+          <Icon className={cn("size-4", accent ? "text-brand-secondary" : "text-brand-primary")} />
           {label}
         </div>
         <p className="mt-2 font-heading text-3xl font-bold text-brand-primary">{value}</p>
@@ -191,7 +191,7 @@ export function Achievements() {
                 className={cn(
                   "flex flex-col items-center rounded-lg border p-3 text-center",
                   badge.earned
-                    ? "border-brand-warm/60 bg-gradient-to-b from-brand-warm/15 to-transparent"
+                    ? "border-brand-neon-deep/40 bg-gradient-to-b from-brand-neon-tint to-transparent"
                     : "border-dashed opacity-60",
                 )}
               >
@@ -199,7 +199,7 @@ export function Achievements() {
                   className={cn(
                     "flex size-10 items-center justify-center rounded-full",
                     badge.earned
-                      ? "bg-brand-warm text-brand-navy shadow-[0_0_0_4px_rgba(212,163,115,0.2)]"
+                      ? "neon-ring bg-brand-neon text-brand-navy"
                       : "bg-muted text-muted-foreground",
                   )}
                 >

@@ -19,7 +19,8 @@
       "Duty cycle": "Continuous",
       "IP rating": "IP44",
       "Warranty": "2 years"
-    }
+    },
+    "collection": "gate-automation"
   },
   {
     "slug": "photocell-safety-beam",
@@ -39,7 +40,8 @@
       "IP rating": "IP65",
       "Response time": "< 50 ms",
       "Warranty": "1 year"
-    }
+    },
+    "collection": "gate-automation"
   },
   {
     "slug": "4-channel-remote",
@@ -59,7 +61,8 @@
       "Range": "Up to 50 m",
       "Battery": "CR2032 (included)",
       "Coding": "Rolling code"
-    }
+    },
+    "collection": "gate-automation"
   },
   {
     "slug": "control-board-universal",
@@ -79,7 +82,8 @@
       "Voltage": "220-240V AC",
       "Soft start/stop": "Yes",
       "Warranty": "1 year"
-    }
+    },
+    "collection": "gate-automation"
   },
   {
     "slug": "installer-toolkit-pro",
@@ -92,7 +96,7 @@
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/9/9a/Digital_Multimeter.jpg"
     ],
-    "description": "Professional toolkit for gate and door installers. Includes crimpers, multimeter, cable tools, and carrying case.",
+    "description": "Professional toolkit for door, access-control, and electrical installers. Includes crimpers, multimeter, cable tools, and carrying case.",
     "specs": {
       "Pieces": "32",
       "Case": "Hard shell with foam",
@@ -119,6 +123,79 @@
       "Opening angle": "Up to 110°",
       "IP rating": "IP54",
       "Warranty": "2 years"
+    },
+    "collection": "gate-automation"
+  },
+  {
+    "slug": "automatic-sliding-door-operator",
+    "name": "Automatic Sliding Door Operator",
+    "sku": "ZH-ASD-150",
+    "category": "Door automation",
+    "price": 185000,
+    "inStock": true,
+    "image": "",
+    "images": [],
+    "description": "Commercial sliding door operator for offices, banks, and hospitals. Supplied with microwave motion sensors, a program switch, and battery backup for opening during power cuts.",
+    "specs": {
+      "Max leaf weight": "2 × 100 kg",
+      "Opening speed": "Up to 50 cm/s",
+      "Power": "230 V AC, 50 Hz",
+      "Backup": "24 V battery included",
+      "Warranty": "24 months"
+    }
+  },
+  {
+    "slug": "fingerprint-access-terminal",
+    "name": "Fingerprint and Card Access Terminal",
+    "sku": "ZH-FP-300",
+    "category": "Access control",
+    "price": 18500,
+    "inStock": true,
+    "image": "",
+    "images": [],
+    "description": "Stand-alone fingerprint, RFID card, and PIN reader for office doors. Stores up to 3,000 fingerprints and exports attendance reports to Excel.",
+    "specs": {
+      "Users": "3,000 fingerprints / 10,000 cards",
+      "Card type": "125 kHz EM",
+      "Interface": "TCP/IP, USB, Wiegand",
+      "Power": "12 V DC",
+      "Warranty": "12 months"
+    }
+  },
+  {
+    "slug": "magnetic-door-lock-280kg",
+    "name": "Magnetic Door Lock 280 kg",
+    "sku": "ZH-ML-280",
+    "category": "Access control",
+    "price": 6200,
+    "inStock": true,
+    "image": "",
+    "images": [],
+    "description": "Fail-safe electromagnetic lock with 280 kg holding force for single wooden, glass, or metal doors. Includes mounting plate and armature.",
+    "specs": {
+      "Holding force": "280 kg (600 lbs)",
+      "Voltage": "12 / 24 V DC",
+      "Current": "500 mA at 12 V",
+      "Mode": "Fail-safe",
+      "Warranty": "12 months"
+    }
+  },
+  {
+    "slug": "plc-trainer-kit",
+    "name": "PLC Trainer Kit",
+    "sku": "ZH-PLC-TK1",
+    "category": "Training kits",
+    "price": 32000,
+    "inStock": false,
+    "image": "",
+    "images": [],
+    "description": "Bench-top PLC trainer with switches, indicator lamps, and a relay output board. Built for practising ladder logic from the PLC Basics course at home.",
+    "specs": {
+      "Inputs": "14 digital",
+      "Outputs": "10 relay",
+      "Supply": "230 V AC to 24 V DC",
+      "Software": "Free ladder logic editor",
+      "Case": "Aluminium carry case"
     }
   }
 ]

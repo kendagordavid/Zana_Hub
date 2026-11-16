@@ -51,6 +51,8 @@ export type Product = {
   images: string[];
   description: string;
   specs: Record<string, string>;
+  /** Set for equipment that belongs to a course section, e.g. "gate-automation" */
+  collection?: string;
 };
 
 export type Project = {

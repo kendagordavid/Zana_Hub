@@ -8,7 +8,6 @@ import {
   ChevronDown,
   LayoutDashboard,
   Menu,
-  Search,
   ShoppingCart,
   Zap,
 } from "lucide-react";
@@ -24,15 +23,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { companyLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const learnLinks = [
   { href: "/learn", label: "All courses", description: "Browse the full catalog" },
-  {
-    href: "/learn/introduction-to-gate-automation",
-    label: "Gate Automation",
-    description: "Beginner-friendly fundamentals",
-  },
   {
     href: "/learn/plc-basics-access-control",
     label: "PLC Programming",
@@ -43,25 +38,33 @@ const learnLinks = [
     label: "Electrical Safety",
     description: "Field safety certification prep",
   },
+  {
+    href: "/learn/iot-smart-access-systems",
+    label: "IoT Smart Access",
+    description: "Connected locks and remote access",
+  },
 ];
 
 const trainingLinks = [
   { href: "/training", label: "All programs", description: "Workshops and certifications" },
   {
-    href: "/training/gate-installation-workshop",
-    label: "Gate Installation Workshop",
-    description: "5-day hands-on, Nairobi",
-  },
-  {
     href: "/training/door-automation-certification",
     label: "Door Automation Certification",
     description: "Commercial door systems",
   },
+  {
+    href: "/training/access-control-bootcamp",
+    label: "Access Control Bootcamp",
+    description: "Readers, locks, and controllers",
+  },
 ];
+
+/* The flagship gate course has its own top-level section */
+const gateLink = { href: "/gate-automation", label: "Gate Automation" };
 
 const topLinks = [
   { href: "/products", label: "Products" },
-  { href: "/consultancy", label: "Technical services" },
+  { href: "/consultancy", label: "Services" },
 ];
 
 const triggerClassName = cn(
@@ -75,10 +78,12 @@ function NavLink({
   href,
   label,
   isActive,
+  isNew = false,
 }: {
   href: string;
   label: string;
   isActive: boolean;
+  isNew?: boolean;
 }) {
   return (
     <NavigationMenu.Item>
@@ -87,13 +92,14 @@ function NavLink({
           href={href}
           data-active={isActive}
           className={cn(
-            "link-underline inline-flex h-9 items-center rounded-sm px-3 py-2 text-sm font-medium transition-colors",
+            "link-underline inline-flex h-9 items-center rounded-sm px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
             isActive
               ? "text-brand-primary"
               : "text-muted-foreground hover:bg-accent hover:text-brand-primary",
           )}
         >
           {label}
+          {isNew && <span className="live-dot ml-2" aria-label="New" />}
         </Link>
       </NavigationMenu.Link>
     </NavigationMenu.Item>
@@ -105,11 +111,11 @@ function DropdownPanel({
   links,
 }: {
   title: string;
-  links: { href: string; label: string; description: string }[];
+  links: readonly { href: string; label: string; description: string }[];
 }) {
   return (
     <NavigationMenu.Content className="w-[320px] p-2">
-      <p className="px-3 py-2 text-caption font-semibold text-brand-secondary">
+      <p className="px-3 py-2 text-caption font-semibold text-brand-primary">
         {title}
       </p>
       <ul className="grid gap-0.5">
@@ -118,7 +124,7 @@ function DropdownPanel({
             <NavigationMenu.Link asChild>
               <Link
                 href={link.href}
-                className="block rounded-sm px-3 py-2.5 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30"
+                className="block rounded-lg px-3 py-2.5 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30"
               >
                 <span className="block text-sm font-medium text-brand-primary">
                   {link.label}
@@ -210,14 +216,11 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
   const isLearnActive =
     pathname === "/learn" || pathname.startsWith("/learn/");
   const isTrainingActive =
     pathname === "/training" || pathname.startsWith("/training/");
+  const isCompanyActive = companyLinks.some((link) => pathname === link.href);
 
   return (
     <header
@@ -226,11 +229,11 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-sm bg-brand-primary text-brand-warm transition-transform group-hover:scale-[1.03]">
+          <div className="flex size-9 items-center justify-center rounded-lg bg-brand-primary text-white shadow-sm transition-transform group-hover:scale-[1.04]">
             <Zap className="size-5" />
           </div>
           <div className="leading-tight">
-            <span className="block font-heading text-sm font-bold tracking-tight text-brand-primary">
+            <span className="block font-heading text-base font-extrabold tracking-tight text-brand-primary">
               Zana Hub
             </span>
             <span className="hidden text-[10px] font-medium uppercase tracking-widest text-muted-foreground sm:block">
@@ -246,6 +249,12 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
         >
           <NavigationMenu.List className="flex list-none items-center justify-center gap-1">
             <NavLink href="/" label="Home" isActive={pathname === "/"} />
+            <NavLink
+              href={gateLink.href}
+              label={gateLink.label}
+              isActive={pathname.startsWith(gateLink.href)}
+              isNew
+            />
 
             <NavigationMenu.Item value="learn">
               <NavigationMenu.Trigger
@@ -291,12 +300,28 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
                 />
               );
             })}
+
+            <NavigationMenu.Item value="company">
+              <NavigationMenu.Trigger
+                className={cn(
+                  triggerClassName,
+                  isCompanyActive && "text-brand-primary",
+                )}
+              >
+                Company
+                <ChevronDown
+                  className="size-3.5 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                  aria-hidden
+                />
+              </NavigationMenu.Trigger>
+              <DropdownPanel title="Zana Hub" links={companyLinks} />
+            </NavigationMenu.Item>
           </NavigationMenu.List>
 
           <div className="absolute top-full left-1/2 flex w-full -translate-x-1/2 justify-center perspective-[2000px]">
             <NavigationMenu.Viewport
               className={cn(
-                "relative mt-2 origin-top overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
+                "relative mt-2 origin-top overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg",
                 "h-[var(--radix-navigation-menu-viewport-height)] w-full transition-[width,height] duration-200 ease-out",
                 "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
                 "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
@@ -307,14 +332,6 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
         </NavigationMenu.Root>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="hidden text-muted-foreground hover:text-brand-primary sm:flex"
-            aria-label="Search"
-          >
-            <Search className="size-4" />
-          </Button>
           <NotificationBell />
           <Button
             variant="ghost"
@@ -392,8 +409,18 @@ function MobileSection({
       <Link href="/" onClick={onNavigate} className={linkClass("/")}>
         Home
       </Link>
+      <Link
+        href={gateLink.href}
+        onClick={onNavigate}
+        className={cn(linkClass(gateLink.href), "flex items-center")}
+      >
+        {gateLink.label}
+        <span className="ml-auto rounded-full bg-brand-navy px-2 py-0.5 text-[10px] font-semibold text-brand-neon">
+          New
+        </span>
+      </Link>
 
-      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-primary">
         Learn
       </p>
       {learnLinks.map((link) => (
@@ -407,7 +434,7 @@ function MobileSection({
         </Link>
       ))}
 
-      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-primary">
         Training
       </p>
       {trainingLinks.map((link) => (
@@ -421,10 +448,24 @@ function MobileSection({
         </Link>
       ))}
 
-      <p className="mt-4 px-3 text-caption font-semibold text-brand-secondary">
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-primary">
         More
       </p>
       {topLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={onNavigate}
+          className={linkClass(link.href)}
+        >
+          {link.label}
+        </Link>
+      ))}
+
+      <p className="mt-4 px-3 text-caption font-semibold text-brand-primary">
+        Company
+      </p>
+      {companyLinks.map((link) => (
         <Link
           key={link.href}
           href={link.href}

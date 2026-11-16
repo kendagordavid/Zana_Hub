@@ -28,6 +28,8 @@ export type TutorContent = {
   createdAt: string;
   updatedAt: string;
   views: number;
+  /** WorkOS user id of the tutor who owns this content */
+  ownerId: string;
   tutor: { name: string; initials: string; role: string };
   adminFeedback?: string;
 };

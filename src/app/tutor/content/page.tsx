@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Upload } from "lucide-react";
 import { ContentLibrary } from "@/components/tutor/content-library";
 import { Button } from "@/components/ui/button";
-import { tutorContent } from "@/data/tutor-content";
+import { getTutorWorkspace } from "@/lib/tutor-workspace";
 
 export const metadata = { title: "Content Library" };
 
-export default function TutorContentPage() {
+export default async function TutorContentPage() {
+  const { content } = await getTutorWorkspace();
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -25,7 +26,7 @@ export default function TutorContentPage() {
           Upload content
         </Button>
       </div>
-      <ContentLibrary items={tutorContent} />
+      <ContentLibrary items={content} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { products } from "@/lib/data";
+import { gateKitProducts, products } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types";
 
@@ -17,14 +17,20 @@ export function ProductDetailView({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
 
-  const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+  // Gate equipment is browsed from the Gate Automation section, not the shop
+  const inGateKit = Boolean(product.collection);
+  const related = (inGateKit ? gateKitProducts : products)
+    .filter((p) => p.slug !== product.slug)
+    .slice(0, 3);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Products", href: "/products" },
+          inGateKit
+            ? { label: "Gate Automation", href: "/gate-automation#equipment" }
+            : { label: "Products", href: "/products" },
           { label: product.name },
         ]}
       />
@@ -37,7 +43,8 @@ export function ProductDetailView({ product }: { product: Product }) {
               alt={product.name}
               fill
               className="object-cover"
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="600px"
             />
           </div>

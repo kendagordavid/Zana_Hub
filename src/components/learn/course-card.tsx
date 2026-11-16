@@ -14,7 +14,7 @@ import type { Course } from "@/types";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <Card className="card-lift group h-full overflow-hidden rounded-sm border-border hover:border-brand-primary/30">
+    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-[var(--shadow-sm)] ring-border hover:ring-brand-primary/40">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={course.image}
@@ -50,7 +50,7 @@ export function CourseCard({ course }: { course: Course }) {
             {course.rating}
           </span>
         </div>
-        <p className="mt-3 text-xl font-bold text-brand-secondary">
+        <p className="mt-3 font-heading text-xl font-extrabold text-brand-primary">
           {formatPrice(course.price)}
         </p>
       </CardContent>

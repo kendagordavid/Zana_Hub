@@ -21,7 +21,7 @@ export const notifications: AppNotification[] = [
     type: "ecosystem",
     title: "You're invited — Zana Hub ecosystem",
     message:
-      "New September intake for gate automation training is live. Create a free account to join courses, workshops, and field projects with Kenyan installers.",
+      "Create a free account to join courses, workshops, and field projects with Kenyan installers.",
     href: "/register",
     createdAt: "2026-09-26T08:00:00Z",
     read: false,
@@ -29,20 +29,20 @@ export const notifications: AppNotification[] = [
   {
     id: "notif-1",
     type: "course",
-    title: "New course module",
+    title: "New: Gate Automation course",
     message:
-      "Introduction to Gate Automation now includes a free preview lesson on limit switches and photocells.",
-    href: "/learn/introduction-to-gate-automation",
+      "Swing gates, sliding gates, and roller shutter doors in one course, with short video lessons. Ksh 45,000.",
+    href: "/gate-automation",
     createdAt: "2026-09-12T09:00:00Z",
     read: false,
   },
   {
     id: "notif-2",
     type: "deadline",
-    title: "Workshop seats filling fast",
+    title: "Practical Saturday seats filling fast",
     message:
-      "5-Day Gate Installation Workshop (Nairobi) — only 8 seats left for the September cohort.",
-    href: "/training/gate-installation-workshop",
+      "Gate Automation course — only 8 seats left for the January practical Saturdays in Nairobi.",
+    href: "/gate-automation#pricing",
     createdAt: "2026-09-11T14:30:00Z",
     read: false,
   },
@@ -61,7 +61,7 @@ export const notifications: AppNotification[] = [
     type: "system",
     title: "Technical services coverage",
     message:
-      "We now serve Kiambu and Mombasa for gate surveys and commissioning — request a quote online.",
+      "We now serve Kiambu and Mombasa for site surveys and commissioning — request a quote online.",
     href: "/consultancy/quote",
     createdAt: "2026-09-09T16:00:00Z",
     read: true,

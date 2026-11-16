@@ -1,4 +1,5 @@
 import type { User } from "@workos-inc/node";
+import { DEMO_TUTOR_ID } from "@/data/tutor-content";
 import type { UserRole } from "@/types/user-role";
 
 /** Stand-in users when WorkOS is not configured — keeps dashboards and tutor portal usable locally. */
@@ -6,7 +7,7 @@ export function getMockUser(role: UserRole): User {
   if (role === "tutor") {
     return {
       object: "user",
-      id: "mock-tutor-user",
+      id: DEMO_TUTOR_ID,
       email: "tutor@zanahub.local",
       firstName: "James",
       lastName: "Mwangi",

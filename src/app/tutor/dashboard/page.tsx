@@ -14,11 +14,13 @@ import {
 import { TutorMetricCard } from "@/components/tutor/metric-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { tutorContent } from "@/data/tutor-content";
+import { getTutorWorkspace } from "@/lib/tutor-workspace";
 
 export const metadata = { title: "Dashboard" };
 
-export default function TutorDashboardPage() {
+export default async function TutorDashboardPage() {
+  const { profile, content: tutorContent } = await getTutorWorkspace();
+  const firstName = profile.name.split(" ")[0];
   const published = tutorContent.filter((item) => item.status === "published");
   const inReview = tutorContent.filter((item) => item.status === "in-review");
   const needsChanges = tutorContent.filter(
@@ -37,7 +39,7 @@ export default function TutorDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Tutor dashboard</h1>
+          <h1 className="text-3xl font-bold">Welcome, {firstName}</h1>
           <p className="mt-2 text-muted-foreground">
             Manage your lessons, training resources, and announcements.
           </p>
@@ -128,6 +130,18 @@ export default function TutorDashboardPage() {
           <CardTitle className="text-base">Recent content</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
+          {recent.length === 0 && (
+            <div className="flex flex-col items-start gap-3 py-4">
+              <p className="font-medium">Your workspace is empty</p>
+              <p className="text-sm text-muted-foreground">
+                Upload your first lesson or training resource. It goes to an admin for review before learners see it.
+              </p>
+              <Button className="btn-primary" render={<Link href="/tutor/upload" />}>
+                <Upload className="size-4" />
+                Upload your first lesson
+              </Button>
+            </div>
+          )}
           {recent.map((item) => (
             <div
               key={item.id}

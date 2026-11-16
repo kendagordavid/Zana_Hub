@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/learn/lesson-player";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { GATE_COURSE_SLUG } from "@/data/gate-automation";
 import { tutorContent } from "@/data/tutor-content";
 import { getCourse } from "@/lib/data";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
@@ -47,8 +48,12 @@ export default async function LessonPage({ params }: Props) {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Learn", href: "/learn" },
-          { label: course.title, href: `/learn/${course.slug}` },
+          ...(course.slug === GATE_COURSE_SLUG
+            ? [{ label: "Gate Automation", href: "/gate-automation" }]
+            : [
+                { label: "Learn", href: "/learn" },
+                { label: course.title, href: `/learn/${course.slug}` },
+              ]),
           { label: lesson.title },
         ]}
       />

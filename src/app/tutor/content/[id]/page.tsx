@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { tutorContent } from "@/data/tutor-content";
+import { getTutorWorkspace } from "@/lib/tutor-workspace";
 import {
   formatFileSize,
   getStatusLabel,
@@ -23,10 +23,6 @@ import {
 } from "@/lib/tutor-content";
 
 type Props = { params: Promise<{ id: string }> };
-
-export function generateStaticParams() {
-  return tutorContent.map((item) => ({ id: item.id }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
@@ -36,8 +32,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function TutorContentDetailPage({ params }: Props) {
   const { id } = await params;
+  const { profile } = await getTutorWorkspace();
   const content = getTutorContent(id);
-  if (!content) notFound();
+  // Another tutor's content looks the same as missing content
+  if (!content || content.ownerId !== profile.id) notFound();
 
   const isAnnouncement = content.type === "announcement";
   const hasVideo = !isAnnouncement && content.fileName;

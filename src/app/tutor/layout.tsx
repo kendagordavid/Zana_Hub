@@ -1,5 +1,5 @@
 import { TutorShell } from "@/components/tutor/tutor-shell";
-import { requireRole } from "@/lib/auth-guards";
+import { getTutorWorkspace } from "@/lib/tutor-workspace";
 
 export const metadata = {
   title: {
@@ -13,6 +13,6 @@ export default async function TutorLayout({
 }: {
   children: React.ReactNode;
 }) {
-  await requireRole("tutor");
-  return <TutorShell>{children}</TutorShell>;
+  const { profile } = await getTutorWorkspace();
+  return <TutorShell profile={profile}>{children}</TutorShell>;
 }

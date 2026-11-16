@@ -75,6 +75,18 @@ export function getTutorContent(id: string) {
   return tutorContent.find((item) => item.id === id);
 }
 
+/** Content belonging to one tutor; nobody sees another tutor's workspace. */
+export function getContentForOwner(ownerId: string, items: TutorContent[] = tutorContent) {
+  return items.filter((item) => item.ownerId === ownerId);
+}
+
+/** Initials from a name, falling back to the email address. */
+export function getInitials(name: string, email = "") {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters = parts.length >= 2 ? parts[0][0] + parts[parts.length - 1][0] : (parts[0] ?? email).slice(0, 2);
+  return letters.toUpperCase();
+}
+
 export function getPublishedLmsLessonsForCourse(courseSlug: string) {
   return tutorContent.filter(
     (item) =>

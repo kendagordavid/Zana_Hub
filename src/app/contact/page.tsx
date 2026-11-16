@@ -1,119 +1,116 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ContactForm } from "@/components/contact/contact-form";
+import { PageHero } from "@/components/shared/page-hero";
+import { siteContact } from "@/lib/site";
 
-import Image from "next/image";
-import { useState } from "react";
-import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
-import { siteImages } from "@/lib/media-paths";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+export const metadata = {
+  title: "Contact Us",
+  description:
+    "Call, WhatsApp, email, or visit Zana Hub in Industrial Area, Nairobi for courses, training, products, and installations.",
+};
+
+/* Quick ways to reach the team, shown as cards beside the form */
+const channels = [
+  { icon: Phone, label: "Call us", value: siteContact.phone, href: siteContact.phoneHref },
+  { icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: siteContact.whatsappHref },
+  { icon: Mail, label: "Email", value: siteContact.email, href: siteContact.emailHref },
+];
+
+// Google Maps embed: needs no API key and works on low-end phones without WebGL.
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(siteContact.mapQuery)}&z=15&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteContact.mapQuery)}`;
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-
-  if (submitted) {
-    return (
-      <div className="mx-auto max-w-lg px-4 py-20">
-        <Card className="corner-brackets">
-          <CardContent className="p-8 text-center">
-            <CheckCircle2 className="mx-auto size-16 text-emerald-500" />
-            <h2 className="mt-4 text-2xl font-bold">Message sent!</h2>
-            <p className="mt-2 text-muted-foreground">
-              We will get back to you soon. This is a mockup — no message was
-              sent.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Breadcrumbs
-        items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+    <>
+      {/* ---- Page header ---- */}
+      <PageHero
+        eyebrow="Contact"
+        title="Let’s talk about your project"
+        description="Questions about a course, a workshop seat, a product order, or an installation? Send a message and an engineer will get back to you within one working day."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <h1 className="text-3xl font-bold">Contact us</h1>
-      <p className="mt-2 text-muted-foreground">
-        Get in touch for courses, training, products, or technical services.
-      </p>
-
-      <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <Card className="corner-brackets">
-          <CardContent className="space-y-4 p-6 sm:p-8">
-            <h2 className="text-lg font-semibold">Send a message</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="name">Name</Label>
-                <Input id="name" className="mt-1.5" />
-              </div>
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" className="mt-1.5" />
-              </div>
-            </div>
-            <div>
-              <Label htmlFor="subject">Subject</Label>
-              <Input id="subject" className="mt-1.5" />
-            </div>
-            <div>
-              <Label htmlFor="message">Message</Label>
-              <Textarea id="message" className="mt-1.5 min-h-28" />
-            </div>
-            <Button
-              className="w-full bg-brand-navy hover:bg-brand-navy/90"
-              onClick={() => setSubmitted(true)}
-            >
-              Send message
-            </Button>
-          </CardContent>
-        </Card>
-
-        <div className="space-y-6">
-          <Card>
-            <CardContent className="space-y-4 p-6">
-              <h2 className="font-semibold">Contact information</h2>
-              <div className="flex items-start gap-3 text-sm">
-                <Phone className="mt-0.5 size-4 shrink-0 text-brand-cyan" />
-                <div>
-                  <p className="font-medium">Phone</p>
-                  <p className="text-muted-foreground">+254 700 123 456</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 text-sm">
-                <Mail className="mt-0.5 size-4 shrink-0 text-brand-cyan" />
-                <div>
-                  <p className="font-medium">Email</p>
-                  <p className="text-muted-foreground">info@zanahub.co.ke</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 text-sm">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-cyan" />
-                <div>
-                  <p className="font-medium">Location</p>
-                  <p className="text-muted-foreground">
-                    Industrial Area, Nairobi, Kenya
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="relative aspect-video overflow-hidden rounded-sm border">
-            <Image
-              src={siteImages.contactLocation}
-              alt="Nairobi city centre, with office blocks, traffic, and low industrial roofs"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+      <section className="section-y pt-12 lg:pt-16">
+        <div className="container-page grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+          {/* ---- Contact form ---- */}
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-md)] sm:p-10">
+            <h2 className="text-2xl text-brand-primary">Send us a message</h2>
+            <p className="mt-2 mb-8 text-muted-foreground">
+              Fields marked optional can be left blank.
+            </p>
+            <ContactForm />
           </div>
+
+          {/* ---- Direct contact, hours, and location ---- */}
+          <aside className="space-y-6">
+            <ul className="grid gap-3">
+              {channels.map((channel) => (
+                <li key={channel.label}>
+                  <a
+                    href={channel.href}
+                    className="card-lift group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-sm)]"
+                    {...(channel.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand-primary">
+                      <channel.icon className="size-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm text-muted-foreground">{channel.label}</span>
+                      <span className="block truncate font-semibold text-brand-primary">{channel.value}</span>
+                    </span>
+                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-sm)]">
+              <h2 className="flex items-center gap-2 font-sans text-base font-semibold text-brand-primary">
+                <Clock className="size-5 text-brand-primary" aria-hidden />
+                Office hours
+              </h2>
+              <dl className="mt-4 space-y-2.5 text-sm">
+                {siteContact.hours.map((row) => (
+                  <div key={row.days} className="flex justify-between gap-4 border-b border-border pb-2.5 last:border-0 last:pb-0">
+                    <dt className="text-muted-foreground">{row.days}</dt>
+                    <dd className="text-right font-medium">{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-sm)]">
+              <iframe
+                title="Map showing the Zana Hub office in Industrial Area, Nairobi"
+                src={mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-56 w-full border-0"
+              />
+              <div className="flex items-start justify-between gap-4 p-5">
+                <address className="flex items-start gap-2.5 text-sm not-italic">
+                  <MapPin className="mt-0.5 size-5 shrink-0 text-brand-primary" aria-hidden />
+                  <span>
+                    {siteContact.addressLines.map((line) => (
+                      <span key={line} className="block">{line}</span>
+                    ))}
+                  </span>
+                </address>
+                <Link
+                  href={mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 text-sm font-semibold text-brand-primary hover:underline"
+                >
+                  Directions
+                </Link>
+              </div>
+            </div>
+          </aside>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

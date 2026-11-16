@@ -29,7 +29,7 @@ const pillars = [
     href: "/learn",
     icon: BookOpen,
     title: "Learn",
-    description: "Self-paced courses in gate automation, PLC, and electrical safety.",
+    description: "Self-paced courses in PLC, electrical safety, and smart access.",
     tags: ["Quizzes", "XP", "Badges"],
   },
   {
@@ -42,13 +42,13 @@ const pillars = [
     href: "/products",
     icon: ShoppingBag,
     title: "Products",
-    description: "Gate motors, sensors, control boards, and installer tools.",
+    description: "Door operators, access control, locks, and installer tools.",
   },
   {
     href: "/consultancy",
     icon: Wrench,
     title: "Technical services",
-    description: "Professional installation of gates, doors, and access control across Kenya.",
+    description: "Professional installation of doors, access control, and power across Kenya.",
   },
 ];
 
@@ -95,23 +95,23 @@ export function Hero() {
     <section className="relative isolate overflow-hidden border-b border-border bg-background">
       <div aria-hidden className="hero-atmosphere absolute inset-0 -z-10" />
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="container-page py-14 sm:py-20 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <motion.div initial="hidden" animate="visible" className="max-w-xl lg:max-w-none">
             <motion.p custom={0} variants={fadeUp} className="section-label mb-4 flex items-center gap-2">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-secondary/60" />
-                <span className="relative inline-flex size-2 rounded-full bg-brand-secondary" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-neon/70" />
+                <span className="relative inline-flex size-2 rounded-full bg-brand-neon shadow-[0_0_8px_rgb(var(--rgb-neon)/0.9)]" />
               </span>
               Nairobi · Engineering education
             </motion.p>
             <motion.h1
               custom={1}
               variants={fadeUp}
-              className="text-4xl font-bold sm:text-5xl lg:text-[3.4rem]"
+              className="text-brand-primary"
             >
               Build{" "}
-              <span className="relative inline-block whitespace-nowrap text-brand-accent">
+              <span className="relative inline-block whitespace-nowrap text-brand-secondary">
                 real skills
                 <svg
                   aria-hidden
@@ -167,7 +167,7 @@ export function Hero() {
                     key={initials}
                     className="flex size-8 items-center justify-center rounded-full border-2 border-background font-mono text-[10px] font-semibold text-brand-primary-foreground"
                     style={{
-                      background: ["#1b4332", "#c45c26", "#2d6a4f"][i],
+                      background: ["var(--brand-primary)", "var(--brand-secondary)", "var(--brand-accent)"][i],
                     }}
                   >
                     {initials}
@@ -190,13 +190,14 @@ export function Hero() {
             className="relative mx-auto w-full max-w-md [perspective:1200px] lg:max-w-none lg:translate-x-6"
           >
             <motion.div style={{ rotateX, rotateY }} className="relative [transform-style:preserve-3d]">
-              <div className="image-frame relative aspect-[3/4] max-h-[min(85vh,640px)] w-full overflow-hidden rounded-sm">
+              <div className="image-frame relative aspect-[4/5] max-h-[min(80vh,620px)] w-full overflow-hidden">
                 <Image
                   src={siteImages.hero}
-                  alt="Electrician in a hard hat and gloves working on an electrical panel"
+                  alt="An instructor guides trainees in overalls through a practical lab session at a Kenyan technical institute"
                   fill
-                  priority
-                  className="object-cover object-center"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="object-cover object-[36%_center]"
                   sizes="(max-width: 1024px) 90vw, 45vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/40 via-transparent to-transparent" />
@@ -230,15 +231,15 @@ export function Hero() {
                 className="glass-card w-56 p-3.5"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-brand-cyan" />
+                  <CheckCircle2 className="size-4 text-brand-neon-deep" />
                   <p className="text-xs font-semibold">Lesson complete</p>
-                  <span className="ml-auto rounded-full bg-brand-warm/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-brand-secondary">
+                  <span className="ml-auto rounded-full bg-brand-navy px-2 py-0.5 font-mono text-[10px] font-semibold text-brand-neon">
                     +50 XP
                   </span>
                 </div>
                 <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-muted">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-warm"
+                    className="neon-bar h-full rounded-full"
                     initial={{ width: "35%" }}
                     animate={{ width: "85%" }}
                     transition={{ delay: 1.5, duration: 1.2, ease }}
@@ -259,23 +260,25 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45, duration: 0.5 }}
-          className="mt-16 border-t border-border pt-10"
+          className="mt-16 lg:mt-20"
         >
-          <div className="grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((pillar) => (
               <Link
                 key={pillar.href}
                 href={pillar.href}
                 className={cn(
-                  "group relative bg-card p-5 transition-colors hover:bg-accent",
-                  pillar.tags && "bg-gradient-to-br from-brand-warm/10 to-card",
+                  "card-lift group relative rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-sm)] hover:border-brand-primary/40",
+                  pillar.tags && "border-brand-neon-deep/40 bg-gradient-to-br from-brand-neon-tint to-card",
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <pillar.icon className="mb-3 size-5 text-brand-secondary" />
-                  <ArrowRight className="mb-3 size-4 -translate-x-1 text-brand-accent opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                  <span className="mb-4 flex size-10 items-center justify-center rounded-lg bg-accent text-brand-primary">
+                    <pillar.icon className="size-5" aria-hidden />
+                  </span>
+                  <ArrowRight aria-hidden className="mb-4 size-4 -translate-x-1 text-brand-accent opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                 </div>
-                <h3 className="font-semibold text-brand-primary group-hover:text-brand-accent">
+                <h3 className="text-base font-bold text-brand-primary">
                   {pillar.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -285,7 +288,7 @@ export function Hero() {
                   <div className="mt-3 flex flex-wrap items-center gap-1 text-[11px] font-medium text-brand-primary">
                     {pillar.tags.map((tag, i) => (
                       <span key={tag} className="flex items-center gap-1">
-                        {i > 0 && <ArrowRight className="size-3 text-brand-secondary" />}
+                        {i > 0 && <ArrowRight className="size-3 text-brand-primary" />}
                         <span className="rounded-full border border-brand-primary/15 bg-card px-2 py-0.5">
                           {tag}
                         </span>

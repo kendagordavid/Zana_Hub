@@ -1,84 +1,5 @@
 [
   {
-    "slug": "gate-installation-workshop",
-    "title": "5-Day Automated Gate Installation Workshop",
-    "skillArea": "Gate Automation",
-    "location": "Nairobi Training Centre",
-    "nextIntake": "2026-09-15",
-    "durationDays": 5,
-    "seatsLeft": 8,
-    "totalSeats": 20,
-    "price": 45000,
-    "image": "https://i.pinimg.com/736x/14/75/ab/1475ab9942474894d2bccac5c5f3c567.jpg",
-    "description": "Intensive hands-on workshop covering complete automated gate installation from site survey to commissioning. Work on real equipment in our fully equipped training bay.",
-    "outcomes": [
-      "Perform site surveys and motor sizing",
-      "Install sliding and swing gate systems",
-      "Wire control boards and safety devices",
-      "Commission and troubleshoot installations",
-      "Prepare client handover documentation"
-    ],
-    "schedule": [
-      {
-        "day": "Day 1",
-        "topics": [
-          "Site survey fundamentals",
-          "Tools and equipment",
-          "Safety briefing",
-          "Motor types lab"
-        ]
-      },
-      {
-        "day": "Day 2",
-        "topics": [
-          "Foundation and mounting",
-          "Rack and pinion installation",
-          "Practical: sliding gate setup"
-        ]
-      },
-      {
-        "day": "Day 3",
-        "topics": [
-          "Control board wiring",
-          "Photocells and loops",
-          "Practical: full wiring exercise"
-        ]
-      },
-      {
-        "day": "Day 4",
-        "topics": [
-          "Commissioning procedures",
-          "Fault finding",
-          "Practical: troubleshoot scenarios"
-        ]
-      },
-      {
-        "day": "Day 5",
-        "topics": [
-          "Client handover",
-          "Maintenance contracts",
-          "Final assessment",
-          "Certification"
-        ]
-      }
-    ],
-    "prerequisites": [
-      "Basic electrical knowledge",
-      "Introduction to Gate Automation (online) recommended"
-    ],
-    "toolsProvided": [
-      "Full toolkit for duration of course",
-      "PPE (helmet, gloves, safety boots)",
-      "Training manual and wiring guides"
-    ],
-    "certification": "Zana Hub Certified Gate Installer",
-    "instructor": {
-      "name": "Eng. James Mwangi",
-      "title": "Senior Automation Engineer",
-      "bio": "15+ years installing automated gates across East Africa. Lead trainer at Zana Hub with 500+ technicians certified."
-    }
-  },
-  {
     "slug": "door-automation-certification",
     "title": "Door Automation Field Certification",
     "skillArea": "Door Automation",
@@ -123,7 +44,7 @@
       }
     ],
     "prerequisites": [
-      "Gate Installation Workshop or 2+ years field experience",
+      "Electrical Safety for Installers or 2+ years field experience",
       "Electrical Safety for Installers completed"
     ],
     "toolsProvided": [
@@ -153,7 +74,7 @@
     "outcomes": [
       "Configure card and biometric readers",
       "Set up access control software",
-      "Integrate with gate and door systems"
+      "Integrate with automatic door systems"
     ],
     "schedule": [
       {

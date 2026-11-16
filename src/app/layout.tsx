@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { AuthSetupNotice } from "@/components/auth/auth-setup-notice";
@@ -14,14 +14,19 @@ import {
 } from "@/lib/user-role";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+// Body text: Inter is highly legible at small sizes and on low-end screens.
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const fraunces = Fraunces({
+// Headings: Plus Jakarta Sans gives a confident, modern brand voice.
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -61,7 +66,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      // Smooth anchor scrolling, but instant jumps on route changes
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <AuthKitProvider initialAuth={initialAuth}>

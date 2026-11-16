@@ -1,46 +1,58 @@
 [
   {
-    "slug": "introduction-to-gate-automation",
-    "title": "Introduction to Gate Automation",
+    "slug": "gate-automation",
+    "title": "Gate Automation: Swing, Sliding and Roller Shutter",
     "instructor": "Eng. James Mwangi",
-    "category": "Automation",
-    "level": "Beginner",
+    "category": "Gate automation",
+    "level": "Beginner to intermediate",
     "duration": "6 weeks",
-    "price": 12500,
+    "price": 45000,
     "rating": 4.8,
     "reviewCount": 124,
-    "modules": 6,
-    "lessons": 24,
-    "image": "https://i.pinimg.com/736x/b3/d3/43/b3d3431a1ba360fa7cce7400ebb0648b.jpg",
-    "description": "Learn the fundamentals of automated gate systems including motor types, safety devices, and basic wiring principles. Perfect for beginners entering the automation field.",
+    "modules": 4,
+    "lessons": 36,
+    "image": "/images/gates/sliding-gate.jpg",
+    "description": "Learn to survey, install, wire, and commission the three gate systems Kenyan clients ask for most: swing gates, sliding gates, and roller shutter doors. Online video lessons plus two practical Saturdays on live rigs in Nairobi.",
     "requirements": [
-      "Basic understanding of electrical concepts",
-      "Access to a computer with internet",
-      "No prior gate automation experience required"
+      "Comfortable with basic electrical work such as wiring a socket safely",
+      "A smartphone or computer with internet for the video lessons",
+      "Able to attend two practical Saturdays in Industrial Area, Nairobi"
     ],
     "curriculum": [
       {
-        "title": "Module 1: Gate System Overview",
+        "title": "Module 1: Foundations and safety",
         "lessons": [
-          "Types of automated gates",
-          "System components explained",
-          "Safety standards overview"
+          "How automated gates work",
+          "Site survey and measuring up",
+          "Isolation, earthing, and safe working",
+          "Control boards, limit switches, and photocells"
         ]
       },
       {
-        "title": "Module 2: Motors & Drive Systems",
+        "title": "Module 2: Swing gates",
         "lessons": [
-          "Sliding vs swing gate motors",
-          "Motor sizing basics",
-          "Gearbox and rack systems"
+          "Arm geometry and post brackets",
+          "Linear vs articulated operators",
+          "Dual-leaf sequencing and electric locks",
+          "Force, speed, and soft-stop settings"
         ]
       },
       {
-        "title": "Module 3: Control & Wiring",
+        "title": "Module 3: Sliding gates",
         "lessons": [
-          "Control board fundamentals",
-          "Limit switches and photocells",
-          "Basic wiring diagrams"
+          "Plinths and motor offset",
+          "Rack and pinion installation",
+          "Limits, run profile, and auto-close",
+          "Batteries, solar, and anti-theft brackets"
+        ]
+      },
+      {
+        "title": "Module 4: Roller shutter doors",
+        "lessons": [
+          "Sizing tubular and side-mount motors",
+          "Barrel fitting and end-stops",
+          "Push-buttons, remotes, and safety edges",
+          "Manual override and handover to the client"
         ]
       }
     ]
@@ -60,7 +72,7 @@
     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Electrical-engineer-control-plc.jpg",
     "description": "Master programmable logic controllers for access control systems. Learn ladder logic, I/O configuration, and integration with card readers and intercoms.",
     "requirements": [
-      "Completion of Introduction to Gate Automation or equivalent",
+      "Completion of Electrical Safety for Installers or equivalent",
       "Basic electrical knowledge",
       "Laptop for simulation software"
     ],
@@ -96,7 +108,7 @@
     "modules": 4,
     "lessons": 16,
     "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80",
-    "description": "Essential electrical safety practices for field installers working on gates, doors, and automation systems. Covers lockout/tagout, PPE, and hazard identification.",
+    "description": "Essential electrical safety practices for field installers working on doors, access control, and automation systems. Covers lockout/tagout, PPE, and hazard identification.",
     "requirements": [
       "No prerequisites",
       "Recommended for all field technicians"

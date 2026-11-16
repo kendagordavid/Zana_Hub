@@ -16,7 +16,7 @@ import { trainingPrograms } from "@/lib/data";
 export const metadata = { title: "Training — Hands-on Programs" };
 
 const locations = ["All", "Nairobi Training Centre", "Mombasa Workshop"];
-const skillTypes = ["All", "Gate Automation", "Door Automation", "Access Control"];
+const skillTypes = ["All", "Door Automation", "Access Control"];
 
 export default function TrainingPage() {
   return (

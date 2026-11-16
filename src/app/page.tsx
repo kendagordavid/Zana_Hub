@@ -1,10 +1,12 @@
 import {
   ConsultancyHighlight,
+  FaqTeaser,
   FeaturedCourses,
   PopularProducts,
   Testimonials,
   UpcomingTraining,
 } from "@/components/home/sections";
+import { GateAutomationFeature } from "@/components/home/gate-automation-feature";
 import { Hero } from "@/components/home/hero";
 import { HomeAnnouncements } from "@/components/home/home-announcements";
 import { LearningLoop } from "@/components/home/learning-loop";
@@ -19,12 +21,17 @@ const freePreview = tutorContent.find(
     item.visibility === "free-preview",
 );
 
+/**
+ * Home page: hero → proof → gate automation → how learning works → courses → training →
+ * shop → services → testimonials → FAQ → closing call to action.
+ */
 export default function HomePage() {
   return (
     <>
       <HomeAnnouncements />
       <Hero />
       <TrustBar />
+      <GateAutomationFeature />
       <LearningLoop
         previewHref={
           freePreview
@@ -37,6 +44,7 @@ export default function HomePage() {
       <PopularProducts />
       <ConsultancyHighlight />
       <Testimonials />
+      <FaqTeaser />
       <CtaStrip
         title="Ready to start your engineering journey?"
         description="Register for an online course or request a quote for technical installation today."

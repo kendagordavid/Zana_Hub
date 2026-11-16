@@ -50,7 +50,7 @@ export default function EnrollPage() {
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
         <Card className="corner-brackets">
           <CardContent className="p-8 text-center">
-            <CheckCircle2 className="mx-auto size-16 text-emerald-500" />
+            <CheckCircle2 className="mx-auto size-16 text-brand-neon-deep" />
             <h2 className="mt-4 text-2xl font-bold">Enrollment confirmed!</h2>
             <p className="mt-2 text-muted-foreground">
               You are enrolled in <strong>{program.title}</strong> starting{" "}

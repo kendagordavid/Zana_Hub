@@ -23,8 +23,8 @@ export default function LearnPage() {
           </Badge>
           <h1 className="text-3xl font-bold">Learn with certificates</h1>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            Self-paced online courses in gate automation, PLC programming,
-            electrical safety, and IoT access systems.
+            Self-paced online courses in PLC programming, electrical safety,
+            and IoT access systems.
           </p>
         </div>
         <Button

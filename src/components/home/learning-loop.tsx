@@ -13,6 +13,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -55,22 +56,18 @@ export function LearningLoop({ previewHref }: { previewHref: string }) {
   }, [active, autoplay]);
 
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="section-y relative overflow-hidden border-b border-border">
+      <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            <div className="accent-rule mb-4" />
-            <p className="section-label">How learning works</p>
-            <h2 className="mt-2 font-bold text-brand-primary">
-              Learning that feels like levelling up
-            </h2>
-            <p className="mt-3 max-w-md text-muted-foreground">
-              Every course follows the same simple loop, so you always know what
-              to do next — and you can see yourself getting better.
-            </p>
+            <SectionHeading
+              eyebrow="How learning works"
+              title="Learning that feels like levelling up"
+              description="Every course follows the same simple loop, so you always know what to do next, and you can see yourself getting better."
+            />
 
             <ol className="mt-8 space-y-2">
               {steps.map((step, i) => {
@@ -84,7 +81,7 @@ export function LearningLoop({ previewHref }: { previewHref: string }) {
                       className={cn(
                         "relative flex w-full items-start gap-4 overflow-hidden rounded-lg border p-4 text-left transition-colors",
                         isActive
-                          ? "border-brand-primary/20 bg-card shadow-[0_12px_30px_-18px_rgba(26,46,31,0.4)]"
+                          ? "border-brand-primary/20 bg-card shadow-[0_12px_30px_-18px_rgb(var(--rgb-ink)/0.4)]"
                           : "border-transparent hover:bg-muted/60",
                       )}
                     >
@@ -144,11 +141,11 @@ export function LearningLoop({ previewHref }: { previewHref: string }) {
           </div>
 
           <div className="relative">
-            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-warm/25 via-transparent to-brand-cyan/20 blur-2xl" />
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-navy p-5 text-brand-primary-foreground shadow-[0_40px_80px_-40px_rgba(26,46,31,0.7)] sm:p-7">
+            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-neon/20 via-transparent to-brand-cyan/25 blur-2xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-navy p-5 text-brand-primary-foreground shadow-[0_40px_80px_-40px_rgb(var(--rgb-ink)/0.7)] sm:p-7">
               <div aria-hidden className="lesson-stage absolute inset-0" />
               <div className="relative flex items-center justify-between text-xs text-white/60">
-                <span className="font-mono">Introduction to Gate Automation</span>
+                <span className="font-mono">Electrical Safety for Installers</span>
                 <span className="flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 font-semibold text-brand-warm">
                   <Flame className="size-3" /> 5 day streak
                 </span>
@@ -187,7 +184,7 @@ function WatchDemo() {
         <div className="absolute inset-x-3 bottom-3">
           <div className="h-1 overflow-hidden rounded-full bg-white/15">
             <motion.div
-              className="h-full bg-brand-warm"
+              className="neon-bar h-full"
               initial={{ width: "10%" }}
               animate={{ width: "72%" }}
               transition={{ duration: 2.6, ease: "linear" }}
@@ -205,9 +202,9 @@ function WatchDemo() {
 }
 
 const demoOptions = [
-  "Speed up to finish closing",
-  "Stop and reverse to open",
-  "Sound an alarm only",
+  "Switch off at the wall socket",
+  "Isolate at the breaker and prove dead with a tester",
+  "Wear rubber gloves and carry on",
 ];
 
 function CheckDemo() {
@@ -218,9 +215,9 @@ function CheckDemo() {
   }, []);
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-brand-warm">Knowledge check</p>
+      <p className="text-xs font-semibold uppercase tracking-widest text-brand-neon">Knowledge check</p>
       <p className="mt-2 font-medium">
-        A car is in the gateway while the gate is closing. What should the photocells make it do?
+        Before opening a distribution board, what must you do first?
       </p>
       <ul className="mt-4 space-y-2">
         {demoOptions.map((option, i) => {
@@ -250,7 +247,7 @@ function CheckDemo() {
         })}
       </ul>
       <p className={cn("mt-3 text-xs text-brand-teal transition-opacity", picked ? "opacity-100" : "opacity-0")}>
-        Correct — safety beams reverse the gate so it can&apos;t close on a vehicle.
+        Correct — isolate, lock off, and prove dead before you touch a terminal.
       </p>
     </div>
   );
@@ -263,7 +260,7 @@ function XpDemo() {
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 14 }}
-        className="font-heading text-6xl font-bold text-brand-warm"
+        className="neon-glow font-heading text-6xl font-bold text-brand-neon"
       >
         +105
         <span className="ml-1 text-2xl">XP</span>
@@ -282,7 +279,7 @@ function XpDemo() {
             className="flex justify-between border-b border-white/10 pb-2"
           >
             <span className="text-white/75">{label}</span>
-            <span className="font-mono text-brand-warm">{xp}</span>
+            <span className="font-mono text-brand-neon">{xp}</span>
           </motion.div>
         ))}
       </div>
@@ -298,18 +295,18 @@ function LevelDemo() {
           initial={{ rotate: -20, scale: 0.6 }}
           animate={{ rotate: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 200, damping: 12 }}
-          className="flex size-16 items-center justify-center rounded-full bg-brand-warm text-brand-navy shadow-[0_0_0_6px_rgba(212,163,115,0.2)]"
+          className="flex size-16 items-center justify-center neon-ring rounded-full bg-brand-neon text-brand-navy"
         >
           <Sparkles className="size-7" />
         </motion.span>
         <div>
           <p className="text-xs uppercase tracking-widest text-white/60">Level up!</p>
-          <p className="font-heading text-2xl font-bold">Level 3 · Field Technician</p>
+          <p className="font-heading text-2xl font-extrabold text-white">Level 3 · Field Technician</p>
         </div>
       </div>
       <div className="mt-6 h-2 overflow-hidden rounded-full bg-white/10">
         <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-brand-teal to-brand-warm"
+          className="neon-bar h-full rounded-full"
           initial={{ width: "92%" }}
           animate={{ width: ["92%", "100%", "0%", "18%"] }}
           transition={{ duration: 1.6, times: [0, 0.4, 0.45, 1], ease: "easeOut" }}
@@ -323,7 +320,7 @@ function LevelDemo() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 + i * 0.2 }}
-            className="rounded-full border border-brand-warm/40 bg-brand-warm/10 px-3 py-1 text-xs font-medium text-brand-warm"
+            className="rounded-full border border-brand-neon/40 bg-brand-neon/10 px-3 py-1 text-xs font-medium text-brand-neon"
           >
             {badge}
           </motion.span>

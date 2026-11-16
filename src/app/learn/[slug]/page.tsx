@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   BookOpen,
   Clock,
@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/tabs";
 import { courses, getCourse } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
+import { GATE_COURSE_SLUG } from "@/data/gate-automation";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -44,6 +45,8 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CourseDetailPage({ params }: Props) {
   const { slug } = await params;
+  // The gate course has its own section with videos and pricing
+  if (slug === GATE_COURSE_SLUG) redirect("/gate-automation");
   const course = getCourse(slug);
   if (!course) notFound();
 
@@ -102,7 +105,8 @@ export default async function CourseDetailPage({ params }: Props) {
                 alt={course.title}
                 fill
                 className="object-cover"
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="400px"
               />
             </div>
@@ -128,7 +132,7 @@ export default async function CourseDetailPage({ params }: Props) {
               <TabsContent value="curriculum" className="mt-6 space-y-8">
                 {publishedLessons.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-secondary">
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-primary">
                       Video lessons
                     </h3>
                     <ul className="mt-3 space-y-2">
@@ -151,7 +155,7 @@ export default async function CourseDetailPage({ params }: Props) {
                                 </span>
                               )}
                             </span>
-                            <Play className="size-4 shrink-0 text-brand-secondary" />
+                            <Play className="size-4 shrink-0 text-brand-primary" />
                           </Link>
                         </li>
                       ))}
@@ -222,7 +226,7 @@ export default async function CourseDetailPage({ params }: Props) {
                     <Separator className="my-4" />
                     <p className="text-sm text-muted-foreground">
                       &ldquo;Excellent course with practical examples. Highly
-                      recommended for anyone entering gate automation.&rdquo;
+                      recommended for anyone starting out as an installer.&rdquo;
                     </p>
                     <p className="mt-2 text-sm font-medium">— Verified student</p>
                   </CardContent>

@@ -3,7 +3,9 @@ import type { TutorContent, UploadDraft } from "@/types/tutor-content";
 import {
   canContinueDetails,
   filterTutorContent,
+  getContentForOwner,
   getContentTypeLabel,
+  getInitials,
   getStatusLabel,
   validateVideoFile,
 } from "./tutor-content";
@@ -14,12 +16,13 @@ const item: TutorContent = {
   description: "Wiring fundamentals",
   type: "lms-lesson",
   status: "published",
-  destinationId: "introduction-to-gate-automation",
-  destinationTitle: "Introduction to Gate Automation",
+  destinationId: "gate-automation",
+  destinationTitle: "Gate Automation: Swing, Sliding and Roller Shutter",
   visibility: "enrolled-only",
   createdAt: "2026-08-01",
   updatedAt: "2026-08-20",
   views: 148,
+  ownerId: "user_james",
   tutor: { name: "Eng. James Mwangi", initials: "JM", role: "Lead Tutor" },
 };
 
@@ -68,7 +71,7 @@ describe("upload details", () => {
     type: "lms-lesson",
     title: "Control board wiring",
     description: "A practical wiring lesson",
-    destinationId: "introduction-to-gate-automation",
+    destinationId: "gate-automation",
     moduleTitle: "Module 3",
     cohortLabel: "",
     visibility: "enrolled-only",
@@ -94,5 +97,19 @@ describe("labels", () => {
   it("maps machine values to readable labels", () => {
     expect(getStatusLabel("needs-changes")).toBe("Needs changes");
     expect(getContentTypeLabel("lms-lesson")).toBe("LMS lesson");
+  });
+});
+
+describe("tutor ownership", () => {
+  it("only returns content the tutor owns", () => {
+    const other = { ...item, id: "lesson-2", ownerId: "user_david" };
+    expect(getContentForOwner("user_david", [item, other])).toEqual([other]);
+    expect(getContentForOwner("user_nobody", [item, other])).toEqual([]);
+  });
+
+  it("builds initials from the name or email", () => {
+    expect(getInitials("David Kendagor")).toBe("DK");
+    expect(getInitials("David Kip Kendagor")).toBe("DK");
+    expect(getInitials("", "kenda@example.com")).toBe("KE");
   });
 });

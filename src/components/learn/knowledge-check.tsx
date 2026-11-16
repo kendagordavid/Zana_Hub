@@ -66,7 +66,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
     <section className="overflow-hidden rounded-lg border border-border bg-card">
       <header className="flex items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3">
         <div className="flex items-center gap-2">
-          <Brain className="size-4 text-brand-secondary" />
+          <Brain className="size-4 text-brand-primary" />
           <h2 className="font-sans text-sm font-semibold tracking-tight">
             Knowledge check
           </h2>
@@ -104,7 +104,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
                 className={cn(
                   "size-10",
                   correctCount === questions.length
-                    ? "text-brand-warm"
+                    ? "text-brand-neon-deep"
                     : "text-muted-foreground",
                 )}
               />
@@ -210,7 +210,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
   );
 }
 
-const burstColors = ["var(--brand-warm)", "var(--brand-secondary)", "var(--brand-teal)"];
+const burstColors = ["var(--brand-neon)", "var(--brand-primary)", "var(--brand-warm)"];
 
 function Burst() {
   return (

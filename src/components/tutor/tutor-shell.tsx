@@ -9,7 +9,6 @@ import {
   Menu,
   Upload,
 } from "lucide-react";
-import { tutorProfile } from "@/data/tutor-content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { TutorProfile } from "@/lib/tutor-workspace";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -27,7 +27,13 @@ const navLinks = [
   { href: "/tutor/upload", label: "Upload content", icon: Upload },
 ];
 
-export function TutorShell({ children }: { children: React.ReactNode }) {
+export function TutorShell({
+  profile,
+  children,
+}: {
+  profile: TutorProfile;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
 
   const nav = (
@@ -67,11 +73,11 @@ export function TutorShell({ children }: { children: React.ReactNode }) {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-brand-indigo to-brand-navy text-lg font-bold text-brand-gold">
-            {tutorProfile.initials}
+            {profile.initials}
           </div>
           <div>
-            <p className="font-semibold">{tutorProfile.name}</p>
-            <p className="text-sm text-muted-foreground">{tutorProfile.role}</p>
+            <p className="font-semibold">{profile.name}</p>
+            <p className="text-sm text-muted-foreground">{profile.email}</p>
           </div>
         </div>
         <Badge variant="outline" className="w-fit border-brand-indigo/30 bg-brand-indigo/5 text-brand-indigo">
