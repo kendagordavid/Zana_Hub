@@ -72,7 +72,7 @@ export default function FaqPage() {
                 <h2 id={`${group.id}-title`} className="text-2xl text-brand-primary">
                   {group.title}
                 </h2>
-                <Accordion className="mt-5 rounded-2xl border border-border bg-card px-6 shadow-[var(--shadow-sm)]">
+                <Accordion className="mt-5 rounded-2xl border border-border bg-card px-6 shadow-sm">
                   {group.faqs.map((faq) => (
                     <AccordionItem key={faq.question} value={faq.question}>
                       <AccordionTrigger className="py-5 text-base font-semibold text-brand-primary hover:no-underline">

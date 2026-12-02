@@ -90,8 +90,8 @@ export default async function TutorContentDetailPage({ params }: Props) {
             <>
               <div className="relative aspect-video overflow-hidden rounded-lg bg-brand-navy">
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-                  <Play className="size-16 text-brand-amber/80" />
-                  <p className="mt-3 text-sm text-slate-300">Video preview</p>
+                  <Play className="size-16 text-brand-warm/80" />
+                  <p className="mt-3 text-sm text-white/75">Video preview</p>
                 </div>
               </div>
               <p className="leading-relaxed text-muted-foreground">
@@ -101,14 +101,14 @@ export default async function TutorContentDetailPage({ params }: Props) {
           )}
 
           {content.adminFeedback && (
-            <Card className="border-amber-200 bg-amber-50/50">
+            <Card className="border-warning/30 bg-warning/5">
               <CardHeader>
-                <CardTitle className="text-base text-amber-900">
+                <CardTitle className="text-base text-warning">
                   Admin feedback
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-amber-900">{content.adminFeedback}</p>
+                <p className="text-sm text-warning">{content.adminFeedback}</p>
               </CardContent>
             </Card>
           )}
@@ -156,7 +156,7 @@ export default async function TutorContentDetailPage({ params }: Props) {
               <ol className="space-y-4">
                 {timeline.map((entry, index) => (
                   <li key={`${entry.label}-${index}`} className="flex gap-3">
-                    <div className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-cyan" />
+                    <div className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-primary" />
                     <div>
                       <p className="text-sm font-medium">{entry.label}</p>
                       <p className="text-xs text-muted-foreground">{entry.date}</p>

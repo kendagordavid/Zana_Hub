@@ -31,7 +31,7 @@ export default function QuotePage() {
   if (submitted) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
-        <Card className="corner-brackets">
+        <Card>
           <CardContent className="p-8 text-center">
             <CheckCircle2 className="mx-auto size-16 text-brand-neon-deep" />
             <h2 className="mt-4 text-2xl font-bold">Quote request received!</h2>
@@ -66,7 +66,7 @@ export default function QuotePage() {
         Describe your project and we will prepare a detailed proposal.
       </p>
 
-      <Card className="mt-8 corner-brackets">
+      <Card className="mt-8">
         <CardContent className="space-y-4 p-6 sm:p-8">
           <div>
             <Label>Service type</Label>
@@ -118,7 +118,7 @@ export default function QuotePage() {
             <Input id="email" type="email" className="mt-1.5" />
           </div>
           <Button
-            className="w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+            className="w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
             size="lg"
             onClick={() => setSubmitted(true)}
           >

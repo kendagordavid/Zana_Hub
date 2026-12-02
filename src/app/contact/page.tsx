@@ -35,7 +35,7 @@ export default function ContactPage() {
       <section className="section-y pt-12 lg:pt-16">
         <div className="container-page grid gap-8 lg:grid-cols-[1.35fr_1fr]">
           {/* ---- Contact form ---- */}
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-md)] sm:p-10">
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-md sm:p-10">
             <h2 className="text-2xl text-brand-primary">Send us a message</h2>
             <p className="mt-2 mb-8 text-muted-foreground">
               Fields marked optional can be left blank.
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 <li key={channel.label}>
                   <a
                     href={channel.href}
-                    className="card-lift group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-sm)]"
+                    className="card-lift group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm"
                     {...(channel.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                   >
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand-primary">
@@ -66,7 +66,7 @@ export default function ContactPage() {
               ))}
             </ul>
 
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-sm)]">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <h2 className="flex items-center gap-2 font-sans text-base font-semibold text-brand-primary">
                 <Clock className="size-5 text-brand-primary" aria-hidden />
                 Office hours
@@ -81,7 +81,7 @@ export default function ContactPage() {
               </dl>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-sm)]">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               <iframe
                 title="Map showing the Zana Hub office in Industrial Area, Nairobi"
                 src={mapEmbed}

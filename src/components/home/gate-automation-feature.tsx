@@ -33,7 +33,7 @@ export function GateAutomationFeature() {
             <li key={type.id}>
               <Link
                 href={`/gate-automation#${type.id}`}
-                className="card-lift group relative block aspect-[4/5] overflow-hidden rounded-2xl shadow-[var(--shadow-md)] sm:aspect-[4/3] md:aspect-[3/4]"
+                className="card-lift group relative block aspect-[4/5] overflow-hidden rounded-2xl shadow-md sm:aspect-[4/3] md:aspect-[3/4]"
               >
                 <Image
                   src={type.image}

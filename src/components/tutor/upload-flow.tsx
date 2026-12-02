@@ -120,7 +120,7 @@ export function TutorUploadFlow() {
 
   if (submitted) {
     return (
-      <Card className="card-glow max-w-xl">
+      <Card className="max-w-xl">
         <CardContent className="space-y-4 p-8 text-center">
           <CheckCircle2 className="mx-auto size-12 text-brand-neon-deep" />
           <h2 className="text-xl font-bold">Submitted for admin review</h2>
@@ -167,11 +167,11 @@ export function TutorUploadFlow() {
                   className={cn(
                     "rounded-lg border p-4 text-left transition-colors",
                     draft.type === option.type
-                      ? "border-brand-cyan bg-brand-cyan/5 ring-2 ring-brand-cyan/20"
+                      ? "border-brand-primary bg-brand-primary/5 ring-2 ring-brand-primary/20"
                       : "hover:border-muted-foreground/40",
                   )}
                 >
-                  <option.icon className="size-5 text-brand-cyan" />
+                  <option.icon className="size-5 text-brand-primary" />
                   <p className="mt-2 font-medium">{option.label}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {option.description}
@@ -369,7 +369,7 @@ export function TutorUploadFlow() {
             </RadioGroup>
           </div>
 
-          <p className="rounded-lg border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-900">
+          <p className="rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
             Mock upload only — no file will be sent or stored.
           </p>
 
@@ -400,15 +400,15 @@ function StepIndicator({ current }: { current: number }) {
             key={label}
             className={cn(
               "flex flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-sm",
-              active && "border-brand-cyan bg-brand-cyan/5",
-              complete && "border-emerald-200 bg-emerald-50/50",
+              active && "border-brand-primary bg-brand-primary/5",
+              complete && "border-success/30 bg-success/5",
             )}
           >
             <span
               className={cn(
                 "flex size-6 items-center justify-center rounded-full text-xs font-semibold",
-                active && "bg-brand-cyan text-white",
-                complete && "bg-emerald-500 text-white",
+                active && "bg-brand-primary text-white",
+                complete && "bg-success text-white",
                 !active && !complete && "bg-muted text-muted-foreground",
               )}
             >

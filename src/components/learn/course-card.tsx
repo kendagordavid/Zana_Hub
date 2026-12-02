@@ -14,7 +14,7 @@ import type { Course } from "@/types";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-[var(--shadow-sm)] ring-border hover:ring-brand-primary/40">
+    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-sm ring-border hover:ring-brand-primary/40">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={course.image}

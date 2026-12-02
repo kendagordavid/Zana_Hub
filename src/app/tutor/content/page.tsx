@@ -19,7 +19,7 @@ export default async function TutorContentPage() {
           </p>
         </div>
         <Button
-          className="btn-glow border-0 bg-linear-to-r from-brand-gold to-brand-amber font-semibold text-brand-navy"
+          className="btn-accent border-0"
           render={<Link href="/tutor/upload" />}
         >
           <Upload className="size-4" />

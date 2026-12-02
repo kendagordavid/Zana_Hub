@@ -10,14 +10,14 @@ export const metadata = { title: "Learn — Online Courses" };
 
 export default function LearnPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: "Learn" }]}
       />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <Badge className="mb-3 bg-brand-cyan/10 text-brand-cyan">
+          <Badge className="mb-3 bg-brand-primary/10 text-brand-primary">
             <BookOpen className="mr-1 size-3" />
             Self-paced online learning
           </Badge>
@@ -28,7 +28,7 @@ export default function LearnPage() {
           </p>
         </div>
         <Button
-          className="bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+          className="bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
           render={<Link href="/learn/register" />}
         >
           Register & Pay

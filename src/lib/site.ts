@@ -17,6 +17,14 @@ export const siteContact = {
   ],
 } as const;
 
+/** Shown to learners who choose bank transfer. Replace before launch. */
+export const bankTransferDetails = {
+  bank: "Your bank name",
+  accountName: "Zana Hub Ltd",
+  accountNumber: "Account number to be added",
+  branch: "Branch to be added",
+} as const;
+
 /** "Company" links shown in the header dropdown and footer. */
 export const companyLinks = [
   { href: "/about", label: "About us", description: "Our story, mission, and team" },

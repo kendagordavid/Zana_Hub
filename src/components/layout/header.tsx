@@ -227,7 +227,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
       data-scrolled={scrolled}
       className="glass-header sticky top-0 z-50"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5">
           <div className="flex size-9 items-center justify-center rounded-lg bg-brand-primary text-white shadow-sm transition-transform group-hover:scale-[1.04]">
             <Zap className="size-5" />
@@ -245,7 +245,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
         <NavigationMenu.Root
           delayDuration={80}
           skipDelayDuration={400}
-          className="relative z-[60] hidden max-w-max flex-1 justify-center md:flex"
+          className="relative z-[60] hidden max-w-max flex-1 justify-center xl:flex"
         >
           <NavigationMenu.List className="flex list-none items-center justify-center gap-1">
             <NavLink href="/" label="Home" isActive={pathname === "/"} />
@@ -325,7 +325,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
                 "h-[var(--radix-navigation-menu-viewport-height)] w-full transition-[width,height] duration-200 ease-out",
                 "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
                 "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-                "md:w-[var(--radix-navigation-menu-viewport-width)]",
+                "xl:w-[var(--radix-navigation-menu-viewport-width)]",
               )}
             />
           </div>
@@ -350,7 +350,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="md:hidden"
+                  className="xl:hidden"
                   aria-label="Open menu"
                 >
                   <Menu className="size-5" />

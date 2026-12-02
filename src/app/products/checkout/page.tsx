@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   if (submitted) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
-        <Card className="corner-brackets">
+        <Card>
           <CardContent className="p-8 text-center">
             <CheckCircle2 className="mx-auto size-16 text-brand-neon-deep" />
             <h2 className="mt-4 text-2xl font-bold">Order placed!</h2>
@@ -121,7 +121,7 @@ export default function CheckoutPage() {
           </CardContent>
         </Card>
 
-        <Card className="corner-brackets">
+        <Card>
           <CardContent className="p-6">
             <div className="flex justify-between font-bold text-lg">
               <span>Order total</span>
@@ -129,7 +129,7 @@ export default function CheckoutPage() {
             </div>
             <Separator className="my-4" />
             <Button
-              className="w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+              className="w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
               size="lg"
               onClick={() => setSubmitted(true)}
             >

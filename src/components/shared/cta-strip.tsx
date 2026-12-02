@@ -23,7 +23,7 @@ export function CtaStrip({
   return (
     <section className="section-y">
       <div className="container-page">
-        <div className="relative isolate overflow-hidden rounded-3xl bg-brand-primary px-6 py-12 text-white shadow-[var(--shadow-lg)] sm:px-12 lg:py-16">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-brand-primary px-6 py-12 text-white shadow-lg sm:px-12 lg:py-16">
           <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>

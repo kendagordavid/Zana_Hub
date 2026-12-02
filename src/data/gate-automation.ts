@@ -219,7 +219,7 @@ export const gateCourseFaqs = [
   {
     question: "Can I pay in instalments?",
     answer:
-      "Yes. Pay Ksh 45,000 in full, or Ksh 25,000 to start and Ksh 20,000 before the first practical Saturday. M-Pesa, card, and bank transfer are accepted.",
+      "Yes. Pay Ksh 45,000 in full, or Ksh 25,000 to start and Ksh 20,000 before the first practical Saturday. M-Pesa and bank transfer are accepted, and the online lessons unlock as soon as your first payment is confirmed.",
   },
   {
     question: "Which motor brands do you train on?",

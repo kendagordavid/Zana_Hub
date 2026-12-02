@@ -13,7 +13,7 @@ export function VideoLesson({ video, index }: { video: GateVideo; index: number 
   const [playing, setPlaying] = useState(false);
 
   return (
-    <article className="card-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-sm)]">
+    <article className="card-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="relative aspect-video overflow-hidden bg-brand-navy">
         {playing ? (
           <iframe

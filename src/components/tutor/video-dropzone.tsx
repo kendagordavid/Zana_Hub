@@ -97,7 +97,7 @@ export function VideoDropzone({
           "rounded-lg border-2 border-dashed p-8 text-center transition-colors",
           error
             ? "border-destructive/50 bg-destructive/5"
-            : "border-muted-foreground/25 hover:border-brand-cyan/50",
+            : "border-muted-foreground/25 hover:border-brand-primary/50",
         )}
       >
         <input
@@ -163,7 +163,7 @@ export function VideoDropzone({
               </p>
             </div>
           ) : (
-            <p className="mt-3 flex items-center gap-2 text-sm text-emerald-600">
+            <p className="mt-3 flex items-center gap-2 text-sm text-success">
               <CheckCircle2 className="size-4" />
               Ready for review
             </p>

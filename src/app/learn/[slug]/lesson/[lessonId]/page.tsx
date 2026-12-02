@@ -1,24 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/learn/lesson-player";
+import { LockedLesson } from "@/components/learn/locked-lesson";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { GATE_COURSE_SLUG } from "@/data/gate-automation";
 import { tutorContent } from "@/data/tutor-content";
+import { getOptionalUser } from "@/lib/auth-guards";
 import { getCourse } from "@/lib/data";
+import { hasCourseAccess } from "@/lib/enrollment-store";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 
 type Props = { params: Promise<{ slug: string; lessonId: string }> };
-
-export function generateStaticParams() {
-  return tutorContent
-    .filter(
-      (item) => item.type === "lms-lesson" && item.status === "published",
-    )
-    .map((item) => ({
-      slug: item.destinationId,
-      lessonId: item.id,
-    }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { lessonId } = await params;
@@ -43,8 +35,13 @@ export default async function LessonPage({ params }: Props) {
 
   const curriculumItems = getPublishedLmsLessonsForCourse(slug);
 
+  // Free previews are open to everyone; every other lesson needs a paid enrollment
+  const user = await getOptionalUser();
+  const hasAccess = user ? await hasCourseAccess(user.id, slug) : false;
+  const unlocked = hasAccess || lesson.visibility === "free-preview";
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -58,14 +55,19 @@ export default async function LessonPage({ params }: Props) {
         ]}
       />
       <div className="mt-6">
-        <LessonPlayer
-          course={course}
-          lesson={lesson}
-          curriculumItems={curriculumItems}
-        />
+        {unlocked ? (
+          <LessonPlayer
+            course={course}
+            lesson={lesson}
+            curriculumItems={curriculumItems}
+            hasAccess={hasAccess}
+          />
+        ) : (
+          <LockedLesson course={course} lesson={lesson} signedIn={Boolean(user)} />
+        )}
       </div>
       <p className="mt-8 text-center text-sm text-muted-foreground">
-        <Link href={`/learn/${course.slug}`} className="text-brand-cyan hover:underline">
+        <Link href={`/learn/${course.slug}`} className="text-brand-primary hover:underline">
           Back to course overview
         </Link>
       </p>

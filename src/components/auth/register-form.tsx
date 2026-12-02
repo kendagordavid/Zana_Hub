@@ -41,7 +41,7 @@ export function RegisterForm() {
               className={cn(
                 "cursor-pointer rounded-lg border p-4 transition-colors",
                 role === option.role
-                  ? "border-brand-cyan bg-brand-cyan/5 ring-2 ring-brand-cyan/20"
+                  ? "border-brand-primary bg-brand-primary/5 ring-2 ring-brand-primary/20"
                   : "hover:border-muted-foreground/40",
               )}
             >
@@ -53,7 +53,7 @@ export function RegisterForm() {
                 onChange={() => setRole(option.role)}
                 className="sr-only"
               />
-              <option.icon className="size-5 text-brand-cyan" />
+              <option.icon className="size-5 text-brand-primary" />
               <p className="mt-2 font-medium">{option.title}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {option.description}
@@ -65,7 +65,7 @@ export function RegisterForm() {
 
       <Button
         type="submit"
-        className="w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+        className="w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
       >
         Continue to register
       </Button>

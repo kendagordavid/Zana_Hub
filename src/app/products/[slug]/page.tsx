@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { allProducts, getProduct } from "@/lib/data";
 import { ProductDetailView } from "./product-detail-view";

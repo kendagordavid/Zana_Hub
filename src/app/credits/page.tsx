@@ -25,7 +25,7 @@ export default function CreditsPage() {
           {photoCredits.map((credit) => (
             <li
               key={credit.source}
-              className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-sm)]"
+              className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
             >
               <div className="relative aspect-[4/3]">
                 <Image src={credit.image} alt={credit.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 25vw" />

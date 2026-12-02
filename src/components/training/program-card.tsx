@@ -20,7 +20,7 @@ export function ProgramCard({ program }: { program: TrainingProgram }) {
   });
 
   return (
-    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-[var(--shadow-sm)] ring-border hover:ring-brand-primary/40">
+    <Card className="card-lift group h-full gap-3 overflow-hidden rounded-2xl pt-0 shadow-sm ring-border hover:ring-brand-primary/40">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={program.image}

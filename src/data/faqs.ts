@@ -58,7 +58,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How can I pay?",
         answer:
-          "You can pay with M-Pesa, Visa or Mastercard, or bank transfer. Companies can request an invoice with KRA PIN details for staff training.",
+          "Online courses are paid with M-Pesa (you get a prompt on your phone) or bank transfer, and your lessons unlock as soon as payment is confirmed. Companies can request an invoice with KRA PIN details for staff training.",
       },
       {
         question: "Can I pay in instalments?",

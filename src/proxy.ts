@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { authkit, handleAuthkitHeaders } from "@workos-inc/authkit-nextjs";
 import { isAuthConfigured } from "@/lib/auth-config";
 
-const protectedPrefixes = ["/learn/dashboard", "/tutor"];
+// Paying for a course needs an account, so the course can be unlocked for it
+const protectedPrefixes = ["/learn/dashboard", "/learn/register", "/tutor"];
 
 export default async function proxy(request: NextRequest) {
   if (!isAuthConfigured()) {

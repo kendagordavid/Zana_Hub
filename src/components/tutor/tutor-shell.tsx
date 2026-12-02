@@ -49,7 +49,7 @@ export function TutorShell({
             className={cn(
               "flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
               isActive
-                ? "bg-brand-indigo/10 text-brand-indigo"
+                ? "bg-brand-primary/10 text-brand-primary"
                 : "text-muted-foreground hover:bg-secondary hover:text-foreground",
             )}
           >
@@ -69,10 +69,10 @@ export function TutorShell({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="container-page py-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-brand-indigo to-brand-navy text-lg font-bold text-brand-gold">
+          <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-brand-primary to-brand-navy text-lg font-bold text-brand-warm">
             {profile.initials}
           </div>
           <div>
@@ -80,7 +80,7 @@ export function TutorShell({
             <p className="text-sm text-muted-foreground">{profile.email}</p>
           </div>
         </div>
-        <Badge variant="outline" className="w-fit border-brand-indigo/30 bg-brand-indigo/5 text-brand-indigo">
+        <Badge variant="outline" className="w-fit border-brand-primary/30 bg-brand-primary/5 text-brand-primary">
           Tutor workspace
         </Badge>
       </div>

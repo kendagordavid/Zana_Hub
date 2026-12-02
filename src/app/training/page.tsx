@@ -20,12 +20,12 @@ const skillTypes = ["All", "Door Automation", "Access Control"];
 
 export default function TrainingPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: "Training" }]}
       />
 
-      <Badge className="mb-3 bg-brand-amber/10 text-brand-amber">
+      <Badge className="mb-3 bg-brand-warm/10 text-brand-secondary">
         <GraduationCap className="mr-1 size-3" />
         Instructor-led hands-on training
       </Badge>

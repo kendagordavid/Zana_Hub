@@ -8,7 +8,7 @@ export function AuthSetupNotice() {
   return (
     <div
       role="alert"
-      className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+      className="border-b border-warning/30 bg-warning/10 px-4 py-3 text-sm text-foreground"
     >
       <div className="mx-auto flex max-w-7xl gap-2">
         <AlertCircle className="mt-0.5 size-4 shrink-0" />

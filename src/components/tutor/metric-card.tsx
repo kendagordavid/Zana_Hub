@@ -7,13 +7,13 @@ type MetricCardProps = {
   value: string | number;
   description?: string;
   icon: LucideIcon;
-  tone?: "cyan" | "amber" | "emerald" | "violet";
+  tone?: "primary" | "warm" | "success" | "violet";
 };
 
 const toneStyles = {
-  cyan: "bg-brand-cyan/10 text-brand-cyan",
-  amber: "bg-brand-amber/10 text-brand-amber",
-  emerald: "bg-emerald-500/10 text-emerald-600",
+  primary: "bg-brand-primary/10 text-brand-primary",
+  warm: "bg-brand-warm/10 text-brand-warm",
+  success: "bg-success/10 text-success",
   violet: "bg-brand-violet/10 text-brand-violet",
 };
 
@@ -22,10 +22,10 @@ export function TutorMetricCard({
   value,
   description,
   icon: Icon,
-  tone = "cyan",
+  tone = "primary",
 }: MetricCardProps) {
   return (
-    <Card className="card-glow">
+    <Card>
       <CardContent className="flex items-start gap-4 p-5">
         <div
           className={cn(

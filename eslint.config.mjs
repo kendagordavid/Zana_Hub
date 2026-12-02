@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Git worktrees hold full copies of the repo (and node_modules)
+    ".worktrees/**",
   ]),
 ]);
 

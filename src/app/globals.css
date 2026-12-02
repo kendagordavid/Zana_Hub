@@ -20,12 +20,6 @@
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
   --color-brand-warm: var(--brand-warm);
-  --color-brand-indigo: var(--brand-indigo);
-  --color-brand-amber: var(--brand-amber);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-cyan: var(--brand-cyan);
-  --color-brand-teal: var(--brand-teal);
-  --color-brand-emerald: var(--brand-emerald);
   --color-brand-neon: var(--brand-neon);
   --color-brand-neon-deep: var(--brand-neon-deep);
   --color-brand-neon-tint: var(--brand-neon-tint);
@@ -70,6 +64,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* shadow-sm / shadow-md / shadow-lg use the brand's ink-tinted elevation */
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
 }
 
 /* -------------------------------------------------------------------------
@@ -92,12 +90,7 @@
   --brand-accent: #1f2fb8; /* cobalt hover */
   --brand-secondary: #c2391b; /* deep vermilion, for labels and small text */
   --brand-warm: #ff5b37; /* vermilion accent fill */
-  --brand-gold: #ff5b37;
-  --brand-amber: #ff5b37;
-  --brand-indigo: #2b3fe0;
-  --brand-cyan: #2b3fe0;
-  --brand-teal: #2bff88; /* volt green, highlights on ink */
-  --brand-emerald: #08793c;
+  --brand-warm-hover: #ff7a59;
   --brand-neon: #2bff88; /* volt green fill, always with ink text (14.5:1) */
   --brand-neon-deep: #08793c; /* volt green as text on light surfaces (5.1:1) */
   --brand-neon-tint: #e3fcef; /* soft volt wash for success backgrounds */
@@ -106,8 +99,7 @@
   /* Same colours as R G B channels, for translucent shadows and glows */
   --rgb-primary: 43 63 224;
   --rgb-ink: 11 13 23;
-  --rgb-secondary: 255 91 55;
-  --rgb-accent: 255 91 55;
+  --rgb-warm: 255 91 55;
   --rgb-neon: 43 255 136;
 
   /* Semantic */
@@ -150,11 +142,11 @@
   --sidebar-border: #24283a;
   --sidebar-ring: #2b3fe0;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgb(var(--rgb-ink) / 0.06);
-  --shadow-md: 0 1px 2px rgb(var(--rgb-ink) / 0.05),
+  /* Elevation (exposed as shadow-sm, shadow-md and shadow-lg) */
+  --elevation-sm: 0 1px 2px rgb(var(--rgb-ink) / 0.06);
+  --elevation-md: 0 1px 2px rgb(var(--rgb-ink) / 0.05),
     0 12px 32px -16px rgb(var(--rgb-ink) / 0.22);
-  --shadow-lg: 0 2px 4px rgb(var(--rgb-ink) / 0.05),
+  --elevation-lg: 0 2px 4px rgb(var(--rgb-ink) / 0.05),
     0 28px 60px -28px rgb(var(--rgb-ink) / 0.35);
 
   /* Type scale (fluid headings shrink smoothly on small screens) */
@@ -228,7 +220,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: rgb(var(--rgb-accent) / 0.25);
+    background: rgb(var(--rgb-warm) / 0.25);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -284,24 +276,6 @@
     text-transform: uppercase;
     color: var(--brand-secondary);
   }
-
-  .accent-rule {
-    width: 2.5rem;
-    height: 3px;
-    border-radius: 999px;
-    background: var(--brand-warm);
-  }
-
-  .surface-elevated {
-    background: var(--card);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .surface-inset {
-    background: var(--muted);
-    border: 1px solid var(--border);
-  }
 }
 
 /* -------------------------------------------------------------------------
@@ -319,7 +293,7 @@
     box-shadow: 0 8px 20px -10px rgb(var(--rgb-primary) / 0.6);
   }
 
-  /* Amber call-to-action, for dark backgrounds and the main "quote" action */
+  /* Vermilion call-to-action, for dark backgrounds and the main "pay" or "quote" action */
   .btn-accent {
     background: var(--brand-warm);
     color: var(--brand-navy);
@@ -327,8 +301,8 @@
     transition: background 0.2s ease, box-shadow 0.2s ease;
   }
   .btn-accent:hover {
-    background: #ff7a59;
-    box-shadow: 0 8px 22px -10px rgb(var(--rgb-accent) / 0.8);
+    background: var(--brand-warm-hover);
+    box-shadow: 0 8px 22px -10px rgb(var(--rgb-warm) / 0.8);
   }
 
   /* Light sweep across primary CTAs on hover */
@@ -396,7 +370,7 @@
   }
   .card-lift:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--elevation-lg);
   }
 
   .glass-header {
@@ -407,7 +381,7 @@
   }
   .glass-header[data-scrolled="true"] {
     background: rgb(255 255 255 / 0.95);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--elevation-md);
   }
 
   .glass-card {
@@ -417,7 +391,7 @@
     backdrop-filter: blur(12px);
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.8) inset,
-      var(--shadow-lg);
+      var(--elevation-lg);
   }
 
   .footer-gradient {
@@ -426,7 +400,7 @@
 
   .image-frame {
     border-radius: 1.25rem;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--elevation-lg);
     outline: 1px solid rgb(var(--rgb-ink) / 0.08);
     outline-offset: -1px;
   }
@@ -435,7 +409,7 @@
   .hero-atmosphere {
     background:
       radial-gradient(40% 50% at 85% 20%, rgb(var(--rgb-primary) / 0.12), transparent 70%),
-      radial-gradient(35% 45% at 10% 85%, rgb(var(--rgb-accent) / 0.1), transparent 70%),
+      radial-gradient(35% 45% at 10% 85%, rgb(var(--rgb-warm) / 0.1), transparent 70%),
       radial-gradient(30% 40% at 55% 95%, rgb(var(--rgb-neon) / 0.12), transparent 70%),
       linear-gradient(rgb(var(--rgb-primary) / 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
       linear-gradient(90deg, rgb(var(--rgb-primary) / 0.06) 1px, transparent 1px) 0 0 / 40px 40px;

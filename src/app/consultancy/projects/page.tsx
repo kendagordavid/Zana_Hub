@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.tag === activeTag);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
         {filtered.map((project) => (
           <Card
             key={project.slug}
-            className="corner-brackets overflow-hidden transition-shadow hover:shadow-md"
+            className="overflow-hidden transition-shadow hover:shadow-md"
           >
             <div className="relative aspect-video">
               <Image

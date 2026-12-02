@@ -1,16 +1,17 @@
-import { withAuth } from "@workos-inc/authkit-nextjs";
 import { PageHero } from "@/components/shared/page-hero";
 import {
   CourseRegistration,
   type RegistrationCourse,
 } from "@/components/learn/course-registration";
-import { isAuthConfigured } from "@/lib/auth-config";
+import { requireAuth } from "@/lib/auth-guards";
 import { allCourses } from "@/lib/data";
+import { getEnrollmentStore } from "@/lib/enrollment-store";
+import { isMpesaSimulated } from "@/lib/mpesa-client";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 
 export const metadata = {
   title: "Course Registration",
-  description: "Register and pay for a Zana Hub course with M-Pesa, card, or bank transfer.",
+  description: "Register and pay for a Zana Hub course with M-Pesa or bank transfer.",
 };
 
 type Props = { searchParams: Promise<{ course?: string | string[] }> };
@@ -37,15 +38,16 @@ export default async function CourseRegistrationPage({ searchParams }: Props) {
     ? requested!
     : registrationCourses[0].slug;
 
-  // Signed-in learners don't have to retype their name and email
-  const user = isAuthConfigured() ? (await withAuth()).user : null;
+  // Payment unlocks the course for this account, so learners sign in first
+  const { user } = await requireAuth();
+  const enrollments = await (await getEnrollmentStore()).listEnrollments(user.id);
 
   return (
     <>
       <PageHero
         eyebrow="Register and pay"
         title="Course registration"
-        description="Three quick steps: your details, your course, and payment. Your course appears on your dashboard as soon as you finish."
+        description="Three quick steps: your details, your course, and payment. Your lessons unlock as soon as your payment is confirmed."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Learn", href: "/learn" },
@@ -58,10 +60,12 @@ export default async function CourseRegistrationPage({ searchParams }: Props) {
             courses={registrationCourses}
             initialSlug={initialSlug}
             prefill={{
-              firstName: user?.firstName ?? undefined,
-              lastName: user?.lastName ?? undefined,
-              email: user?.email,
+              firstName: user.firstName ?? undefined,
+              lastName: user.lastName ?? undefined,
+              email: user.email,
             }}
+            enrollments={enrollments}
+            paymentsSimulated={isMpesaSimulated()}
           />
         </div>
       </section>

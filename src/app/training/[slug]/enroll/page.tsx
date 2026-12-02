@@ -48,7 +48,7 @@ export default function EnrollPage() {
   if (submitted) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
-        <Card className="corner-brackets">
+        <Card>
           <CardContent className="p-8 text-center">
             <CheckCircle2 className="mx-auto size-16 text-brand-neon-deep" />
             <h2 className="mt-4 text-2xl font-bold">Enrollment confirmed!</h2>
@@ -85,7 +85,7 @@ export default function EnrollPage() {
 
       <div className="mt-8">
         <Stepper steps={steps} currentStep={step} />
-        <Card className="corner-brackets">
+        <Card>
           <CardContent className="p-6 sm:p-8">
             {step === 1 && (
               <div className="space-y-4">
@@ -193,7 +193,7 @@ export default function EnrollPage() {
                     Back
                   </Button>
                   <Button
-                    className="bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                    className="bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
                     onClick={() => setSubmitted(true)}
                   >
                     Complete enrollment

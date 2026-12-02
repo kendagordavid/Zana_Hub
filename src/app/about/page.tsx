@@ -128,7 +128,7 @@ export default function AboutPage() {
               text: "An East Africa where every automated door and access system is installed safely by a certified local professional.",
             },
           ].map((item) => (
-            <article key={item.label} className="rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-sm)] lg:p-10">
+            <article key={item.label} className="rounded-2xl border border-border bg-card p-8 shadow-sm lg:p-10">
               <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-brand-primary">
                 <item.icon className="size-5" aria-hidden />
               </span>
@@ -207,7 +207,7 @@ export default function AboutPage() {
       {/* ---- Credentials ---- */}
       <section className="section-y">
         <div className="container-page">
-          <div className="grid gap-8 rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-sm)] lg:grid-cols-[auto_1fr] lg:items-center lg:p-12">
+          <div className="grid gap-8 rounded-3xl border border-border bg-card p-8 shadow-sm lg:grid-cols-[auto_1fr] lg:items-center lg:p-12">
             <span className="flex size-16 items-center justify-center rounded-2xl bg-brand-warm/15 text-brand-primary">
               <Award className="size-8" aria-hidden />
             </span>

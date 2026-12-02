@@ -23,10 +23,10 @@ export default async function RegisterAccountPage() {
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-16">
-      <Card className="w-full max-w-lg corner-brackets">
+      <Card className="w-full max-w-lg">
         <CardContent className="p-8">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="flex size-12 items-center justify-center rounded-lg bg-brand-navy text-brand-amber">
+            <div className="flex size-12 items-center justify-center rounded-lg bg-brand-navy text-brand-warm">
               <Zap className="size-6" />
             </div>
             <h1 className="mt-4 text-2xl font-bold">Create account</h1>
@@ -42,7 +42,7 @@ export default async function RegisterAccountPage() {
             <Button
               type="button"
               disabled
-              className="w-full bg-brand-amber text-brand-navy opacity-60"
+              className="w-full bg-brand-warm text-brand-navy opacity-60"
             >
               Registration unavailable
             </Button>
@@ -58,7 +58,7 @@ export default async function RegisterAccountPage() {
             Already have an account?{" "}
             <Link
               href="/sign-in"
-              className="font-medium text-brand-cyan hover:underline"
+              className="font-medium text-brand-primary hover:underline"
             >
               Sign in
             </Link>

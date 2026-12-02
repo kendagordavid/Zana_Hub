@@ -268,7 +268,7 @@ export function Hero() {
                 key={pillar.href}
                 href={pillar.href}
                 className={cn(
-                  "card-lift group relative rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-sm)] hover:border-brand-primary/40",
+                  "card-lift group relative rounded-xl border border-border bg-card p-5 shadow-sm hover:border-brand-primary/40",
                   pillar.tags && "border-brand-neon-deep/40 bg-gradient-to-br from-brand-neon-tint to-card",
                 )}
               >

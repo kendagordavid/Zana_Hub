@@ -1,12 +1,14 @@
 /**
  * Course registration rules: validation, Kenyan phone numbers, payment plans,
- * and the enrollment record saved when a learner completes registration.
- * Pure functions only, so they can be unit tested and reused server-side
- * once enrollments are stored in the database.
+ * and the enrollment record kept for each learner and course.
+ * Pure functions only, so they can be unit tested and used on both the
+ * registration form and the server.
  */
 
-export type PaymentMethod = "mpesa" | "card" | "bank";
+export type PaymentMethod = "mpesa" | "bank";
 export type PaymentPlan = "full" | "deposit";
+/** "active" once payment is confirmed; the course's lessons unlock then. */
+export type EnrollmentStatus = "pending" | "active";
 
 export type LearnerDetails = {
   firstName: string;
@@ -18,13 +20,14 @@ export type LearnerDetails = {
 export type Enrollment = {
   reference: string;
   courseSlug: string;
-  courseTitle: string;
   learner: LearnerDetails;
   method: PaymentMethod;
   plan: PaymentPlan;
-  /** Amount due now (the deposit, or the full fee) */
+  /** Amount that unlocks the course (the deposit, or the full fee) */
   amountDue: number;
+  amountPaid: number;
   total: number;
+  status: EnrollmentStatus;
   createdAt: string;
 };
 
@@ -41,6 +44,14 @@ export function normalizeKenyanPhone(input: string): string | null {
   const digits = input.replace(/[\s()-]/g, "");
   const match = digits.match(/^(?:\+?254|0)?([17]\d{8})$/);
   return match ? `+254${match[1]}` : null;
+}
+
+export function isPaymentMethod(value: unknown): value is PaymentMethod {
+  return value === "mpesa" || value === "bank";
+}
+
+export function isPaymentPlan(value: unknown): value is PaymentPlan {
+  return value === "full" || value === "deposit";
 }
 
 export function validateLearner(details: LearnerDetails): FieldErrors<LearnerDetails> {
@@ -70,21 +81,4 @@ export function createReference(date = new Date(), random = Math.random) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const suffix = Array.from({ length: 4 }, () => alphabet[Math.floor(random() * alphabet.length)]).join("");
   return `ZH-${stamp}-${suffix}`;
-}
-
-export function parseEnrollments(raw: string | null): Enrollment[] {
-  if (!raw) return [];
-  try {
-    const value = JSON.parse(raw);
-    return Array.isArray(value)
-      ? value.filter((item): item is Enrollment => typeof item?.courseSlug === "string" && typeof item?.reference === "string")
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-/** Adds an enrollment, replacing any earlier one for the same course. */
-export function addEnrollment(list: Enrollment[], enrollment: Enrollment) {
-  return [enrollment, ...list.filter((item) => item.courseSlug !== enrollment.courseSlug)];
 }

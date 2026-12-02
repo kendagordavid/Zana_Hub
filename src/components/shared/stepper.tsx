@@ -25,7 +25,7 @@ export function Stepper({
                   className={cn(
                     "flex size-10 items-center justify-center rounded-full border-2 text-sm font-semibold transition-colors",
                     isComplete && "border-brand-neon bg-brand-neon text-brand-navy",
-                    isCurrent && "border-brand-amber bg-brand-navy text-brand-amber",
+                    isCurrent && "border-brand-warm bg-brand-navy text-brand-warm",
                     !isComplete && !isCurrent && "border-border bg-muted text-muted-foreground",
                   )}
                 >

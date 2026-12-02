@@ -23,10 +23,10 @@ export default async function SignInPage() {
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-16">
-      <Card className="w-full max-w-md corner-brackets">
+      <Card className="w-full max-w-md">
         <CardContent className="p-8">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="flex size-12 items-center justify-center rounded-lg bg-brand-navy text-brand-amber">
+            <div className="flex size-12 items-center justify-center rounded-lg bg-brand-navy text-brand-warm">
               <Zap className="size-6" />
             </div>
             <h1 className="mt-4 text-2xl font-bold">Sign in</h1>

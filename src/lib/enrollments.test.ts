@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  addEnrollment,
   createReference,
   getAmountDue,
+  isPaymentMethod,
   normalizeKenyanPhone,
-  parseEnrollments,
   validateLearner,
-  type Enrollment,
 } from "./enrollments";
 
 describe("normalizeKenyanPhone", () => {
@@ -49,30 +47,15 @@ describe("getAmountDue", () => {
   });
 });
 
-describe("enrollment storage helpers", () => {
-  const base: Enrollment = {
-    reference: "ZH-261116-AAAA",
-    courseSlug: "gate-automation",
-    courseTitle: "Gate Automation",
-    learner: { firstName: "A", lastName: "B", email: "a@b.co", phone: "+254712345678" },
-    method: "mpesa",
-    plan: "full",
-    amountDue: 45_000,
-    total: 45_000,
-    createdAt: "2026-11-16T00:00:00.000Z",
-  };
-
-  it("replaces an earlier enrollment for the same course", () => {
-    const list = addEnrollment([base], { ...base, reference: "ZH-261116-BBBB" });
-    expect(list).toHaveLength(1);
-    expect(list[0].reference).toBe("ZH-261116-BBBB");
+describe("payment options", () => {
+  it("accepts only the methods we can take", () => {
+    expect(isPaymentMethod("mpesa")).toBe(true);
+    expect(isPaymentMethod("bank")).toBe(true);
+    expect(isPaymentMethod("card")).toBe(false);
   });
+});
 
-  it("ignores corrupt storage", () => {
-    expect(parseEnrollments("not json")).toEqual([]);
-    expect(parseEnrollments(JSON.stringify([{ nope: 1 }, base]))).toEqual([base]);
-  });
-
+describe("createReference", () => {
   it("creates readable references", () => {
     expect(createReference(new Date("2026-11-16T09:00:00Z"), () => 0)).toBe("ZH-261116-AAAA");
   });

@@ -151,7 +151,7 @@ export function ActivityWeek() {
               title={day.key}
               className={cn(
                 "size-7 rounded-md border transition-colors",
-                active ? "border-brand-cyan bg-brand-cyan" : "bg-muted",
+                active ? "border-brand-primary bg-brand-primary" : "bg-muted",
               )}
             />
             <span className="text-[10px] text-muted-foreground">{day.label}</span>
@@ -171,7 +171,7 @@ export function Achievements() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
-          <Award className="size-5 text-brand-amber" />
+          <Award className="size-5 text-brand-warm" />
           <CardTitle className="text-base">Achievements</CardTitle>
         </div>
         <span className="font-mono text-xs text-muted-foreground">

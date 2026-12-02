@@ -23,7 +23,7 @@ export default function CartPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -58,7 +58,7 @@ export default function CartPage() {
                     </p>
                     <Link
                       href={`/products/${product.slug}`}
-                      className="font-semibold hover:text-brand-cyan"
+                      className="font-semibold hover:text-brand-primary"
                     >
                       {product.name}
                     </Link>
@@ -86,7 +86,7 @@ export default function CartPage() {
           ))}
         </div>
 
-        <Card className="corner-brackets h-fit">
+        <Card className="h-fit">
           <CardContent className="p-6">
             <h2 className="font-semibold">Order summary</h2>
             <div className="mt-4 space-y-2 text-sm">
@@ -105,7 +105,7 @@ export default function CartPage() {
               <span className="text-brand-navy">{formatPrice(subtotal)}</span>
             </div>
             <Button
-              className="mt-6 w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+              className="mt-6 w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
               size="lg"
               render={<Link href="/products/checkout" />}
             >

@@ -11,6 +11,7 @@ import {
   Circle,
   Clock,
   Flame,
+  Lock,
   Play,
   Zap,
 } from "lucide-react";
@@ -30,12 +31,15 @@ type LessonPlayerProps = {
   course: Course;
   lesson: TutorContent;
   curriculumItems: TutorContent[];
+  /** False while watching a free preview without having paid */
+  hasAccess: boolean;
 };
 
 export function LessonPlayer({
   course,
   lesson,
   curriculumItems,
+  hasAccess,
 }: LessonPlayerProps) {
   const router = useRouter();
   const { progress, update } = useLearningProgress();
@@ -143,13 +147,13 @@ export function LessonPlayer({
             className={cn(
               "shrink-0 font-semibold",
               isComplete
-                ? "bg-brand-cyan/15 text-brand-primary disabled:opacity-100"
+                ? "bg-brand-primary/15 text-brand-primary disabled:opacity-100"
                 : "btn-primary",
             )}
           >
             {isComplete ? (
               <>
-                <CheckCircle2 className="size-4 text-brand-cyan" />
+                <CheckCircle2 className="size-4 text-brand-primary" />
                 Completed
               </>
             ) : (
@@ -236,6 +240,7 @@ export function LessonPlayer({
               {curriculumItems.map((item, i) => {
                 const isCurrent = item.id === lesson.id;
                 const done = progress.completedLessons.includes(item.id);
+                const locked = !hasAccess && item.visibility !== "free-preview";
                 return (
                   <li key={item.id}>
                     <Link
@@ -243,12 +248,14 @@ export function LessonPlayer({
                       className={cn(
                         "flex items-start gap-3 rounded-lg border px-3 py-2 text-sm transition-colors",
                         isCurrent
-                          ? "border-brand-cyan bg-brand-cyan/5 font-medium"
+                          ? "border-brand-primary bg-brand-primary/5 font-medium"
                           : "hover:bg-muted/50",
                       )}
                     >
-                      {done ? (
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-cyan" />
+                      {locked ? (
+                        <Lock className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" aria-label="Locked" />
+                      ) : done ? (
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                       ) : (
                         <Circle className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" />
                       )}
@@ -268,6 +275,20 @@ export function LessonPlayer({
                 );
               })}
             </ul>
+            {!hasAccess && (
+              <div className="mt-4 rounded-lg bg-secondary p-4">
+                <p className="text-sm font-semibold">You&apos;re watching a free preview</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Register to unlock all {curriculumItems.length} lessons.
+                </p>
+                <Button
+                  className="btn-accent mt-3 w-full"
+                  render={<Link href={`/learn/register?course=${course.slug}`} />}
+                >
+                  Register &amp; pay
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </aside>

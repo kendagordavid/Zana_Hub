@@ -141,7 +141,7 @@ export function LearningLoop({ previewHref }: { previewHref: string }) {
           </div>
 
           <div className="relative">
-            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-neon/20 via-transparent to-brand-cyan/25 blur-2xl" />
+            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-neon/20 via-transparent to-brand-primary/25 blur-2xl" />
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-navy p-5 text-brand-primary-foreground shadow-[0_40px_80px_-40px_rgb(var(--rgb-ink)/0.7)] sm:p-7">
               <div aria-hidden className="lesson-stage absolute inset-0" />
               <div className="relative flex items-center justify-between text-xs text-white/60">
@@ -228,7 +228,7 @@ function CheckDemo() {
               className={cn(
                 "flex items-center gap-3 rounded-md border px-3 py-2.5 text-sm transition-all duration-300",
                 picked && correct
-                  ? "border-brand-teal bg-brand-teal/20"
+                  ? "border-brand-neon bg-brand-neon/20"
                   : "border-white/10 bg-white/5",
                 picked && !correct && "opacity-50",
               )}
@@ -236,7 +236,7 @@ function CheckDemo() {
               <span
                 className={cn(
                   "flex size-5 items-center justify-center rounded-full border border-white/20 font-mono text-[10px] transition-colors",
-                  picked && correct && "border-brand-teal bg-brand-teal text-brand-navy",
+                  picked && correct && "border-brand-neon bg-brand-neon text-brand-navy",
                 )}
               >
                 {picked && correct ? <Check className="size-3" /> : String.fromCharCode(65 + i)}
@@ -246,7 +246,7 @@ function CheckDemo() {
           );
         })}
       </ul>
-      <p className={cn("mt-3 text-xs text-brand-teal transition-opacity", picked ? "opacity-100" : "opacity-0")}>
+      <p className={cn("mt-3 text-xs text-brand-neon transition-opacity", picked ? "opacity-100" : "opacity-0")}>
         Correct — isolate, lock off, and prove dead before you touch a terminal.
       </p>
     </div>

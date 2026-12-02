@@ -1,8 +1,15 @@
 import { neon } from "@neondatabase/serverless";
 
+function readDatabaseUrl() {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL;
+}
+
+export function isDatabaseConfigured() {
+  return Boolean(readDatabaseUrl());
+}
+
 function getDatabaseUrl() {
-  const url =
-    process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? process.env.NEON_DATABASE_URL;
+  const url = readDatabaseUrl();
 
   if (!url) {
     throw new Error(

@@ -53,7 +53,7 @@ export default async function TutorDashboardPage() {
             Content library
           </Button>
           <Button
-            className="btn-glow border-0 bg-linear-to-r from-brand-gold to-brand-amber font-semibold text-brand-navy"
+            className="btn-accent border-0"
             render={<Link href="/tutor/upload" />}
           >
             <Upload className="size-4" />
@@ -67,19 +67,19 @@ export default async function TutorDashboardPage() {
           title="Total content"
           value={tutorContent.length}
           icon={BookOpen}
-          tone="cyan"
+          tone="primary"
         />
         <TutorMetricCard
           title="Published"
           value={published.length}
           icon={CheckCircle2}
-          tone="emerald"
+          tone="success"
         />
         <TutorMetricCard
           title="In review"
           value={inReview.length}
           icon={Clock}
-          tone="amber"
+          tone="warm"
         />
         <TutorMetricCard
           title="Total views"
@@ -91,9 +91,9 @@ export default async function TutorDashboardPage() {
       </div>
 
       {needsChanges.length > 0 && (
-        <Card className="border-amber-200 bg-amber-50/50">
+        <Card className="border-warning/30 bg-warning/5">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base text-amber-900">
+            <CardTitle className="flex items-center gap-2 text-base text-warning">
               <AlertCircle className="size-5" />
               Admin feedback — action required
             </CardTitle>
@@ -102,7 +102,7 @@ export default async function TutorDashboardPage() {
             {needsChanges.map((item) => (
               <div
                 key={item.id}
-                className="rounded-lg border border-amber-200 bg-white p-4"
+                className="rounded-lg border border-warning/30 bg-card p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-medium">{item.title}</p>

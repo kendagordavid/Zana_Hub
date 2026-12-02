@@ -43,24 +43,24 @@ export default async function TrainingDetailPage({ params }: Props) {
   return (
     <div>
       <div className="bg-brand-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="container-page py-10">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
               { label: "Training", href: "/training" },
               { label: program.title },
             ]}
-            className="text-slate-400 [&_a:hover]:text-white [&_span]:text-white"
+            className="text-white/60 [&_a:hover]:text-white [&_span]:text-white"
           />
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <Badge className="bg-brand-amber/20 text-brand-amber">
+              <Badge className="bg-brand-warm/20 text-brand-warm">
                 {program.skillArea}
               </Badge>
               <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
                 {program.title}
               </h1>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-300">
+              <div className="mt-4 flex flex-wrap gap-4 text-sm text-white/75">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="size-4" />
                   Next intake: {intakeDate}
@@ -88,7 +88,7 @@ export default async function TrainingDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="container-page py-10">
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
             <section>
@@ -106,7 +106,7 @@ export default async function TrainingDetailPage({ params }: Props) {
                     key={outcome}
                     className="flex items-start gap-2 text-muted-foreground"
                   >
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-amber" />
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-warm" />
                     {outcome}
                   </li>
                 ))}
@@ -143,7 +143,7 @@ export default async function TrainingDetailPage({ params }: Props) {
               <Card>
                 <CardContent className="p-5">
                   <h3 className="flex items-center gap-2 font-semibold">
-                    <Wrench className="size-4 text-brand-cyan" />
+                    <Wrench className="size-4 text-brand-primary" />
                     Tools provided
                   </h3>
                   <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
@@ -171,7 +171,7 @@ export default async function TrainingDetailPage({ params }: Props) {
               <h2 className="text-xl font-bold">Instructor</h2>
               <Card className="mt-4">
                 <CardContent className="flex gap-4 p-5">
-                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-navy text-lg font-bold text-brand-amber">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-navy text-lg font-bold text-brand-warm">
                     {program.instructor.name
                       .split(" ")
                       .map((n) => n[0])
@@ -179,7 +179,7 @@ export default async function TrainingDetailPage({ params }: Props) {
                   </div>
                   <div>
                     <p className="font-semibold">{program.instructor.name}</p>
-                    <p className="text-sm text-brand-cyan">
+                    <p className="text-sm text-brand-primary">
                       {program.instructor.title}
                     </p>
                     <p className="mt-2 text-sm text-muted-foreground">
@@ -192,7 +192,7 @@ export default async function TrainingDetailPage({ params }: Props) {
           </div>
 
           <div>
-            <Card className="sticky top-24 corner-brackets">
+            <Card className="sticky top-24">
               <CardContent className="p-6">
                 <p className="text-3xl font-bold text-brand-navy">
                   {formatPrice(program.price)}
@@ -200,12 +200,12 @@ export default async function TrainingDetailPage({ params }: Props) {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {program.durationDays}-day program · All materials included
                 </p>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-brand-amber/10 p-3 text-sm">
-                  <Award className="size-4 shrink-0 text-brand-amber" />
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-brand-warm/10 p-3 text-sm">
+                  <Award className="size-4 shrink-0 text-brand-warm" />
                   <span>{program.certification}</span>
                 </div>
                 <Button
-                  className="mt-4 w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                  className="mt-4 w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
                   size="lg"
                   render={
                     <Link href={`/training/${program.slug}/enroll`} />

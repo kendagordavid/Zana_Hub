@@ -342,7 +342,7 @@ export default function GateAutomationPage() {
       {/* ---- Pricing, instructor, and a graduate's word ---- */}
       <section id="pricing" className="section-y scroll-mt-32 bg-secondary/60">
         <div className="container-page grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <div className="relative isolate overflow-hidden rounded-3xl bg-brand-navy p-8 text-white shadow-[var(--shadow-lg)] sm:p-10">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-brand-navy p-8 text-white shadow-lg sm:p-10">
             <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
             <p className="section-label text-brand-neon">Course fee</p>
             <p className="mt-3 font-heading text-5xl font-extrabold tracking-tight">
@@ -377,12 +377,12 @@ export default function GateAutomationPage() {
             </div>
             <p className="mt-5 flex items-center gap-2 text-xs text-white/55">
               <CalendarDays className="size-4" aria-hidden />
-              Next intake starts 12 January 2027 · Pay with M-Pesa, card, or bank transfer
+              Next intake starts 12 January 2027 · Pay with M-Pesa or bank transfer
             </p>
           </div>
 
           <div className="space-y-6">
-            <article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-sm)]">
+            <article className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <p className="section-label">Your instructor</p>
               <div className="mt-4 flex items-center gap-4">
                 <span className="flex size-14 items-center justify-center rounded-full bg-brand-primary font-heading text-lg font-bold text-white">
@@ -403,7 +403,7 @@ export default function GateAutomationPage() {
               </p>
             </article>
 
-            <figure className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-sm)]">
+            <figure className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <Quote className="size-6 text-brand-warm/40" aria-hidden />
               <blockquote className="mt-3 leading-relaxed">
                 The gate automation course gave me the confidence to start my own
@@ -422,7 +422,7 @@ export default function GateAutomationPage() {
       <section id="faq" className="section-y scroll-mt-32">
         <div className="container-page max-w-3xl">
           <SectionHeading align="center" eyebrow="FAQ" title="Questions about the course" />
-          <Accordion className="mt-10 rounded-2xl border border-border bg-card px-6 shadow-[var(--shadow-sm)]">
+          <Accordion className="mt-10 rounded-2xl border border-border bg-card px-6 shadow-sm">
             {gateCourseFaqs.map((faq) => (
               <AccordionItem key={faq.question} value={faq.question}>
                 <AccordionTrigger className="py-5 text-base font-semibold text-brand-primary hover:no-underline">

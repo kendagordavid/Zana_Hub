@@ -57,32 +57,32 @@ export default async function CourseDetailPage({ params }: Props) {
   return (
     <div>
       <div className="bg-brand-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="container-page py-10">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
               { label: "Learn", href: "/learn" },
               { label: course.title },
             ]}
-            className="text-slate-400 [&_a:hover]:text-white [&_span]:text-white"
+            className="text-white/60 [&_a:hover]:text-white [&_span]:text-white"
           />
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <div className="flex flex-wrap gap-2">
-                <Badge className="bg-brand-cyan/20 text-brand-cyan">
+                <Badge className="bg-brand-primary/20 text-brand-primary">
                   {course.category}
                 </Badge>
-                <Badge className="bg-brand-amber/20 text-brand-amber">
+                <Badge className="bg-brand-warm/20 text-brand-warm">
                   {course.level}
                 </Badge>
               </div>
               <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
                 {course.title}
               </h1>
-              <p className="mt-2 text-slate-400">By {course.instructor}</p>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-300">
+              <p className="mt-2 text-white/60">By {course.instructor}</p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm text-white/75">
                 <span className="flex items-center gap-1.5">
-                  <Star className="size-4 fill-brand-amber text-brand-amber" />
+                  <Star className="size-4 fill-brand-warm text-brand-warm" />
                   {course.rating} ({course.reviewCount} reviews)
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -114,7 +114,7 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="container-page py-10">
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <Tabs defaultValue="overview">
@@ -198,7 +198,7 @@ export default async function CourseDetailPage({ params }: Props) {
                       key={req}
                       className="flex items-start gap-2 text-muted-foreground"
                     >
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-amber" />
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-warm" />
                       {req}
                     </li>
                   ))}
@@ -214,7 +214,7 @@ export default async function CourseDetailPage({ params }: Props) {
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
-                              className={`size-4 ${i < Math.floor(course.rating) ? "fill-brand-amber text-brand-amber" : "text-muted"}`}
+                              className={`size-4 ${i < Math.floor(course.rating) ? "fill-brand-warm text-brand-warm" : "text-muted"}`}
                             />
                           ))}
                         </div>
@@ -236,7 +236,7 @@ export default async function CourseDetailPage({ params }: Props) {
           </div>
 
           <div>
-            <Card className="sticky top-24 corner-brackets">
+            <Card className="sticky top-24">
               <CardContent className="p-6">
                 <p className="text-3xl font-bold text-brand-navy">
                   {formatPrice(course.price)}
@@ -245,7 +245,7 @@ export default async function CourseDetailPage({ params }: Props) {
                   One-time payment · Lifetime access
                 </p>
                 <Button
-                  className="mt-4 w-full bg-brand-amber text-brand-navy hover:bg-brand-amber/90"
+                  className="mt-4 w-full bg-brand-warm text-brand-navy hover:bg-brand-warm/90"
                   size="lg"
                   render={
                     <Link

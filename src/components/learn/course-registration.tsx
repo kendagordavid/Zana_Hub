@@ -4,15 +4,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Banknote,
   CheckCircle2,
-  CreditCard,
   Info,
   Loader2,
   Smartphone,
 } from "lucide-react";
+import {
+  checkCoursePayment,
+  startCoursePayment,
+  type PaymentState,
+} from "@/app/learn/register/actions";
 import { Stepper } from "@/components/shared/stepper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,7 +30,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  createReference,
   getAmountDue,
   instalmentDeposits,
   normalizeKenyanPhone,
@@ -37,7 +41,7 @@ import {
   type PaymentPlan,
 } from "@/lib/enrollments";
 import { formatPrice } from "@/lib/format";
-import { useEnrollments } from "@/lib/use-enrollments";
+import { bankTransferDetails } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export type RegistrationCourse = {
@@ -56,8 +60,7 @@ const steps = [{ label: "Your details" }, { label: "Course" }, { label: "Payment
 
 const paymentMethods: { value: PaymentMethod; title: string; text: string; icon: typeof Smartphone }[] = [
   { value: "mpesa", title: "M-Pesa", text: "Get a payment prompt on your phone", icon: Smartphone },
-  { value: "card", title: "Debit or credit card", text: "Visa and Mastercard", icon: CreditCard },
-  { value: "bank", title: "Bank transfer", text: "We email you our bank details and your reference", icon: Banknote },
+  { value: "bank", title: "Bank transfer", text: "Lessons unlock once we confirm the transfer", icon: Banknote },
 ];
 
 const learnerFields: { key: keyof LearnerDetails; label: string; type: string; autoComplete: string; placeholder: string }[] = [
@@ -69,21 +72,39 @@ const learnerFields: { key: keyof LearnerDetails; label: string; type: string; a
 
 const fieldClass = "mt-2 h-11 bg-background";
 
+/* How often to ask whether the M-Pesa payment went through, and when to stop */
+const POLL_INTERVAL_MS = 3_000;
+const POLL_TIMEOUT_MS = 2 * 60_000;
+
+function PreviewNotice({ className }: { className?: string }) {
+  return (
+    <p className={cn("flex items-start gap-2 rounded-xl bg-secondary p-3 text-left text-xs text-muted-foreground", className)}>
+      <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+      Preview mode: M-Pesa isn&apos;t connected yet, so no prompt is sent and nothing is charged. Payment confirms by
+      itself after a few seconds; a number ending in 000 simulates a cancelled prompt.
+    </p>
+  );
+}
+
 /**
  * Three-step course registration: details → course → payment.
- * Validates each step, saves the enrollment so it appears on the dashboard,
- * and shows a reference number when done.
+ * M-Pesa sends an STK prompt and waits for the server to confirm payment;
+ * bank transfer registers the learner and shows where to pay.
  */
 export function CourseRegistration({
   courses,
   initialSlug,
   prefill,
+  enrollments,
+  paymentsSimulated,
 }: {
   courses: RegistrationCourse[];
   initialSlug: string;
   prefill: Partial<LearnerDetails>;
+  /** The learner's existing enrollments */
+  enrollments: Enrollment[];
+  paymentsSimulated: boolean;
 }) {
-  const { enrollments, enroll } = useEnrollments();
   const [step, setStep] = useState(1);
   const [details, setDetails] = useState<LearnerDetails>({
     firstName: prefill.firstName ?? "",
@@ -98,6 +119,11 @@ export function CourseRegistration({
   const [mpesaNumber, setMpesaNumber] = useState("");
   const [mpesaError, setMpesaError] = useState<string>();
   const [processing, setProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState<string>();
+  /** Reference of the registration whose M-Pesa prompt we are waiting on */
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
+  const [timedOut, setTimedOut] = useState(false);
+  const [pollRound, setPollRound] = useState(0);
   const [confirmed, setConfirmed] = useState<Enrollment | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const isFirstRender = useRef(true);
@@ -105,7 +131,7 @@ export function CourseRegistration({
   const course = courses.find((item) => item.slug === courseSlug) ?? courses[0];
   const deposit = instalmentDeposits[course.slug];
   const amountDue = getAmountDue(course.slug, course.price, plan);
-  const alreadyEnrolled = enrollments.find((item) => item.courseSlug === course.slug);
+  const existing = enrollments.find((item) => item.courseSlug === course.slug);
 
   // Bring the new step's heading into view and focus it for screen readers
   useEffect(() => {
@@ -115,7 +141,37 @@ export function CourseRegistration({
     }
     headingRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     headingRef.current?.focus({ preventScroll: true });
-  }, [step, confirmed]);
+  }, [step, confirmed, waitingFor]);
+
+  // While the learner enters their PIN, keep asking the server until M-Pesa answers
+  useEffect(() => {
+    if (!waitingFor) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const startedAt = Date.now();
+
+    async function poll(reference: string) {
+      const result = await checkCoursePayment(reference).catch(() => null); // offline: try again next time
+      if (cancelled) return;
+      if (result?.status === "active") {
+        setWaitingFor(null);
+        setConfirmed(result.enrollment);
+      } else if (result?.status === "failed" || result?.status === "error") {
+        setWaitingFor(null);
+        setPaymentError(result.message);
+      } else if (Date.now() - startedAt > POLL_TIMEOUT_MS) {
+        setTimedOut(true);
+      } else {
+        timer = setTimeout(() => poll(reference), POLL_INTERVAL_MS);
+      }
+    }
+
+    timer = setTimeout(() => poll(waitingFor), POLL_INTERVAL_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [waitingFor, pollRound]);
 
   function updateDetail(key: keyof LearnerDetails, value: string) {
     setDetails((current) => ({ ...current, [key]: value }));
@@ -152,63 +208,97 @@ export function CourseRegistration({
       return;
     }
     setProcessing(true);
-    // TODO: call the payment provider (e.g. M-Pesa Daraja STK push) and wait for confirmation.
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    const enrollment: Enrollment = {
-      reference: createReference(),
+    setPaymentError(undefined);
+    const result = await startCoursePayment({
       courseSlug: course.slug,
-      courseTitle: course.title,
-      learner: { ...details, phone: normalizeKenyanPhone(details.phone) ?? details.phone },
+      learner: details,
       method,
       plan,
-      amountDue,
-      total: course.price,
-      createdAt: new Date().toISOString(),
-    };
-    enroll(enrollment);
-    setConfirmed(enrollment);
+      mpesaPhone: mpesaNumber,
+    }).catch(
+      (): PaymentState => ({ status: "error", message: "Something went wrong. Check your connection and try again." }),
+    );
     setProcessing(false);
+
+    if (result.status === "active" || result.status === "bank-pending") {
+      setConfirmed(result.enrollment);
+    } else if (result.status === "awaiting-pin") {
+      setTimedOut(false);
+      setWaitingFor(result.reference);
+    } else {
+      setPaymentError(result.message);
+    }
+  }
+
+  function checkAgain() {
+    setTimedOut(false);
+    setPollRound((round) => round + 1);
   }
 
   if (confirmed) {
-    const balance = confirmed.total - confirmed.amountDue;
+    const confirmedCourse = courses.find((item) => item.slug === confirmed.courseSlug) ?? course;
+    const isActive = confirmed.status === "active";
+    const balance = confirmed.total - confirmed.amountPaid;
+    const rows: [string, string][] = isActive
+      ? [
+          ["Reference", confirmed.reference],
+          ["Paid", formatPrice(confirmed.amountPaid)],
+          ...(balance > 0 ? [["Balance before practical Saturday", formatPrice(balance)] as [string, string]] : []),
+          ["Payment method", paymentMethods.find((item) => item.value === confirmed.method)?.title ?? ""],
+        ]
+      : [
+          ["Amount to pay", formatPrice(confirmed.amountDue)],
+          ["Bank", bankTransferDetails.bank],
+          ["Account name", bankTransferDetails.accountName],
+          ["Account number", bankTransferDetails.accountNumber],
+          ["Branch", bankTransferDetails.branch],
+          ["Payment reference", confirmed.reference],
+        ];
+
     return (
-      <div className="rounded-3xl border border-border bg-card p-6 text-center shadow-[var(--shadow-md)] sm:p-10" role="status">
-        <span className="neon-ring mx-auto flex size-16 items-center justify-center rounded-full bg-brand-neon text-brand-navy">
-          <CheckCircle2 className="size-8" aria-hidden />
-        </span>
+      <div className="rounded-3xl border border-border bg-card p-6 text-center shadow-md sm:p-10" role="status">
+        {isActive ? (
+          <span className="neon-ring mx-auto flex size-16 items-center justify-center rounded-full bg-brand-neon text-brand-navy">
+            <CheckCircle2 className="size-8" aria-hidden />
+          </span>
+        ) : (
+          <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-accent text-brand-primary">
+            <Banknote className="size-8" aria-hidden />
+          </span>
+        )}
         <h2 ref={headingRef} tabIndex={-1} className="mt-6 text-2xl text-brand-primary outline-none">
-          You&apos;re registered, {confirmed.learner.firstName}!
+          {isActive ? `You're in, ${confirmed.learner.firstName}!` : `Almost there, ${confirmed.learner.firstName}`}
         </h2>
         <p className="mt-2 text-muted-foreground">
-          {confirmed.courseTitle} has been added to your dashboard.
+          {isActive
+            ? `${confirmedCourse.title} is unlocked and on your dashboard.`
+            : `Pay by bank transfer to unlock ${confirmedCourse.title}.`}
         </p>
 
         <dl className="mx-auto mt-8 max-w-sm divide-y divide-border rounded-2xl border border-border text-left text-sm">
-          {[
-            ["Reference", confirmed.reference],
-            ["Paid now", formatPrice(confirmed.amountDue)],
-            ...(balance > 0 ? [["Balance before practical Saturday", formatPrice(balance)]] : []),
-            ["Payment method", paymentMethods.find((item) => item.value === confirmed.method)?.title ?? ""],
-            ["Confirmation sent to", confirmed.learner.email],
-          ].map(([label, value]) => (
+          {rows.map(([label, value]) => (
             <div key={label} className="flex justify-between gap-4 px-4 py-3">
               <dt className="text-muted-foreground">{label}</dt>
-              <dd className={cn("text-right font-semibold", label === "Reference" && "font-mono")}>{value}</dd>
+              <dd className={cn("text-right font-semibold", label.endsWith("eference") && "font-mono")}>{value}</dd>
             </div>
           ))}
         </dl>
 
-        <p className="mx-auto mt-6 flex max-w-sm items-start gap-2 rounded-xl bg-secondary p-3 text-left text-xs text-muted-foreground">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          Preview mode: no money was charged and no email was sent. Live M-Pesa and card payments are connected before launch.
-        </p>
+        {!isActive && (
+          <p className="mx-auto mt-6 flex max-w-sm items-start gap-2 rounded-xl bg-secondary p-3 text-left text-xs text-muted-foreground">
+            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+            Use your payment reference as the transfer description. Your lessons unlock once we confirm the money
+            has arrived, usually within one working day.
+          </p>
+        )}
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button className="btn-primary h-11 px-5 font-semibold" render={<Link href={course.startHref} />}>
-            Start learning
-            <ArrowRight className="size-4" />
-          </Button>
+          {isActive && (
+            <Button className="btn-primary h-11 px-5 font-semibold" render={<Link href={confirmedCourse.startHref} />}>
+              Start learning
+              <ArrowRight className="size-4" />
+            </Button>
+          )}
           <Button variant="outline" className="h-11 px-5" render={<Link href="/learn/dashboard" />}>
             Go to my dashboard
           </Button>
@@ -221,7 +311,7 @@ export function CourseRegistration({
     <>
       <Stepper steps={steps} currentStep={step} />
 
-      <div className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-md)] sm:p-8">
+      <div className="rounded-3xl border border-border bg-card p-6 shadow-md sm:p-8">
         {step === 1 && (
           <form noValidate onSubmit={submitDetails} className="space-y-5">
             <h2 ref={headingRef} tabIndex={-1} className="text-xl text-brand-primary outline-none">
@@ -295,15 +385,23 @@ export function CourseRegistration({
               </div>
             </div>
 
-            {alreadyEnrolled && (
+            {existing?.status === "active" && (
               <p className="flex items-start gap-2 rounded-xl border border-brand-neon-deep/30 bg-brand-neon-tint p-3 text-sm">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-neon-deep" aria-hidden />
                 <span>
-                  You already registered for this course (ref {alreadyEnrolled.reference}).{" "}
-                  <Link href="/learn/dashboard" className="font-semibold text-brand-primary underline">
-                    Open your dashboard
+                  You already have access to this course (ref {existing.reference}).{" "}
+                  <Link href={course.startHref} className="font-semibold text-brand-primary underline">
+                    Start learning
                   </Link>{" "}
                   or choose another course.
+                </span>
+              </p>
+            )}
+            {existing?.status === "pending" && (
+              <p className="flex items-start gap-2 rounded-xl border border-border bg-secondary/60 p-3 text-sm">
+                <Info className="mt-0.5 size-4 shrink-0 text-brand-primary" aria-hidden />
+                <span>
+                  You started registering for this course (ref {existing.reference}). Continue to finish your payment.
                 </span>
               </p>
             )}
@@ -313,7 +411,11 @@ export function CourseRegistration({
                 <ArrowLeft className="size-4" />
                 Back
               </Button>
-              <Button className="btn-primary h-11 px-5 font-semibold" disabled={Boolean(alreadyEnrolled)} onClick={() => setStep(3)}>
+              <Button
+                className="btn-primary h-11 px-5 font-semibold"
+                disabled={existing?.status === "active"}
+                onClick={() => setStep(3)}
+              >
                 Continue to payment
                 <ArrowRight className="size-4" />
               </Button>
@@ -321,11 +423,53 @@ export function CourseRegistration({
           </div>
         )}
 
-        {step === 3 && (
+        {step === 3 && waitingFor && (
+          <div className="space-y-5 text-center" aria-live="polite">
+            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-accent text-brand-primary">
+              <Smartphone className="size-8" aria-hidden />
+            </span>
+            <h2 ref={headingRef} tabIndex={-1} className="text-xl text-brand-primary outline-none">
+              Check your phone
+            </h2>
+            <p className="mx-auto max-w-sm text-muted-foreground">
+              We sent an M-Pesa prompt to <strong className="text-foreground">{mpesaNumber}</strong> for{" "}
+              <strong className="text-foreground">{formatPrice(amountDue)}</strong>. Enter your M-Pesa PIN to finish.
+            </p>
+            {timedOut ? (
+              <div className="mx-auto max-w-sm space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  We haven&apos;t heard back from M-Pesa yet. If you entered your PIN, check again in a moment.
+                </p>
+                <Button className="btn-primary h-11 px-5 font-semibold" onClick={checkAgain}>
+                  Check again
+                </Button>
+              </div>
+            ) : (
+              <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+                Waiting for M-Pesa to confirm…
+              </p>
+            )}
+            {paymentsSimulated && <PreviewNotice className="mx-auto max-w-sm" />}
+            <Button variant="outline" className="h-11 px-5" onClick={() => setWaitingFor(null)}>
+              <ArrowLeft className="size-4" />
+              Change number or try again
+            </Button>
+          </div>
+        )}
+
+        {step === 3 && !waitingFor && (
           <form noValidate onSubmit={submitPayment} className="space-y-6">
             <h2 ref={headingRef} tabIndex={-1} className="text-xl text-brand-primary outline-none">
               Payment
             </h2>
+
+            {paymentError && (
+              <p role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm">
+                <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
+                <span>{paymentError} You can try again below.</span>
+              </p>
+            )}
 
             {deposit && (
               <fieldset>
@@ -430,6 +574,8 @@ export function CourseRegistration({
               </div>
             </dl>
 
+            {paymentsSimulated && method === "mpesa" && <PreviewNotice />}
+
             <div className="flex gap-3">
               <Button type="button" variant="outline" className="h-11 px-5" onClick={() => setStep(2)} disabled={processing}>
                 <ArrowLeft className="size-4" />
@@ -439,10 +585,12 @@ export function CourseRegistration({
                 {processing ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
-                    Confirming…
+                    {method === "mpesa" ? "Sending prompt…" : "Registering…"}
                   </>
+                ) : method === "mpesa" ? (
+                  <>Pay {formatPrice(amountDue)} with M-Pesa</>
                 ) : (
-                  <>Pay {formatPrice(amountDue)} and register</>
+                  <>Register and pay by bank</>
                 )}
               </Button>
             </div>

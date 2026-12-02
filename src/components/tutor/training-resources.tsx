@@ -24,9 +24,9 @@ export function TrainingResources({ programSlug }: TrainingResourcesProps) {
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {resources.map((resource) => (
-          <Card key={resource.id} className="card-glow">
+          <Card key={resource.id}>
             <CardContent className="flex gap-4 p-5">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-amber/10 text-brand-amber">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-warm/10 text-brand-warm">
                 {resource.type === "announcement" ? (
                   <Megaphone className="size-5" />
                 ) : (

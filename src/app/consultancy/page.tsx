@@ -126,7 +126,7 @@ export default function ConsultancyPage() {
             {services.map((service) => (
               <article
                 key={service.title}
-                className="card-lift flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-sm)]"
+                className="card-lift flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm"
               >
                 <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-brand-primary">
                   <service.icon className="size-5" aria-hidden />
@@ -214,7 +214,7 @@ export default function ConsultancyPage() {
               <Link
                 key={project.slug}
                 href="/consultancy/projects"
-                className="card-lift group overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-sm)]"
+                className="card-lift group overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   <Image

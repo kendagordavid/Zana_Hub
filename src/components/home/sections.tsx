@@ -239,7 +239,7 @@ export function Testimonials() {
           {testimonials.map((item) => (
             <figure
               key={item.author}
-              className="card-lift flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-sm)]"
+              className="card-lift flex flex-col rounded-2xl border border-border bg-card p-7 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div className="flex gap-0.5" aria-label="Rated 5 out of 5">

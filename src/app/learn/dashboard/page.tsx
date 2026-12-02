@@ -21,6 +21,7 @@ import {
 } from "@/components/learn/my-courses";
 import { requireRole } from "@/lib/auth-guards";
 import { allCourses } from "@/lib/data";
+import { getEnrollmentStore } from "@/lib/enrollment-store";
 import { getPublishedLmsLessonsForCourse } from "@/lib/tutor-content";
 import { cn } from "@/lib/utils";
 
@@ -53,9 +54,10 @@ const dashboardCourses: DashboardCourse[] = allCourses.map((course) => {
 export default async function DashboardPage() {
   const { user } = await requireRole("student");
   const displayName = user.firstName ?? user.email?.split("@")[0] ?? "Student";
+  const enrollments = await (await getEnrollmentStore()).listEnrollments(user.id);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="container-page py-10">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -65,9 +67,9 @@ export default async function DashboardPage() {
       />
 
       <div className="flex items-center gap-2">
-        <LayoutDashboard className="size-6 text-brand-cyan" />
+        <LayoutDashboard className="size-6 text-brand-primary" />
         <h1 className="text-3xl font-bold">Student dashboard</h1>
-        <Badge variant="outline" className="ml-2 border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan">
+        <Badge variant="outline" className="ml-2 border-brand-primary/30 bg-brand-primary/10 text-brand-primary">
           Student
         </Badge>
       </div>
@@ -99,7 +101,7 @@ export default async function DashboardPage() {
         <div className="flex-1 space-y-6">
           <LearnerStats />
 
-          <MyCourses courses={dashboardCourses} />
+          <MyCourses courses={dashboardCourses} enrollments={enrollments} />
 
           <Card>
             <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -115,7 +117,7 @@ export default async function DashboardPage() {
 
           <Achievements />
 
-          <CertificateCard />
+          <CertificateCard courses={dashboardCourses} enrollments={enrollments} />
         </div>
       </div>
     </div>

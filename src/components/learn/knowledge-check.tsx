@@ -79,7 +79,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
                 className={cn(
                   "h-1.5 w-6 rounded-full transition-colors",
                   i < index
-                    ? "bg-brand-cyan"
+                    ? "bg-brand-primary"
                     : i === index
                       ? "bg-brand-secondary"
                       : "bg-border",
@@ -150,7 +150,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
                           !answered &&
                             "hover:-translate-y-px hover:border-brand-primary/40 hover:bg-accent",
                           answered && isAnswer &&
-                            "border-brand-cyan bg-brand-cyan/10 font-medium",
+                            "border-brand-primary bg-brand-primary/10 font-medium",
                           answered && isPicked && !isAnswer &&
                             "border-destructive/60 bg-destructive/10",
                           answered && !isAnswer && !isPicked && "opacity-60",
@@ -159,7 +159,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
                         <span
                           className={cn(
                             "flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs",
-                            answered && isAnswer && "border-brand-cyan bg-brand-cyan text-white",
+                            answered && isAnswer && "border-brand-primary bg-brand-primary text-white",
                             answered && isPicked && !isAnswer && "border-destructive bg-destructive text-white",
                           )}
                         >
@@ -189,7 +189,7 @@ export function KnowledgeCheck({ lessonId, questions }: KnowledgeCheckProps) {
                       className={cn(
                         "font-semibold",
                         selected === question.answer
-                          ? "text-brand-cyan"
+                          ? "text-brand-primary"
                           : "text-destructive",
                       )}
                     >

@@ -122,7 +122,7 @@ export function ContentLibrary({ items }: ContentLibraryProps) {
         {filtered.map((item) => (
           <div key={item.id} className="rounded-lg border bg-card p-4">
             <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-cyan/10 text-brand-cyan">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-primary/10 text-brand-primary">
                 <Video className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
