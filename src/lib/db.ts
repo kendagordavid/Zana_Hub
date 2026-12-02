@@ -1,7 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 
 function readDatabaseUrl() {
-  return process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL;
+  // Vercel's Neon integration for this project prefixes its variables with ZANA_HUB_
+  return (
+    process.env.DATABASE_URL ||
+    process.env.ZANA_HUB_DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.NEON_DATABASE_URL
+  );
 }
 
 export function isDatabaseConfigured() {
