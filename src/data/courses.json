@@ -161,5 +161,411 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "smart-home-automation",
+    "title": "Smart Home Automation: Lighting, Security and Energy",
+    "instructor": "Eng. Sarah Okello",
+    "category": "Smart homes",
+    "level": "Beginner to intermediate",
+    "duration": "6 weeks",
+    "price": 28000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/smart-home-thermostat.jpg",
+    "description": "Plan, install, and hand over the smart home systems Kenyan clients are asking for: app-controlled lighting, smart sockets, sensors, door locks, and cameras that keep working through power cuts. Covers Wi-Fi, Zigbee, and Matter devices, hubs, automations, and securing the home network.",
+    "requirements": [
+      "Basic electrical wiring experience (switches, sockets, distribution boards)",
+      "A smartphone, and a laptop for setting up hubs",
+      "Electrical Safety for Installers or equivalent recommended"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Smart home foundations",
+        "lessons": [
+          "What a smart home system is made of",
+          "Wi-Fi, Zigbee, Z-Wave, Thread, and Matter compared",
+          "Choosing a hub: cloud apps vs local control",
+          "Surveying a home and writing the client brief"
+        ]
+      },
+      {
+        "title": "Module 2: Lighting and power",
+        "lessons": [
+          "Smart switches, dimmers, and the neutral wire",
+          "Smart relays behind existing switches",
+          "Smart sockets and energy monitoring",
+          "Staying online through power cuts: UPS and inverters"
+        ]
+      },
+      {
+        "title": "Module 3: Sensors, security, and access",
+        "lessons": [
+          "Motion, door, leak, and smoke sensors",
+          "Smart locks and video doorbells",
+          "Adding IP cameras to the system",
+          "Alerts, sirens, and arming modes"
+        ]
+      },
+      {
+        "title": "Module 4: Automations and handover",
+        "lessons": [
+          "Scenes, schedules, and automations",
+          "Voice assistants and app dashboards",
+          "Setting up and securing the home network",
+          "Commissioning, client training, and support"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hvac-installation-servicing",
+    "title": "HVAC: Air Conditioning Installation and Servicing",
+    "instructor": "Eng. Peter Kamau",
+    "category": "HVAC & refrigeration",
+    "level": "Beginner to intermediate",
+    "duration": "8 weeks",
+    "price": 35000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/split-ac-outdoor-unit.jpg",
+    "description": "Install, commission, and service split and ducted air conditioning for homes, offices, hotels, and server rooms. Learn cooling load sizing, pipework, flaring and brazing, pressure testing and evacuation, refrigerant charging, and fault finding, with safe handling of R-32 and R-410A.",
+    "requirements": [
+      "Basic electrical knowledge and safe isolation practice",
+      "Comfortable using hand tools and working from ladders",
+      "Electrical Safety for Installers or equivalent recommended"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: HVAC fundamentals",
+        "lessons": [
+          "Heat, temperature, and humidity",
+          "The vapour-compression refrigeration cycle",
+          "Refrigerants: the R-22 phase-out, R-410A, R-32, and safety classes",
+          "Tools of the trade: gauges, vacuum pump, micron gauge, and flaring kit"
+        ]
+      },
+      {
+        "title": "Module 2: Sizing and system selection",
+        "lessons": [
+          "Estimating cooling load in BTU/h",
+          "Split, multi-split, cassette, and ducted systems",
+          "Inverter vs fixed-speed units",
+          "Ventilation and fresh air basics"
+        ]
+      },
+      {
+        "title": "Module 3: Installation",
+        "lessons": [
+          "Positioning indoor and outdoor units",
+          "Pipe sizing, flaring, and brazing with nitrogen",
+          "Pressure testing, evacuation, and leak checks",
+          "Power supply, isolators, and control wiring"
+        ]
+      },
+      {
+        "title": "Module 4: Commissioning and servicing",
+        "lessons": [
+          "Charging by weight, superheat, and subcooling",
+          "Preventive maintenance and coil cleaning",
+          "Fault finding: capacitors, sensors, and error codes",
+          "Refrigerant recovery and record keeping"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "refrigeration-systems",
+    "title": "Commercial and Domestic Refrigeration",
+    "instructor": "Eng. Peter Kamau",
+    "category": "HVAC & refrigeration",
+    "level": "Intermediate",
+    "duration": "8 weeks",
+    "price": 32000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/cold-room-condensing-units.jpg",
+    "description": "Repair and maintain fridges, freezers, display chillers, and cold rooms, the equipment behind Kenya's dairy, horticulture, fish, and pharmaceutical cold chains. Covers compressors, expansion devices, brazing, defrost systems, controllers, and safe work with hydrocarbon refrigerants.",
+    "requirements": [
+      "HVAC: Air Conditioning Installation and Servicing, or similar experience, recommended",
+      "Basic electrical knowledge",
+      "Comfortable using hand tools"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Refrigeration principles",
+        "lessons": [
+          "How refrigeration moves heat",
+          "Pressure and temperature relationships",
+          "Refrigerants in use: R-134a, R-404A, R-600a, and R-290",
+          "Working safely with hydrocarbon refrigerants"
+        ]
+      },
+      {
+        "title": "Module 2: System components",
+        "lessons": [
+          "Compressors: reciprocating, rotary, and scroll",
+          "Condensers and evaporators",
+          "Capillary tubes, TXVs, and electronic expansion valves",
+          "Filter driers, sight glasses, and accumulators"
+        ]
+      },
+      {
+        "title": "Module 3: Domestic and commercial equipment",
+        "lessons": [
+          "Fridges and freezers: diagnosis and repair",
+          "Display chillers and bottle coolers",
+          "Cold rooms: panels, doors, and condensing units",
+          "Defrost systems and drain heaters"
+        ]
+      },
+      {
+        "title": "Module 4: Controls, maintenance, and fault finding",
+        "lessons": [
+          "Thermostats and digital controllers",
+          "Brazing, leak testing, and evacuation",
+          "Fault finding: no cooling, icing, and short cycling",
+          "Temperature logging for the cold chain"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cctv-installation",
+    "title": "CCTV Installation: Analogue HD and IP Camera Systems",
+    "instructor": "Eng. James Mwangi",
+    "category": "Security systems",
+    "level": "Beginner",
+    "duration": "4 weeks",
+    "price": 18000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/cctv-camera.jpg",
+    "description": "Design and install CCTV for homes, shops, schools, and offices. Choose cameras and lenses, run cabling and PoE, set up DVRs and NVRs, work out storage, and configure secure remote viewing on clients' phones, in line with Kenya's Data Protection Act.",
+    "requirements": [
+      "No CCTV experience needed",
+      "Basic electrical knowledge helpful",
+      "A laptop for recorder and camera setup"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: CCTV system design",
+        "lessons": [
+          "Analogue HD vs IP systems",
+          "Camera types: bullet, dome, turret, and PTZ",
+          "Lenses, field of view, and resolution",
+          "Site survey and camera placement"
+        ]
+      },
+      {
+        "title": "Module 2: Cabling and power",
+        "lessons": [
+          "Coax, Cat6, and connectors",
+          "PoE switches and power budgets",
+          "Night vision, IR range, and lighting",
+          "Weatherproofing and mounting"
+        ]
+      },
+      {
+        "title": "Module 3: Recorders and storage",
+        "lessons": [
+          "Setting up a DVR or NVR",
+          "Storage calculation and H.265 compression",
+          "Motion detection and smart events",
+          "Backup power for recorders and cameras"
+        ]
+      },
+      {
+        "title": "Module 4: Networking and handover",
+        "lessons": [
+          "IP addressing and adding cameras",
+          "Secure remote viewing on phones",
+          "Data protection and CCTV signage in Kenya",
+          "Commissioning, client training, and maintenance"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "solar-pv-installation",
+    "title": "Solar PV Installation: Off-Grid, Grid-Tied and Hybrid",
+    "instructor": "Eng. Peter Kamau",
+    "category": "Renewable energy",
+    "level": "Beginner to intermediate",
+    "duration": "6 weeks",
+    "price": 38000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/rooftop-solar-kenya.jpg",
+    "description": "Size, install, and commission solar PV systems for homes, farms, schools, and businesses. Learn load assessment, panel, battery, and inverter sizing, safe DC wiring, earthing and surge protection, and the EPRA licensing and net metering rules Kenyan installers work under.",
+    "requirements": [
+      "Basic electrical knowledge and safe isolation practice",
+      "Comfortable working on roofs with proper fall protection",
+      "A scientific calculator for sizing exercises"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Solar fundamentals",
+        "lessons": [
+          "How PV cells turn sunlight into electricity",
+          "Solar resource and peak sun hours in Kenya",
+          "System types: off-grid, grid-tied, and hybrid",
+          "Reading panel datasheets: Voc, Isc, and temperature effects"
+        ]
+      },
+      {
+        "title": "Module 2: Sizing a system",
+        "lessons": [
+          "Load assessment and daily energy use",
+          "Sizing the PV array",
+          "Battery banks: lithium (LiFePO4) vs lead-acid",
+          "Choosing inverters and charge controllers (MPPT vs PWM)"
+        ]
+      },
+      {
+        "title": "Module 3: Installation",
+        "lessons": [
+          "Roof and ground mounting, tilt, and orientation",
+          "DC cabling, string design, and fusing",
+          "Earthing, lightning, and surge protection",
+          "AC connection and changeover"
+        ]
+      },
+      {
+        "title": "Module 4: Commissioning, compliance, and maintenance",
+        "lessons": [
+          "Testing and commissioning a PV system",
+          "EPRA licensing and solar regulations",
+          "Net metering with Kenya Power",
+          "Maintenance, monitoring, and fault finding"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "wind-energy-systems",
+    "title": "Small Wind Energy Systems",
+    "instructor": "Eng. Peter Kamau",
+    "category": "Renewable energy",
+    "level": "Intermediate",
+    "duration": "5 weeks",
+    "price": 30000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/ngong-hills-wind-turbines.jpg",
+    "description": "Assess wind resources and install small wind turbines and wind–solar hybrid systems for off-grid homes, farms, schools, and telecom sites. Covers turbine selection, towers, charge control and dump loads, battery integration, and safe maintenance, with lessons from Kenya's Ngong Hills and Lake Turkana wind farms.",
+    "requirements": [
+      "Solar PV Installation, or basic DC electrical knowledge",
+      "Comfortable working outdoors and at height with fall protection",
+      "A scientific calculator"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Wind energy basics",
+        "lessons": [
+          "How wind turbines produce power",
+          "Wind speed, the cube law, and the Betz limit",
+          "Horizontal vs vertical axis turbines",
+          "Kenya's wind resource and large wind farms"
+        ]
+      },
+      {
+        "title": "Module 2: Site assessment and sizing",
+        "lessons": [
+          "Measuring wind with anemometers and data loggers",
+          "Turbulence, obstacles, and tower height",
+          "Reading power curves and estimating energy yield",
+          "Sizing a wind–solar hybrid system"
+        ]
+      },
+      {
+        "title": "Module 3: Installation",
+        "lessons": [
+          "Tower types and foundations",
+          "Raising a tilt-up tower safely",
+          "Rectifiers, charge controllers, and dump loads",
+          "Batteries, inverters, and earthing"
+        ]
+      },
+      {
+        "title": "Module 4: Operation and maintenance",
+        "lessons": [
+          "Commissioning and over-speed protection",
+          "Braking and furling systems",
+          "Routine inspection and maintenance",
+          "Fault finding and performance monitoring"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "access-control-systems",
+    "title": "Access Control Systems: RFID, NFC, Biometrics and Facial Recognition",
+    "instructor": "Eng. Sarah Okello",
+    "category": "Security systems",
+    "level": "Beginner to intermediate",
+    "duration": "6 weeks",
+    "price": 26000,
+    "rating": 0,
+    "reviewCount": 0,
+    "modules": 4,
+    "lessons": 16,
+    "image": "/images/courses/biometric-card-terminal.jpg",
+    "description": "Design and install access control for offices, apartments, schools, and warehouses. Work with RFID cards and fobs, NFC and phone credentials, fingerprint readers, and facial recognition terminals, wire them to controllers, maglocks, and strikes, and set up users, schedules, and attendance reports.",
+    "requirements": [
+      "Basic electrical knowledge (low-voltage DC wiring)",
+      "A laptop for controller and terminal software",
+      "Electrical Safety for Installers or equivalent recommended"
+    ],
+    "curriculum": [
+      {
+        "title": "Module 1: Access control foundations",
+        "lessons": [
+          "Readers, controllers, locks, and exit devices",
+          "Standalone vs networked systems",
+          "Fail-safe vs fail-secure locking",
+          "Site survey and door schedules"
+        ]
+      },
+      {
+        "title": "Module 2: RFID and NFC credentials",
+        "lessons": [
+          "125 kHz proximity vs 13.56 MHz smart cards (MIFARE)",
+          "NFC and phone credentials",
+          "Wiegand and OSDP reader wiring",
+          "Card enrolment and credential security"
+        ]
+      },
+      {
+        "title": "Module 3: Biometrics and facial recognition",
+        "lessons": [
+          "Fingerprint readers: optical vs capacitive sensors",
+          "Facial recognition terminals and liveness detection",
+          "Enrolment, accuracy, and false accept and reject rates",
+          "Biometric data and Kenya's Data Protection Act"
+        ]
+      },
+      {
+        "title": "Module 4: Locks, integration, and handover",
+        "lessons": [
+          "Maglocks, electric strikes, and power supplies",
+          "Exit buttons, break-glass units, and fire alarm release",
+          "Time and attendance, and visitor management",
+          "Commissioning, user training, and maintenance"
+        ]
+      }
+    ]
   }
 ]

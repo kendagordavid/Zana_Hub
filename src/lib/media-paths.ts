@@ -33,6 +33,17 @@ const plcCabinet = wiki("e/e0/Electrical-engineer-control-plc.jpg");
 const circuitBoard = wiki("c/cc/Printed_Circuit_Board_9990.jpg");
 const nairobiCbd = wiki("thumb/2/28/Nairobi_CBD.jpg/960px-Nairobi_CBD.jpg");
 
+/* Course photos from Wikimedia Commons, saved at 1280px so they never hit its rate limit */
+const coursePhoto = (file: string) => `/images/courses/${file}.jpg`;
+
+const smartThermostat = coursePhoto("smart-home-thermostat");
+const splitAcOutdoorUnit = coursePhoto("split-ac-outdoor-unit");
+const coldRoomCondensingUnits = coursePhoto("cold-room-condensing-units");
+const cctvCamera = coursePhoto("cctv-camera");
+const rooftopSolarKenya = coursePhoto("rooftop-solar-kenya");
+const ngongHillsWindTurbines = coursePhoto("ngong-hills-wind-turbines");
+const biometricCardTerminal = coursePhoto("biometric-card-terminal");
+
 const kenya = (file: string) => `/images/kenya/${file}.jpg`;
 
 const traineesInWorkshop = kenya("trainees-building-lab-rvtti");
@@ -50,6 +61,13 @@ export const courseImages: Record<string, string> = {
   "plc-basics-access-control": technicianAtLathe,
   "electrical-safety-installers": technicianInHardHat,
   "iot-smart-access-systems": learnerAtIhub,
+  "smart-home-automation": smartThermostat,
+  "hvac-installation-servicing": splitAcOutdoorUnit,
+  "refrigeration-systems": coldRoomCondensingUnits,
+  "cctv-installation": cctvCamera,
+  "solar-pv-installation": rooftopSolarKenya,
+  "wind-energy-systems": ngongHillsWindTurbines,
+  "access-control-systems": biometricCardTerminal,
 };
 
 export const trainingImages: Record<string, string> = {
@@ -128,4 +146,11 @@ export const photoCredits = [
   { image: fieldInstallationTeam, title: "Technicians on a field installation in Kenya", author: "Synjagu", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Dam_Liner_Fixing_Activity_12.jpg" },
   { image: technicianInHardHat, title: "Technicians installing network equipment", author: "DavidMakai 254", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:InformationTechnologyWork_01.jpg" },
   { image: "/images/gates/roller-shutter.jpg", title: "Roller shutter doors on a shopfront", author: "Downtowngal", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Roll_shutters.jpg" },
+  { image: rooftopSolarKenya, title: "A 3.6 kW rooftop solar installation in Kenya", author: "PowerAfricaSolar", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:3.6_Kw_Solar_System_Installation_In_Kenya.jpg" },
+  { image: ngongHillsWindTurbines, title: "Wind turbines in Ngong Hills, Kenya (double exposure)", author: "Fredrickleica", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Winds_of_Change_by_Fredrick_Leica.jpg" },
+  { image: smartThermostat, title: "Adjusting a smart home thermostat with a smartphone", author: "Shixart1985", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Woman_adjusts_smart_home_thermostat_while_holding_smartphone_in_home_setting.jpg" },
+  { image: splitAcOutdoorUnit, title: "Outdoor unit of a split air conditioner", author: "Tony Webster", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Carrier_Outdoor_Split_Air_Conditioner_Heat_Pump_System_(55005181522).jpg" },
+  { image: coldRoomCondensingUnits, title: "Cold room condensing units with Bitzer compressors", author: "Mesadbal", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Cold_Room_Condensing_Unit_-_Bitzer_Compressor.jpg" },
+  { image: cctvCamera, title: "Wall-mounted CCTV camera", author: "MichalPL", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:CCTV_camera_in_Poland_(1).jpg" },
+  { image: biometricCardTerminal, title: "Fingerprint and card access terminal", author: "DarienLizard", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:PERCo_CR11_Time_and_Attendance_terminal.jpg" },
 ] as const;

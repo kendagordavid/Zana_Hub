@@ -8,7 +8,16 @@ import { courses } from "@/lib/data";
 
 export const metadata = { title: "Learn — Online Courses" };
 
-export default function LearnPage() {
+type Props = { searchParams: Promise<{ category?: string | string[] }> };
+
+export default async function LearnPage({ searchParams }: Props) {
+  // The menu links to a subject with ?category=…, which preselects that filter
+  const { category } = await searchParams;
+  const requested = Array.isArray(category) ? category[0] : category;
+  const initialCategory = courses.some((course) => course.category === requested)
+    ? requested
+    : undefined;
+
   return (
     <div className="container-page py-10">
       <Breadcrumbs
@@ -23,8 +32,9 @@ export default function LearnPage() {
           </Badge>
           <h1 className="text-3xl font-bold">Learn with certificates</h1>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            Self-paced online courses in PLC programming, electrical safety,
-            and IoT access systems.
+            Self-paced online courses in smart homes, HVAC and refrigeration,
+            CCTV and access control, solar and wind energy, PLC programming,
+            and electrical safety.
           </p>
         </div>
         <Button
@@ -35,7 +45,11 @@ export default function LearnPage() {
         </Button>
       </div>
 
-      <CourseCatalog courses={courses} />
+      <CourseCatalog
+        key={initialCategory ?? "All"}
+        courses={courses}
+        initialCategory={initialCategory}
+      />
     </div>
   );
 }

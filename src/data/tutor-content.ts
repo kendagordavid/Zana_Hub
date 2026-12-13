@@ -1,7 +1,9 @@
+import { courseLessons } from "@/data/course-lessons";
 import type { TutorContent } from "@/types/tutor-content";
 
 /**
- * Demo content owned by the preview-mode tutor (used when WorkOS is not set up).
+ * Demo content owned by the preview-mode tutor (used when WorkOS is not set up),
+ * followed by the catalog courses' lessons owned by the teaching team.
  * Real tutors only see content whose ownerId matches their WorkOS user id.
  * TODO: load each tutor's content from the database instead of this file.
  */
@@ -149,4 +151,5 @@ export const tutorContent: TutorContent[] = [
     ownerId: DEMO_TUTOR_ID,
     tutor: demoTutor,
   },
+  ...courseLessons,
 ];

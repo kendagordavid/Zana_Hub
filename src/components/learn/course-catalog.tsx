@@ -22,9 +22,15 @@ function weeks(course: Course) {
   return Number.parseInt(course.duration, 10) || 0;
 }
 
-export function CourseCatalog({ courses }: { courses: Course[] }) {
+export function CourseCatalog({
+  courses,
+  initialCategory = "All",
+}: {
+  courses: Course[];
+  initialCategory?: string;
+}) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(initialCategory);
   const [level, setLevel] = useState("All");
   const [duration, setDuration] = useState<Duration>("any");
 

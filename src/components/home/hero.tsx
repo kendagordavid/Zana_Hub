@@ -29,7 +29,7 @@ const pillars = [
     href: "/learn",
     icon: BookOpen,
     title: "Learn",
-    description: "Self-paced courses in PLC, electrical safety, and smart access.",
+    description: "Self-paced courses in solar, HVAC, CCTV, smart homes, and more.",
     tags: ["Quizzes", "XP", "Badges"],
   },
   {

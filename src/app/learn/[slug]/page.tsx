@@ -5,6 +5,7 @@ import {
   BookOpen,
   Clock,
   Play,
+  Sparkles,
   Star,
   Users,
 } from "lucide-react";
@@ -50,7 +51,13 @@ export default async function CourseDetailPage({ params }: Props) {
   const course = getCourse(slug);
   if (!course) notFound();
 
-  const related = courses.filter((c) => c.slug !== slug).slice(0, 3);
+  // Courses in the same subject first, then the rest of the catalog
+  const others = courses.filter((c) => c.slug !== slug);
+  const related = [
+    ...others.filter((c) => c.category === course.category),
+    ...others.filter((c) => c.category !== course.category),
+  ].slice(0, 3);
+  const hasReviews = course.reviewCount > 0;
   const publishedLessons = getPublishedLmsLessonsForCourse(slug);
   const previewLesson = publishedLessons[0];
 
@@ -81,10 +88,17 @@ export default async function CourseDetailPage({ params }: Props) {
               </h1>
               <p className="mt-2 text-white/60">By {course.instructor}</p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm text-white/75">
-                <span className="flex items-center gap-1.5">
-                  <Star className="size-4 fill-brand-warm text-brand-warm" />
-                  {course.rating} ({course.reviewCount} reviews)
-                </span>
+                {hasReviews ? (
+                  <span className="flex items-center gap-1.5">
+                    <Star className="size-4 fill-brand-warm text-brand-warm" />
+                    {course.rating} ({course.reviewCount} reviews)
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-1.5">
+                    <Sparkles className="size-4 text-brand-warm" />
+                    New course
+                  </span>
+                )}
                 <span className="flex items-center gap-1.5">
                   <Clock className="size-4" />
                   {course.duration}
@@ -93,10 +107,12 @@ export default async function CourseDetailPage({ params }: Props) {
                   <BookOpen className="size-4" />
                   {course.modules} modules · {course.lessons} lessons
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <Users className="size-4" />
-                  500+ enrolled
-                </span>
+                {hasReviews && (
+                  <span className="flex items-center gap-1.5">
+                    <Users className="size-4" />
+                    500+ enrolled
+                  </span>
+                )}
               </div>
             </div>
             <div className="relative aspect-video overflow-hidden rounded-lg lg:aspect-auto lg:h-48">
@@ -205,32 +221,39 @@ export default async function CourseDetailPage({ params }: Props) {
                 </ul>
               </TabsContent>
               <TabsContent value="reviews" className="mt-6">
-                <Card>
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-4">
-                      <p className="text-4xl font-bold">{course.rating}</p>
-                      <div>
-                        <div className="flex gap-0.5">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`size-4 ${i < Math.floor(course.rating) ? "fill-brand-warm text-brand-warm" : "text-muted"}`}
-                            />
-                          ))}
+                {hasReviews ? (
+                  <Card>
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-4">
+                        <p className="text-4xl font-bold">{course.rating}</p>
+                        <div>
+                          <div className="flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`size-4 ${i < Math.floor(course.rating) ? "fill-brand-warm text-brand-warm" : "text-muted"}`}
+                              />
+                            ))}
+                          </div>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            Based on {course.reviewCount} reviews
+                          </p>
                         </div>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          Based on {course.reviewCount} reviews
-                        </p>
                       </div>
-                    </div>
-                    <Separator className="my-4" />
-                    <p className="text-sm text-muted-foreground">
-                      &ldquo;Excellent course with practical examples. Highly
-                      recommended for anyone starting out as an installer.&rdquo;
-                    </p>
-                    <p className="mt-2 text-sm font-medium">— Verified student</p>
-                  </CardContent>
-                </Card>
+                      <Separator className="my-4" />
+                      <p className="text-sm text-muted-foreground">
+                        &ldquo;Excellent course with practical examples. Highly
+                        recommended for anyone starting out as an installer.&rdquo;
+                      </p>
+                      <p className="mt-2 text-sm font-medium">— Verified student</p>
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <p className="text-muted-foreground">
+                    This is a new course, so there are no reviews yet.
+                    Reviews from learners will appear here.
+                  </p>
+                )}
               </TabsContent>
             </Tabs>
           </div>

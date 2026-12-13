@@ -1,3 +1,5 @@
+import { courseLessonQuizzes } from "@/data/course-lessons";
+
 export type QuizQuestion = {
   question: string;
   options: string[];
@@ -86,4 +88,5 @@ export const lessonQuizzes: Record<string, QuizQuestion[]> = {
         "Low sun can blind a receiver. Swap transmitter and receiver sides or fit a hood so the receiver faces away from the sun.",
     },
   ],
+  ...courseLessonQuizzes,
 };

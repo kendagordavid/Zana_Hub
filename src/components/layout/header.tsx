@@ -26,8 +26,31 @@ import {
 import { companyLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const courseSubject = (category: string) =>
+  `/learn?category=${encodeURIComponent(category)}`;
+
 const learnLinks = [
   { href: "/learn", label: "All courses", description: "Browse the full catalog" },
+  {
+    href: "/learn/smart-home-automation",
+    label: "Smart Home Automation",
+    description: "Lighting, sensors, locks, and cameras",
+  },
+  {
+    href: courseSubject("HVAC & refrigeration"),
+    label: "HVAC & Refrigeration",
+    description: "Air conditioning, fridges, and cold rooms",
+  },
+  {
+    href: courseSubject("Security systems"),
+    label: "CCTV & Access Control",
+    description: "Cameras, RFID, NFC, and biometrics",
+  },
+  {
+    href: courseSubject("Renewable energy"),
+    label: "Solar & Wind Energy",
+    description: "Solar PV and small wind systems",
+  },
   {
     href: "/learn/plc-basics-access-control",
     label: "PLC Programming",
@@ -109,16 +132,20 @@ function NavLink({
 function DropdownPanel({
   title,
   links,
+  columns = 1,
 }: {
   title: string;
   links: readonly { href: string; label: string; description: string }[];
+  columns?: 1 | 2;
 }) {
   return (
-    <NavigationMenu.Content className="w-[320px] p-2">
+    <NavigationMenu.Content
+      className={cn("p-2", columns === 2 ? "w-[560px]" : "w-[320px]")}
+    >
       <p className="px-3 py-2 text-caption font-semibold text-brand-primary">
         {title}
       </p>
-      <ul className="grid gap-0.5">
+      <ul className={cn("grid gap-0.5", columns === 2 && "grid-cols-2")}>
         {links.map((link) => (
           <li key={link.href}>
             <NavigationMenu.Link asChild>
@@ -269,7 +296,7 @@ export function Header({ dashboardPath }: { dashboardPath?: string }) {
                   aria-hidden
                 />
               </NavigationMenu.Trigger>
-              <DropdownPanel title="Online courses" links={learnLinks} />
+              <DropdownPanel title="Online courses" links={learnLinks} columns={2} />
             </NavigationMenu.Item>
 
             <NavigationMenu.Item value="training">

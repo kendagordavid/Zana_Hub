@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, Clock, Star } from "lucide-react";
+import { BookOpen, Clock, Sparkles, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,10 +45,17 @@ export function CourseCard({ course }: { course: Course }) {
             <BookOpen className="size-3.5 text-brand-accent" />
             {course.modules} modules
           </span>
-          <span className="flex items-center gap-1">
-            <Star className="size-3.5 fill-brand-warm text-brand-warm" />
-            {course.rating}
-          </span>
+          {course.reviewCount > 0 ? (
+            <span className="flex items-center gap-1">
+              <Star className="size-3.5 fill-brand-warm text-brand-warm" />
+              {course.rating}
+            </span>
+          ) : (
+            <span className="flex items-center gap-1 font-medium text-brand-primary">
+              <Sparkles className="size-3.5 text-brand-warm" />
+              New
+            </span>
+          )}
         </div>
         <p className="mt-3 font-heading text-xl font-extrabold text-brand-primary">
           {formatPrice(course.price)}
